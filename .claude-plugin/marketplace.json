@@ -1,0 +1,63 @@
+{
+  "name": "coding-agent-devtools",
+  "description": "coding-agent-devtools: developer tools for coding agents, each one its own installable plugin.",
+  "owner": {
+    "name": "Atul Thapliyal"
+  },
+  "plugins": [
+    {
+      "name": "too-many-skills",
+      "source": "./tools/too-many-skills",
+      "description": "Load only the skills this prompt needs. Shrink the always-loaded skill list and route prompts to skills with a local hook.",
+      "version": "0.2.2"
+    },
+    {
+      "name": "agent-lockfile",
+      "source": "./tools/agent-lockfile",
+      "description": "Review local agent extension changes with a lockfile: versions, hashes, MCP pin status and heuristic diff findings for Claude Code, Codex and Cursor.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "agent-diff-review",
+      "source": "./tools/agent-diff-review",
+      "description": "Review terminal-agent file changes using shared Codex Undo snapshots and a companion VS Code Keep/Undo panel.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "codex-undo",
+      "source": "./tools/codex-undo",
+      "description": "Codex undo for Codex CLI and Claude Code users: local snapshots for supported hook events, including shell-command file effects while the hook is active, with one-command restore.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "agent-secret-scan",
+      "source": "./tools/agent-secret-scan",
+      "description": "For Claude Code, Codex and Cursor users: scans settings.local.json, transcripts and MCP configs for Claude Code secrets saved in plain text (passwords, API keys, tokens) and redacts them.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "permission-rules-debugger",
+      "source": "./tools/permission-rules-debugger",
+      "description": "Inspect Claude Code permissions in settings.json: replay tool calls against current allow and deny rules, show matching rules, and lint the configuration.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "mcp-oauth-doctor",
+      "source": "./tools/mcp-oauth-doctor",
+      "description": "Inspect public MCP OAuth discovery and metadata, name the failing step, and explain the relevant protocol rule without signing in.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "context-loss-check",
+      "source": "./tools/context-loss-check",
+      "description": "Compare Claude Code /compact summaries with facts extracted from session transcripts and show what is not mentioned.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "agent-hooks-test",
+      "source": "./tools/agent-hooks-test",
+      "description": "Check why Claude Code and Codex hooks do not fire, then run them against synthetic sample events.",
+      "version": "0.1.0"
+    }
+  ]
+}

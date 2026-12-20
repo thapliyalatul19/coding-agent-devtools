@@ -1,0 +1,4 @@
+Built from the maintainer's development repository at commit b7ef1ffd9489edd22a8c56b4f96a4b4efc117916 (permission-rules-debugger/). That development history is not published.
+Includes one repair: drive-letter paths no longer read as parameter rules.
+Not included in this import: internal development notes (none ship in a package).
+Docs edit 2026-12-19: README claims corrected after a run-by-run check; marketplace.json owner and description. No code change.

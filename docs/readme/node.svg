@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="107" height="26" viewBox="0 0 107 26" role="img" aria-label="Node.js 22+">
+  <title>Node.js 22+</title>
+  <clipPath id="edge"><rect width="107" height="26" rx="6"/></clipPath>
+  <g clip-path="url(#edge)"><rect width="107" height="26" fill="#1c3048"/><rect x="66" width="41" height="26" fill="#155aa5"/></g>
+  <g fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+    <text x="33" y="18">Node.js</text><text x="86.5" y="18">22+</text>
+  </g>
+</svg>

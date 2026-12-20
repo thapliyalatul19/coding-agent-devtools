@@ -1,0 +1,15 @@
+{"type":"user","uuid":"a1","sessionId":"edge-weird","cwd":"C:\\work\\app","timestamp":"2026-11-20T10:00:00.000Z","message":{"role":"user","content":[{"type":"text","text":"Please keep the public API of lib/index.ts stable.\n```ts\nexport function shouldNotBeAnInstruction() { return 1; }\n```\nAlways run `npm run lint` before you finish. See https://example.org/spec, ENG-77 and MAX_RETRY_COUNT."},{"type":"image","source":{"type":"base64","media_type":"image/png","data":"iVBORw0KGgo="}}]}}
+
+[1,2,3]
+42
+{"type":"assistant","uuid":"a2","timestamp":"2026-11-20T10:01:00.000Z"}
+{"type":"assistant","uuid":"a3","timestamp":"2026-11-20T10:01:30.000Z","message":{"role":"assistant","content":null}}
+{"type":"assistant","uuid":"a4","timestamp":"2026-11-20T10:02:00.000Z","message":{"role":"assistant","content":[{"type":"mystery_block","foo":1},"a bare string block",{"type":"tool_use","id":"t1","name":"Bash","input":{"command":"FOO=1 npm run lint && cd pkg && npx -y tsc --noEmit"}}]}}
+{"type":"user","uuid":"a5","timestamp":"2026-11-20T10:03:00.000Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"t1","content":[{"type":"text","text":"lint ok"},{"type":"image","source":{}}],"is_error":true}]}}
+{"type":"user","uuid":"a6","timestamp":"2026-11-20T10:04:00.000Z","message":{"role":"user","content":42}}
+{"type":"progress","uuid":"a7","data":{"anything":true}}
+{"type":"system","subtype":"compact_boundary","uuid":"a8","timestamp":"2026-11-20T10:05:00.000Z","content":"Conversation compacted"}
+{"type":"user","uuid":"a9","isCompactSummary":true,"timestamp":"2026-11-20T10:05:01.000Z","message":{"role":"user","content":[{"type":"text","text":"Summary: the user wants lib/index.ts kept stable and asked to run npm run lint."}]}}
+{"type":"user","uuid":"b1","timestamp":"2026-11-20T10:06:00.000Z","message":{"role":"user","content":"never use any in new code"}}
+{"type":"system","subtype":"compact_boundary","uuid":"b2","timestamp":"2026-11-20T10:07:00.000Z","compactMetadata":{"trigger":"auto","preTokens":"not-a-number"}}
+{"type":"assistant","uuid":"b3","timestamp":"2026-11-20T10:07:30.000Z","message":{"role":"assistant","content":"plain string assistant content"}}

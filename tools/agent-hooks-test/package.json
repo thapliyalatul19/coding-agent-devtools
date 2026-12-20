@@ -1,0 +1,62 @@
+{
+  "name": "agent-hooks-test",
+  "version": "0.1.0",
+  "description": "Check why Claude Code and Codex hooks do not fire, then run them against synthetic sample events.",
+  "keywords": [
+    "claude code",
+    "claude-code",
+    "codex",
+    "hooks",
+    "claude code hooks",
+    "codex hooks",
+    "PreToolUse",
+    "PostToolUse",
+    "hooks.json",
+    "settings.json",
+    "guardrails",
+    "agent security",
+    "ai coding agent",
+    "testing",
+    "ci",
+    "github action",
+    "junit",
+    "linter",
+    "cli",
+    "developer tools"
+  ],
+  "license": "Apache-2.0",
+  "author": "Atul Thapliyal",
+  "type": "module",
+  "bin": {
+    "agent-hooks-test": "dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thapliyalatul19/coding-agent-devtools.git",
+    "directory": "tools/agent-hooks-test"
+  },
+  "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-hooks-test#readme",
+  "bugs": {
+    "url": "https://github.com/thapliyalatul19/coding-agent-devtools/issues"
+  },
+  "scripts": {
+    "build": "node node_modules/typescript/bin/tsc -p tsconfig.json",
+    "test": "npm run build && node --test",
+    "demo": "npm run build && node scripts/demo.mjs",
+    "demo:docs": "npm run build && node scripts/demo.mjs --no-color > docs/demo.txt && node scripts/demo.mjs --short | node scripts/svg.mjs 60 > docs/demo.svg",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}

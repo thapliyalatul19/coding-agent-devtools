@@ -1,0 +1,255 @@
+{
+  "kind": "cli-run",
+  "tool": "codex-undo",
+  "tool_version": "0.1.0",
+  "source_sha": "655c768797cc7a69564ca46132d7e44ccfe173ba",
+  "built_from_worktree": "media worktree at 721f54c (tools identical to the source SHA; 0 non-Markdown files differ, per packet)",
+  "node_version": "v26.15.0",
+  "os": "Windows_NT 10.0.26300 (Windows 11 Pro) x64",
+  "client_version": "n/a (CLI run, no Claude or Codex client involved)",
+  "time_zone": "TZ=UTC set in the spec env (shown in environment.txt); snapshot times read as 06:21:30 +00:00 style",
+  "recorded_utc": "2026-12-20T06:21:34.260Z",
+  "recipe": "RC2-REPORT.md section E3 codex-undo",
+  "assets": [
+    {
+      "path": "launch-media/codex-undo/wide.mp4",
+      "sha256": "e0640b98faec59371b1dc55977beb87291eaf388c363bdc099f0dd74851ef603",
+      "bytes": 2496648,
+      "size": "1280x720",
+      "duration_s": 41.33
+    },
+    {
+      "path": "launch-media/codex-undo/vertical.mp4",
+      "sha256": "547eb446db988da6568857a7b8182ddb55abb7156003eacffd756075f644a63e",
+      "bytes": 6199220,
+      "size": "1080x1920",
+      "duration_s": 41.33
+    },
+    {
+      "path": "launch-media/codex-undo/walkthrough.gif",
+      "sha256": "0d82b58b50af9540af20275389b1198bcaf0d52ada00bbc39de4d8844cd7a7f1",
+      "bytes": 2265509,
+      "size": "960x540",
+      "duration_s": 41.33
+    },
+    {
+      "path": "launch-media/codex-undo/transcript.md",
+      "sha256": "b9022b92362b7c95f0df786eb5798398791c9e014e7f642a95d821db1f76ea67",
+      "bytes": 6110,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/codex-undo/primary.png",
+      "sha256": "4613f6a468be5866e73f151ce7a3b67a79dd4d057517ac2e50341584dabb9630",
+      "bytes": 81868,
+      "size": "1200x481",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/codex-undo/secondary.png",
+      "sha256": "e0a2e4a83ba68cb73b71ff592b0792d1b47379eb556def02977588490fd60f70",
+      "bytes": 121438,
+      "size": "1200x688",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/codex-undo/poster.png",
+      "sha256": "c00c5d8de465cd9166fc24a9613720a860e11b41d787a4af6ee6c6188d0a4d55",
+      "bytes": 93960,
+      "size": "1280x720",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/codex-undo/original/cast.json",
+      "sha256": "bee3fe9c1e1870c3ba25c31c2d84449f9203bc840b470e1f4b0f5318a7ebf822",
+      "bytes": 10377,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/codex-undo/original/demo-output.txt",
+      "sha256": "5e2b6d45f4b084f3286a4ec61c997113462d89631e78473e98c81b9fd08c0c8e",
+      "bytes": 5667,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/codex-undo/original/environment.txt",
+      "sha256": "7ab6f2044e4d75d65f3ba75ec162b91054a9da01af66828b9be3a851980c2996",
+      "bytes": 715,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "banner",
+      "status": "not produced - lane decides"
+    }
+  ],
+  "stills": {
+    "numbering": "steps counted over the shown (non-silent) steps",
+    "primary.png": "step 5 (undo --dry-run), 1200 px wide",
+    "secondary.png": "steps 9-10 (undo --yes with the printed safety snapshot, then redo --dry-run), 1200 px wide",
+    "poster.png": "step 5 (undo --dry-run) in a fixed 1280x720 window"
+  },
+  "fixture": "Disposable nested git project (git init -q project, run unseen) under a neutral folder C:\\demo\\codex-undo; invented data only: example.txt = \"original invented text\", later hand-edited to \"later hand edit\", plus new.txt = \"second invented file\". Empty CODEX_HOME=C:\\demo\\codex-home so no real home folder is printed. Snapshot store = C:\\demo\\codex-undo\\store.",
+  "commands_in_order": [
+    {
+      "n": 1,
+      "shown_on_screen": false,
+      "step": "reset",
+      "command": "node make-sample.mjs",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 2,
+      "shown_on_screen": true,
+      "step": "status",
+      "command": "node dist/cli.js status --cwd project --store store --no-color",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 3,
+      "shown_on_screen": true,
+      "step": "snapshot",
+      "command": "node dist/cli.js snapshot --cwd project --store store --label invented-baseline --no-color",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 4,
+      "shown_on_screen": true,
+      "step": "hand edit",
+      "command": "node hand-edit.mjs",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 5,
+      "shown_on_screen": true,
+      "step": "status after edit",
+      "command": "node dist/cli.js status --cwd project --store store --no-color",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 6,
+      "shown_on_screen": true,
+      "step": "undo dry run",
+      "command": "node dist/cli.js undo --dry-run --cwd project --store store --no-color",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 7,
+      "shown_on_screen": true,
+      "step": "hash before cancel",
+      "command": "node check.mjs hash",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 8,
+      "shown_on_screen": true,
+      "step": "undo, answer n (cancel)",
+      "command": "node dist/cli.js undo --cwd project --store store --no-color",
+      "pty": true,
+      "exit_code": 1
+    },
+    {
+      "n": 9,
+      "shown_on_screen": true,
+      "step": "verify cancel left bytes",
+      "command": "node check.mjs verify 9dbff025d26d8f79",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 10,
+      "shown_on_screen": true,
+      "step": "undo --yes",
+      "command": "node dist/cli.js undo --yes --cwd project --store store --no-color",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 11,
+      "shown_on_screen": true,
+      "step": "redo dry run",
+      "command": "node dist/cli.js redo --dry-run --cwd project --store store --no-color",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 12,
+      "shown_on_screen": true,
+      "step": "redo --yes",
+      "command": "node dist/cli.js redo --yes --cwd project --store store --no-color",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 13,
+      "shown_on_screen": true,
+      "step": "final check",
+      "command": "node check.mjs final",
+      "pty": false,
+      "exit_code": 0
+    }
+  ],
+  "observed_exit_codes": {
+    "1 reset": 0,
+    "2 status": 0,
+    "3 snapshot": 0,
+    "4 hand edit": 0,
+    "5 status after edit": 0,
+    "6 undo dry run": 0,
+    "7 hash before cancel": 0,
+    "8 undo, answer n (cancel)": 1,
+    "9 verify cancel left bytes": 0,
+    "10 undo --yes": 0,
+    "11 redo dry run": 0,
+    "12 redo --yes": 0,
+    "13 final check": 0
+  },
+  "key_observed_output_lines": {
+    "snapshot": "Saved snapshot #1: 1 file, 1 changed since the previous one.",
+    "status_after_edit": "since then +1 ~1 -0",
+    "undo_dry_run_target": "Undo the last 1 snapshot: back to #1 (06:21:30, manual, invented-baseline)",
+    "undo_dry_run_later_edits_warning": "This also rolls back your edits since the snapshot. Copy anything you want to keep first",
+    "undo_dry_run_end": "Dry run: nothing changed.",
+    "cancel_prompt": "Apply these changes? [y/N] n",
+    "cancel_result": "Cancelled; nothing changed.",
+    "bytes_check_after_cancel": "bytes unchanged: nothing was touched",
+    "undo_yes_safety_snapshot": "Done. 2 changes applied. The state before this was saved as #2: codex-undo redo puts it back.",
+    "redo_dry_run_target": "Redo: back to #2 (06:21:33, before undo to #1)",
+    "redo_yes": "Done. 2 changes applied. The state before this was saved as #3: codex-undo redo puts it back.",
+    "final_check": "both files match the hand-edited state"
+  },
+  "deviations_from_recipe": [
+    "git init is run unseen (silent setup, named in environment.txt) with -q: the visible command would print the folder path and the recipe commands show a different folder. Fixture creation of example.txt is also unseen.",
+    "The later hand edit (example.txt -> \"later hand edit\", new.txt created) is a visible helper command `node hand-edit.mjs`, not an editor session. It prints one line of its own: \"hand edit: changed example.txt, created new.txt\".",
+    "Cancel verification and final verification use a small helper (`node check.mjs hash|verify|final`): a SHA-256 prefix of example.txt is captured before the cancel and compared after it. The helper prints its own lines; they are not tool output.",
+    "Cancel path is a pty step (Windows ConPTY) answering \"n\"; the tool exits 1 with \"Cancelled; nothing changed.\" Kit note: ConPTY padding blank lines were taken back out and the trailing space after \"[y/N]\" restored from the cursor column (kit change).",
+    "The tool prints its status block (project, store, snapshots, latest, ...) at the top of every undo run, including --dry-run; this is the real output and is shown. The recipe wording \"warning about the user's later edits\" corresponds to the printed line \"This also rolls back your edits since the snapshot. Copy anything you want to keep first\".",
+    "Recipe labels checked: snapshot label \"invented-baseline\" prints as \"(manual, invented-baseline)\"; the safety snapshot prints as \"The state before this was saved as #2: codex-undo redo puts it back.\"; redo target prints \"Redo: back to #2 (..., before undo to #1)\". No label differed from section D enough to need a note beyond the status block.",
+    "--no-color used on every tool command, as in the recipe. The optional unchanged-hook status scene (hand-fed UserPromptSubmit event) was not recorded.",
+    "The first status shows \"hooks not installed\" (empty CODEX_HOME) and \"claude install the plugin\" lines; these are the real output of a bare fixture, not a statement about any real setup."
+  ],
+  "capture_failures_and_retries": [
+    "Records 1 and 2 (record.mjs): privacy check REFUSED the run, nothing written. Cause: the tool prints the real user home path on the codex-hooks line, and prints the real (junction-resolved) project and store paths. Fix: CODEX_HOME set to the empty neutral folder C:\\demo\\codex-home, and the fixture moved to a real folder C:\\demo\\codex-undo with a kit change to run in place when sampleDir is the run folder.",
+    "Record 3: privacy passed, but the cancel step showed about 30 blank lines and \"n\" on its own line (ConPTY screen padding plus a cursor move up were not handled by the kit). Fixed in record.mjs. Record 4 removed the padding but lost the space after \"[y/N]\"; fixed again (cursor column restores it). Record 5 was the first full set, but its output printed the local UTC offset (a 7-hour negative offset) in the snapshot time on the status lines; coordinator flagged it as private after render. The kit now refuses UTC offsets of five to eight hours (regex plus/minus 0[5-8]:00), two time-zone-name strings (tested once against the record-5 demo-output.txt: refused, 4 hits, one per status line). Record 6 = same spec with TZ=UTC in env (listed in environment.txt); the tool then prints \"+00:00\", e.g. \"latest #1 at 2026-12-20 06:21:30 +00:00 (manual, invented-baseline)\". Record 6 is the delivered one: all videos, stills and original/ files were re-rendered from it, and the record-5 assets were overwritten. Nothing was edited by hand at any point.",
+    "A negative test of the new capture option (bad regex) stopped with a clear error naming the step and wrote nothing; this re-ran the unseen reset step, so C:\\demo\\codex-undo state was rebuilt after the deliverables were copied. Delivered files are unaffected."
+  ],
+  "old_assets_in_preserved_launch_draft_tree": {
+    "note": "The preserved launch-draft tree (listings-rc2, launch/codex-undo/) - old fixture (notes-app: src/app.js, notes.txt, scratch-output.log, label \"before changes\", coloured output, commit 0a357df). The new run uses a different fixture and the tool now prints a status block on undo and a \"This also rolls back your edits since the snapshot\" line that the old images lack.",
+    "primary.png": "replaced",
+    "secondary.png": "replaced",
+    "poster.png": "replaced",
+    "banner.png": "replaced (old banner embeds the old dry-run text and the caption \"Undo also reverts hand edits\"; new banner not produced - lane decides)",
+    "icon.png": "unchanged-verified (no interface text; not part of this run)",
+    "wide.mp4 / vertical.mp4 / walkthrough.gif": "replaced"
+  }
+}

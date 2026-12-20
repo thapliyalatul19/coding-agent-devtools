@@ -1,0 +1,27 @@
+# v0.2.2 check A: the two token numbers (10 synthetic skills, 2 sentences of description each, scratch config folder)
+# Claude Code 2.1.295, model claude-haiku-5-5, Windows 11, 2026-12-18. Reproduce: make 10 skills, run 'tune --apply all --no-open', run 'claude -p /context'.
+
+## v0.2.1 behaviour (the disagreement)
+tune --summary:            Tokens the skill list costs per request: about 880   (estimate: characters / 4 per skill, user skills only)
+tune --apply all, v0.2.1:  List tokens per request (measured): 3100 -> 2000     (the whole 'Skills' category row of /context)
+
+## /context before (Skills category row, then per-skill rows)
+| Skills | 3.1k | 0.3% |
+| demo-skill-0 | User | ~110 |
+| demo-skill-1 | User | ~110 |
+| demo-skill-2 | User | ~110 |
+| dataviz | Built-in | ~480 |
+| update-config | Built-in | ~240 |
+| init | Built-in | ~20 |
+(10 user skills x ~110 = 1100; the other 12 rows are Built-in skills Claude Code lists itself, ~2000; rows are rounded to 10, the category row to 0.1k)
+
+## /context after tune --apply all (all 10 listed by name only)
+| Skills | 2k | 0.2% |
+| demo-skill-0 | User | < 20 |
+| demo-skill-1 | User | < 20 |
+| demo-skill-2 | User | < 20 |
+| dataviz | Built-in | ~480 |
+
+## v0.2.2 output, same data
+Tokens your skills' list costs per request (estimate from text length): about 880
+Your skills' list tokens per request (measured by /context, built-in skills not counted): 1100 -> at most 200

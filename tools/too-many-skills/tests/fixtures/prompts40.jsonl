@@ -1,0 +1,139 @@
+{"id": "p001", "prompt": "my apple trees look dry, how much should they get this week", "expected": "orchard-irrigation-planner"}
+{"id": "p002", "prompt": "set up a drip line timetable for twelve young pear trees on sandy ground", "expected": "orchard-irrigation-planner"}
+{"id": "p003", "prompt": "is it okay to skip the plums after a big rain", "expected": "orchard-irrigation-planner"}
+{"id": "p004", "prompt": "here's a bill from my plumber, what bucket does each row go in", "expected": "invoice-tax-tagger"}
+{"id": "p005", "prompt": "can you sort these receipts into deductible and non deductible", "expected": "invoice-tax-tagger"}
+{"id": "p006", "prompt": "the vendor forgot their registration number on this statement, does that matter", "expected": "invoice-tax-tagger"}
+{"id": "p007", "prompt": "pull out all the foggy nights from this journal I scanned", "expected": "lighthouse-log-parser"}
+{"id": "p008", "prompt": "how many hours did the lamp burn in March according to these notes", "expected": "lighthouse-log-parser"}
+{"id": "p009", "prompt": "list every vessel the keeper mentioned seeing", "expected": "lighthouse-log-parser"}
+{"id": "p010", "prompt": "the sheet from the old crm has weird headers, line them up with our upload format", "expected": "csv-column-mapper"}
+{"id": "p011", "prompt": "which of my spreadsheet headings goes where in the new contacts load", "expected": "csv-column-mapper"}
+{"id": "p012", "prompt": "I need the exported people list to fit the form we feed the shop system", "expected": "csv-column-mapper"}
+{"id": "p013", "prompt": "my wholesaler sent a price sheet in their own layout, convert it to ours", "expected": "supplier-price-mapper"}
+{"id": "p014", "prompt": "turn this vendor quote file into the cost sheet we keep", "expected": "supplier-price-mapper"}
+{"id": "p015", "prompt": "their headings say unit and tier, ours say each and band, sort that out", "expected": "supplier-price-mapper"}
+{"id": "p016", "prompt": "when is it slack water at the marina on friday", "expected": "tide-table-lookup"}
+{"id": "p017", "prompt": "can we get the dinghy out of the creek before the sea drops", "expected": "tide-table-lookup"}
+{"id": "p018", "prompt": "what time is the next high at the quay", "expected": "tide-table-lookup"}
+{"id": "p019", "prompt": "will the stream crest before the weekend at the mill bridge", "expected": "river-water-lookup"}
+{"id": "p020", "prompt": "how fast has the brook come up since morning", "expected": "river-water-lookup"}
+{"id": "p021", "prompt": "when does the flood peak pass the town gauge", "expected": "river-water-lookup"}
+{"id": "p022", "prompt": "write up what changed since the last tag for my library", "expected": "crate-release-notes"}
+{"id": "p023", "prompt": "summarise the merged PRs into entries for the next version", "expected": "crate-release-notes"}
+{"id": "p024", "prompt": "I need release notes for the 0.9 cut of this package", "expected": "crate-release-notes"}
+{"id": "p025", "prompt": "bump my package to the next patch and fix the lock file", "expected": "crate-version-bumper"}
+{"id": "p026", "prompt": "what should the next number be after those breaking changes", "expected": "crate-version-bumper"}
+{"id": "p027", "prompt": "tick it up before I tag the repo", "expected": "crate-version-bumper"}
+{"id": "p028", "prompt": "just checked hive three, saw the queen and a lot of capped cells", "expected": "beehive-inspection-log"}
+{"id": "p029", "prompt": "log today's visit to the apiary and the mite drop", "expected": "beehive-inspection-log"}
+{"id": "p030", "prompt": "keep a record of how the colony looked this afternoon", "expected": "beehive-inspection-log"}
+{"id": "p031", "prompt": "how should I ramp the oven for a cone 6 glaze load", "expected": "kiln-firing-scheduler"}
+{"id": "p032", "prompt": "plan a slow bisque overnight for my mugs", "expected": "kiln-firing-scheduler"}
+{"id": "p033", "prompt": "what hold do I need at peak for the porcelain bowls", "expected": "kiln-firing-scheduler"}
+{"id": "p034", "prompt": "which tomato varieties in this booklet ripen earliest", "expected": "seed-catalog-indexer"}
+{"id": "p035", "prompt": "compare the lettuces from the spring list", "expected": "seed-catalog-indexer"}
+{"id": "p036", "prompt": "how deep do I sow the carrots from this supplier's pages", "expected": "seed-catalog-indexer"}
+{"id": "p037", "prompt": "label these ice pictures from the expedition", "expected": "glacier-photo-captioner"}
+{"id": "p038", "prompt": "write something for each frame from the survey trip", "expected": "glacier-photo-captioner"}
+{"id": "p039", "prompt": "I have 40 shots from the ridge hike and need short lines with date and bearing", "expected": "glacier-photo-captioner"}
+{"id": "p040", "prompt": "how much cloth do I need for a queen sized throw with 6 inch squares", "expected": "quilt-pattern-calculator"}
+{"id": "p041", "prompt": "work out the cutting plan for a log cabin block", "expected": "quilt-pattern-calculator"}
+{"id": "p042", "prompt": "I'm making a baby blanket, how many strips should I cut", "expected": "quilt-pattern-calculator"}
+{"id": "p043", "prompt": "my loaf came out gummy, was the dough too wet", "expected": "sourdough-hydration-calc"}
+{"id": "p044", "prompt": "triple this bread formula for the weekend bake", "expected": "sourdough-hydration-calc"}
+{"id": "p045", "prompt": "how much levain for 800 g of flour at 20 percent", "expected": "sourdough-hydration-calc"}
+{"id": "p046", "prompt": "what's worth looking at tonight with my small refractor", "expected": "telescope-session-planner"}
+{"id": "p047", "prompt": "make me an observing list for saturday from my backyard", "expected": "telescope-session-planner"}
+{"id": "p048", "prompt": "is jupiter up before midnight this week", "expected": "telescope-session-planner"}
+{"id": "p049", "prompt": "when would we reach the top if we leave at nine", "expected": "canal-lock-scheduler"}
+{"id": "p050", "prompt": "plan our day on the water, six locks and a tunnel", "expected": "canal-lock-scheduler"}
+{"id": "p051", "prompt": "how long does the staircase take for a sixty foot boat", "expected": "canal-lock-scheduler"}
+{"id": "p052", "prompt": "forecast says 2 degrees tonight, should I light the heaters", "expected": "vineyard-frost-alert"}
+{"id": "p053", "prompt": "bud break started, how worried should I be about a cold snap", "expected": "vineyard-frost-alert"}
+{"id": "p054", "prompt": "when do I need to run the wind machines", "expected": "vineyard-frost-alert"}
+{"id": "p055", "prompt": "the lamp box had nine hawk specimens and a pile of little brown ones", "expected": "moth-trap-counter"}
+{"id": "p056", "prompt": "add today's catch to the running total", "expected": "moth-trap-counter"}
+{"id": "p057", "prompt": "which species showed up most this week", "expected": "moth-trap-counter"}
+{"id": "p058", "prompt": "need a wool close to dusty rose", "expected": "tapestry-thread-matcher"}
+{"id": "p059", "prompt": "what's the nearest shade to this swatch description", "expected": "tapestry-thread-matcher"}
+{"id": "p060", "prompt": "I ran out of the forest green, any substitute", "expected": "tapestry-thread-matcher"}
+{"id": "p061", "prompt": "what's the last boat back to the island on sundays", "expected": "ferry-timetable-reader"}
+{"id": "p062", "prompt": "can I make the 4 pm sailing if my train lands at 3:20", "expected": "ferry-timetable-reader"}
+{"id": "p063", "prompt": "is there an early crossing on holidays", "expected": "ferry-timetable-reader"}
+{"id": "p064", "prompt": "the third bell sounded flat, how many cents off was it last time", "expected": "bell-tower-tuner-notes"}
+{"id": "p065", "prompt": "record the new tuning readings for the ring", "expected": "bell-tower-tuner-notes"}
+{"id": "p066", "prompt": "compare this year's pitch measurements with the old ones", "expected": "bell-tower-tuner-notes"}
+{"id": "p067", "prompt": "gusting 25 at the beach, is it worth bringing the big delta", "expected": "kite-wind-advisor"}
+{"id": "p068", "prompt": "which line weight for a light breeze today", "expected": "kite-wind-advisor"}
+{"id": "p069", "prompt": "my diamond kite keeps nosediving, is the breeze wrong for it", "expected": "kite-wind-advisor"}
+{"id": "p070", "prompt": "I want 2 kilos of the celadon recipe, what do I weigh out", "expected": "pottery-glaze-mixer"}
+{"id": "p071", "prompt": "convert this ash glaze from parts to grams", "expected": "pottery-glaze-mixer"}
+{"id": "p072", "prompt": "double the matte white for a bigger bucket", "expected": "pottery-glaze-mixer"}
+{"id": "p073", "prompt": "the heap is steaming and smells of ammonia, what now", "expected": "compost-pile-monitor"}
+{"id": "p074", "prompt": "it read 48 degrees yesterday, should I flip it", "expected": "compost-pile-monitor"}
+{"id": "p075", "prompt": "how can I tell the bin has finished cooking", "expected": "compost-pile-monitor"}
+{"id": "p076", "prompt": "heard a skylark and two yellowhammers this morning, add them", "expected": "meadow-bird-checklist"}
+{"id": "p077", "prompt": "what nests in long grass around here in june", "expected": "meadow-bird-checklist"}
+{"id": "p078", "prompt": "have I logged a lapwing yet this year", "expected": "meadow-bird-checklist"}
+{"id": "p079", "prompt": "we're up at the hut for five days with three lamps, how much paraffin", "expected": "lantern-oil-budget"}
+{"id": "p080", "prompt": "does a brighter wick burn through it twice as fast", "expected": "lantern-oil-budget"}
+{"id": "p081", "prompt": "pack list question, litres of paraffin for a week", "expected": "lantern-oil-budget"}
+{"id": "p082", "prompt": "when's the big autumn full moon this year", "expected": "harvest-moon-calendar"}
+{"id": "p083", "prompt": "will the moon rise early enough to bring in the hay at dusk", "expected": "harvest-moon-calendar"}
+{"id": "p084", "prompt": "how many minutes later does it come up each night in september", "expected": "harvest-moon-calendar"}
+{"id": "p085", "prompt": "I need to lash a ladder to the roof rack", "expected": "rope-knot-selector"}
+{"id": "p086", "prompt": "what's a good loop that won't slip at the end of a line", "expected": "rope-knot-selector"}
+{"id": "p087", "prompt": "how do I join two ropes of different thickness", "expected": "rope-knot-selector"}
+{"id": "p088", "prompt": "here's my window sketch, how many red shards do I need", "expected": "stained-glass-cutlist"}
+{"id": "p089", "prompt": "plan the cuts for a hexagon panel", "expected": "stained-glass-cutlist"}
+{"id": "p090", "prompt": "tally the shards for each hue in my sketch", "expected": "stained-glass-cutlist"}
+{"id": "p091", "prompt": "the little wooden thing has three panels that slide and won't open", "expected": "puzzle-box-solver"}
+{"id": "p092", "prompt": "I pushed the top plate left but it stops halfway", "expected": "puzzle-box-solver"}
+{"id": "p093", "prompt": "where would you try next on this trick casket", "expected": "puzzle-box-solver"}
+{"id": "p094", "prompt": "the shadow says noon but my watch says half past, why", "expected": "sundial-offset-calc"}
+{"id": "p095", "prompt": "how far off is solar time at my garden in july", "expected": "sundial-offset-calc"}
+{"id": "p096", "prompt": "make me a correction card for the dial I built", "expected": "sundial-offset-calc"}
+{"id": "p097", "prompt": "found a big cap in the woods, how do I tell what it is from the underside", "expected": "mushroom-spore-printer"}
+{"id": "p098", "prompt": "how long do I leave the cap on paper", "expected": "mushroom-spore-printer"}
+{"id": "p099", "prompt": "what colour should the powder be for this one", "expected": "mushroom-spore-printer"}
+{"id": "p100", "prompt": "how many bundles for the hayloft side, it's 40 by 24", "expected": "barn-roof-estimator"}
+{"id": "p101", "prompt": "what spacing for the rafters on a steep pitch", "expected": "barn-roof-estimator"}
+{"id": "p102", "prompt": "the old roof sagged, redo the numbers for the new one", "expected": "barn-roof-estimator"}
+{"id": "p103", "prompt": "I have four corners marked and need the posts spaced evenly", "expected": "fence-line-surveyor"}
+{"id": "p104", "prompt": "how many rails for a 300 metre run", "expected": "fence-line-surveyor"}
+{"id": "p105", "prompt": "plan a gate gap on the long side", "expected": "fence-line-surveyor"}
+{"id": "p106", "prompt": "the tap sputters and the pump clicks on and off every few seconds", "expected": "well-pump-diagnoser"}
+{"id": "p107", "prompt": "pressure drops after ten minutes of running the hose", "expected": "well-pump-diagnoser"}
+{"id": "p108", "prompt": "there's a grinding hum from the pump house", "expected": "well-pump-diagnoser"}
+{"id": "p109", "prompt": "it's 35 inside by noon, how far should the flaps go", "expected": "greenhouse-vent-controller"}
+{"id": "p110", "prompt": "the tomatoes got mildew, adjust the airing rules", "expected": "greenhouse-vent-controller"}
+{"id": "p111", "prompt": "should I shut the panes at night in october", "expected": "greenhouse-vent-controller"}
+{"id": "p112", "prompt": "did 80 kilos of russets today and got 52 litres", "expected": "cider-press-logger"}
+{"id": "p113", "prompt": "what's my average juice per kilo this autumn", "expected": "cider-press-logger"}
+{"id": "p114", "prompt": "note that the reading was 1.050 on the last barrel", "expected": "cider-press-logger"}
+{"id": "p115", "prompt": "what does this error mean", "expected": null}
+{"id": "p116", "prompt": "rename this variable to something clearer", "expected": null}
+{"id": "p117", "prompt": "why is my loop running forever", "expected": null}
+{"id": "p118", "prompt": "explain what a closure is", "expected": null}
+{"id": "p119", "prompt": "can you shorten this sentence", "expected": null}
+{"id": "p120", "prompt": "what's the difference between a list and a tuple", "expected": null}
+{"id": "p121", "prompt": "fix the typo in the second paragraph", "expected": null}
+{"id": "p122", "prompt": "translate this paragraph into French", "expected": null}
+{"id": "p123", "prompt": "write a regex that matches a date", "expected": null}
+{"id": "p124", "prompt": "how do I undo my last commit", "expected": null}
+{"id": "p125", "prompt": "summarise this email thread in three bullets", "expected": null}
+{"id": "p126", "prompt": "what is 15 percent of 240", "expected": null}
+{"id": "p127", "prompt": "add a docstring to this function", "expected": null}
+{"id": "p128", "prompt": "convert this json to yaml", "expected": null}
+{"id": "p129", "prompt": "why does git say detached head", "expected": null}
+{"id": "p130", "prompt": "make this sql query faster", "expected": null}
+{"id": "p131", "prompt": "tell me a joke about compilers", "expected": null}
+{"id": "p132", "prompt": "what time zone is Denver in", "expected": null}
+{"id": "p133", "prompt": "format this table as markdown", "expected": null}
+{"id": "p134", "prompt": "is this sentence grammatical", "expected": null}
+{"id": "p135", "prompt": "how do I center a div", "expected": null}
+{"id": "p136", "prompt": "what is a monad in plain words", "expected": null}
+{"id": "p137", "prompt": "explain big O of this nested loop", "expected": null}
+{"id": "p138", "prompt": "give me three names for a coffee shop", "expected": null}
+{"id": "p139", "prompt": "draft a polite reply declining a meeting", "expected": null}

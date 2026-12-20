@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2458" height="1384" viewBox="0 0 2458 1384" role="img" aria-label="permission-rules-debugger terminal demo">
+<rect width="2458" height="1384" rx="8" fill="#16181d"/>
+<circle cx="18" cy="16" r="6" fill="#ff5f56"/><circle cx="38" cy="16" r="6" fill="#ffbd2e"/><circle cx="58" cy="16" r="6" fill="#27c93f"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" xml:space="preserve">
+<text x="16" y="40" fill="#8be9fd" font-weight="bold">$ npx permission-rules-debugger@0.1.0 --limit 6</text>
+<text x="16" y="58"><tspan fill="#e6e6e6" font-weight="bold">Permission Rules Debugger</tspan><tspan fill="#8a8f98">  ~\code\shop-api</tspan></text>
+<text x="16" y="76"></text>
+<text x="16" y="94"><tspan fill="#e6e6e6" font-weight="bold">Settings files</tspan></text>
+<text x="16" y="112"><tspan fill="#e6e6e6">  user     5 rules  </tspan><tspan fill="#8a8f98">~\.claude\settings.json</tspan></text>
+<text x="16" y="130"><tspan fill="#e6e6e6">  project  4 rules  </tspan><tspan fill="#8a8f98">~\code\shop-api\.claude\settings.json</tspan></text>
+<text x="16" y="148"><tspan fill="#e6e6e6">  local    </tspan><tspan fill="#8a8f98">not found</tspan><tspan fill="#e6e6e6">  </tspan><tspan fill="#8a8f98">~\code\shop-api\.claude\settings.local.json</tspan></text>
+<text x="16" y="166"><tspan fill="#e6e6e6">  mode     default</tspan></text>
+<text x="16" y="184"></text>
+<text x="16" y="202"><tspan fill="#e6e6e6">Observed approval events: unknown; recognised transcript schemas do not establish approval decisions.</tspan></text>
+<text x="16" y="220"><tspan fill="#e6e6e6">Observed refusal evidence: 4 user rejection; 1 unknown refusal.</tspan></text>
+<text x="16" y="238"><tspan fill="#e6e6e6">What this rule would allow today: 55 of 81 eligible calls would prompt under your current rules. Today's settings are not assumed to be historical settings.</tspan></text>
+<text x="16" y="256"><tspan fill="#e6e6e6">Unknown historical context: 0 calls lack a recorded mode; historical settings are unknown for 81 calls.</tspan></text>
+<text x="16" y="274"><tspan fill="#e6e6e6">Excluded from this replay: 0 auto/bypass calls. Coverage: 0 unknown entries, 1 malformed lines.</tspan></text>
+<text x="16" y="292"></text>
+<text x="16" y="310"><tspan fill="#e6e6e6" font-weight="bold">Current-rule replay groups (including unknown PowerShell outcomes)</tspan></text>
+<text x="16" y="328"><tspan fill="#e6e6e6">  </tspan><tspan fill="#e6e6e6" font-weight="bold">  14</tspan><tspan fill="#e6e6e6">  Bash: npm test  </tspan><tspan fill="#ff6b6b">high risk</tspan></text>
+<text x="16" y="346"><tspan fill="#8a8f98">        e.g. npm test -- --coverage  |  npm test</tspan></text>
+<text x="16" y="364"><tspan fill="#8a8f98">        keep prompting: it runs project or package code, including scripts that can change independently of this rule</tspan></text>
+<text x="16" y="382"><tspan fill="#e6e6e6">  </tspan><tspan fill="#e6e6e6" font-weight="bold">   9</tspan><tspan fill="#e6e6e6">  Bash: npm run build + Bash: npm test  </tspan><tspan fill="#ff6b6b">high risk</tspan></text>
+<text x="16" y="400"><tspan fill="#8a8f98">        e.g. npm run build &amp;&amp; npm test</tspan></text>
+<text x="16" y="418"><tspan fill="#8a8f98">        one compound invocation; review each constituent: keep prompting: it runs project or package code, including scripts that can change independently of this rule; keep prompting: it runs project or package code, including scripts that can change independently of this rule</tspan></text>
+<text x="16" y="436"><tspan fill="#e6e6e6">  </tspan><tspan fill="#e6e6e6" font-weight="bold">   7</tspan><tspan fill="#e6e6e6">  Edit: src/  </tspan><tspan fill="#5af78e">low risk</tspan></text>
+<text x="16" y="454"><tspan fill="#8a8f98">        e.g. src/orders0.ts  |  src/orders1.ts  |  src/orders2.ts</tspan></text>
+<text x="16" y="472"><tspan fill="#e6e6e6">        rule: </tspan><tspan fill="#8be9fd">Edit(/src/**)</tspan><tspan fill="#8a8f98">  or switch to acceptEdits mode (Shift+Tab) for the session</tspan></text>
+<text x="16" y="490"><tspan fill="#e6e6e6">  </tspan><tspan fill="#e6e6e6" font-weight="bold">   5</tspan><tspan fill="#e6e6e6">  Bash: git add + Bash: git commit  </tspan><tspan fill="#f3f99d">review</tspan></text>
+<text x="16" y="508"><tspan fill="#8a8f98">        e.g. git add -A &amp;&amp; git commit -m "wip"</tspan></text>
+<text x="16" y="526"><tspan fill="#8a8f98">        one compound invocation; review each constituent: review first: it changes your repository; hooks may execute code; review first: it changes your repository; hooks may execute code</tspan></text>
+<text x="16" y="544"><tspan fill="#e6e6e6">  </tspan><tspan fill="#e6e6e6" font-weight="bold">   5</tspan><tspan fill="#e6e6e6">  mcp__github__list_issues  </tspan><tspan fill="#5af78e">low risk</tspan></text>
+<text x="16" y="562"><tspan fill="#8a8f98">        e.g. mcp__github__list_issues</tspan></text>
+<text x="16" y="580"><tspan fill="#e6e6e6">        rule: </tspan><tspan fill="#8be9fd">mcp__github__list_issues</tspan></text>
+<text x="16" y="598"><tspan fill="#e6e6e6">  </tspan><tspan fill="#e6e6e6" font-weight="bold">   4</tspan><tspan fill="#e6e6e6">  Edit: test/  </tspan><tspan fill="#5af78e">low risk</tspan></text>
+<text x="16" y="616"><tspan fill="#8a8f98">        e.g. test/orders0.test.ts  |  test/orders1.test.ts  |  test/orders2.test.ts</tspan></text>
+<text x="16" y="634"><tspan fill="#e6e6e6">        rule: </tspan><tspan fill="#8be9fd">Edit(/test/**)</tspan><tspan fill="#8a8f98">  or switch to acceptEdits mode (Shift+Tab) for the session</tspan></text>
+<text x="16" y="652"><tspan fill="#8a8f98">  …6 smaller groups; add --all to see them</tspan></text>
+<text x="16" y="670"></text>
+<text x="16" y="688"><tspan fill="#e6e6e6" font-weight="bold">Candidate rules that would cover 20 of those 55 replayed approval requests</tspan><tspan fill="#8a8f98">  (review before editing settings)</tspan></text>
+<text x="16" y="706"><tspan fill="#e6e6e6">  {</tspan></text>
+<text x="16" y="724"><tspan fill="#e6e6e6">    "permissions": {</tspan></text>
+<text x="16" y="742"><tspan fill="#e6e6e6">      "allow": [</tspan></text>
+<text x="16" y="760"><tspan fill="#e6e6e6">        "Edit(/src/**)",</tspan></text>
+<text x="16" y="778"><tspan fill="#e6e6e6">        "mcp__github__list_issues",</tspan></text>
+<text x="16" y="796"><tspan fill="#e6e6e6">        "Edit(/test/**)",</tspan></text>
+<text x="16" y="814"><tspan fill="#e6e6e6">        "WebFetch(domain:docs.stripe.com)"</tspan></text>
+<text x="16" y="832"><tspan fill="#e6e6e6">      ]</tspan></text>
+<text x="16" y="850"><tspan fill="#e6e6e6">    }</tspan></text>
+<text x="16" y="868"><tspan fill="#e6e6e6">  }</tspan></text>
+<text x="16" y="886"></text>
+<text x="16" y="904"><tspan fill="#e6e6e6" font-weight="bold">Review before allowing</tspan></text>
+<text x="16" y="922"><tspan fill="#e6e6e6">  </tspan><tspan fill="#8be9fd">mcp__github__create_issue</tspan><tspan fill="#e6e6e6">  </tspan><tspan fill="#8a8f98">review first: this MCP tool may change data</tspan></text>
+<text x="16" y="940"><tspan fill="#e6e6e6">  </tspan><tspan fill="#8be9fd">Read(~/notes/**)</tspan><tspan fill="#e6e6e6">  </tspan><tspan fill="#8a8f98">review first: outside the project; add the folder to additionalDirectories if Claude should read there</tspan></text>
+<text x="16" y="958"></text>
+<text x="16" y="976"><tspan fill="#e6e6e6" font-weight="bold">Better left prompting</tspan></text>
+<text x="16" y="994"><tspan fill="#e6e6e6">  Bash: npm test  </tspan><tspan fill="#8a8f98">keep prompting: it runs project or package code, including scripts that can change independently of this rule</tspan></text>
+<text x="16" y="1012"><tspan fill="#e6e6e6">  Bash: npm run build + Bash: npm test  </tspan><tspan fill="#8a8f98">one compound invocation; review each constituent: keep prompting: it runs project or package code, including scripts that can change independently of this rule; keep prompting: it runs project or package code, including scripts that can change independently of this rule</tspan></text>
+<text x="16" y="1030"><tspan fill="#e6e6e6">  Bash: git add + Bash: git commit  </tspan><tspan fill="#8a8f98">one compound invocation; review each constituent: review first: it changes your repository; hooks may execute code; review first: it changes your repository; hooks may execute code</tspan></text>
+<text x="16" y="1048"><tspan fill="#e6e6e6">  Bash: rm  </tspan><tspan fill="#8a8f98">keep prompting: it deletes or overwrites data</tspan></text>
+<text x="16" y="1066"><tspan fill="#e6e6e6">  Bash: curl  </tspan><tspan fill="#8a8f98">keep prompting: it reaches the network and can send your files anywhere</tspan></text>
+<text x="16" y="1084"></text>
+<text x="16" y="1102"><tspan fill="#e6e6e6" font-weight="bold">Rule check</tspan></text>
+<text x="16" y="1120"><tspan fill="#e6e6e6">  </tspan><tspan fill="#ff6b6b">HIGH</tspan><tspan fill="#e6e6e6">  </tspan><tspan fill="#8be9fd">Bash(npx:*)</tspan><tspan fill="#e6e6e6"> "npx anything" downloads and runs any package</tspan></text>
+<text x="16" y="1138"><tspan fill="#8a8f98">        in project settings ~\code\shop-api\.claude\settings.json</tspan></text>
+<text x="16" y="1156"><tspan fill="#e6e6e6">        fix: allow specific subcommands, e.g. Bash(npx &lt;specific args&gt;)</tspan></text>
+<text x="16" y="1174"><tspan fill="#e6e6e6">  </tspan><tspan fill="#f3f99d">WARN</tspan><tspan fill="#e6e6e6">  </tspan><tspan fill="#8be9fd">Write(src/**)</tspan><tspan fill="#e6e6e6"> never takes effect: Write(path) rules never match; use Edit(path)</tspan></text>
+<text x="16" y="1192"><tspan fill="#8a8f98">        in user settings ~\.claude\settings.json</tspan></text>
+<text x="16" y="1210"><tspan fill="#e6e6e6">        fix: Edit(src/**)</tspan></text>
+<text x="16" y="1228"><tspan fill="#e6e6e6">  </tspan><tspan fill="#f3f99d">WARN</tspan><tspan fill="#e6e6e6">  </tspan><tspan fill="#8be9fd">mcp__github(list_issues)</tspan><tspan fill="#e6e6e6"> never takes effect: MCP rules with parentheses are skipped; use mcp__server__tool</tspan></text>
+<text x="16" y="1246"><tspan fill="#8a8f98">        in user settings ~\.claude\settings.json</tspan></text>
+<text x="16" y="1264"><tspan fill="#e6e6e6">        fix: mcp__github__list_issues</tspan></text>
+<text x="16" y="1282"><tspan fill="#e6e6e6">  </tspan><tspan fill="#f3f99d">WARN</tspan><tspan fill="#e6e6e6">  </tspan><tspan fill="#8be9fd">Bash(npm run lint)</tspan><tspan fill="#e6e6e6"> allows a command that runs project or package code, including scripts that can change independently of this rule</tspan></text>
+<text x="16" y="1300"><tspan fill="#8a8f98">        in project settings ~\code\shop-api\.claude\settings.json</tspan></text>
+<text x="16" y="1318"><tspan fill="#e6e6e6">  </tspan><tspan fill="#f3f99d">WARN</tspan><tspan fill="#e6e6e6">  </tspan><tspan fill="#8be9fd">Bash(npm install &amp;&amp; npm test)</tspan><tspan fill="#e6e6e6"> never matches: compound commands are split and each part is checked on its own</tspan></text>
+<text x="16" y="1336"><tspan fill="#8a8f98">        in project settings ~\code\shop-api\.claude\settings.json</tspan></text>
+<text x="16" y="1354"><tspan fill="#e6e6e6">        fix: allow each part, e.g. Bash(npm install), Bash(npm test)</tspan></text>
+</g></svg>

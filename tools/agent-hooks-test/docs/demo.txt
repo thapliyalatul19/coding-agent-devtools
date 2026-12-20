@@ -1,0 +1,161 @@
+$ npx agent-hooks-test
+11 hooks from 6 files (Claude Code: 9, Codex: 2)
+note Codex runs a non-managed hook only after you review and trust it (/hooks in the Codex CLI).
+
+PreToolUse (4)
+  #1  matcher "Edit|Write"  user  ~/.claude/settings.json
+       node ~/.claude/hooks/guard-env.mjs  timeout 10s
+  #3  matcher "Bash"  project  .claude/settings.json
+       node "$CLAUDE_PROJECT_DIR/.claude/hooks/block-rm.mjs"  timeout 5s
+  #4  matcher "bash"  project  .claude/settings.json
+       node "$CLAUDE_PROJECT_DIR/.claude/hooks/ask-push.mjs"  timeout 600s default
+  #8  matcher "mcp__github"  local  .claude/settings.local.json
+       node ~/.claude/hooks/log.mjs  timeout 3000s
+
+Notification (1)
+  #2  matcher "permission-prompt"  user  ~/.claude/settings.json
+       node ~/.claude/hooks/log.mjs  timeout 600s default
+
+PreTooluse (1)
+  #5  matcher "Read"  project  .claude/settings.json
+       node "$CLAUDE_PROJECT_DIR/.claude/hooks/block-rm.mjs"  timeout 600s default
+
+PostToolUse (2)
+  #6  matcher "Write|Edit"  project  .claude/settings.json
+       python3 .claude/hooks/check_types.py  timeout 600s default
+  #9  matcher "Write|Edit"  plugin format-on-save@demo-tools  ~/.claude/plugins/cache/demo-tools/format-on-save/1.2.0/hooks/hooks.json
+       node "${CLAUDE_PLUGIN_ROOT}/scripts/format.mjs"  timeout 30s
+
+Stop (1)
+  #7  matcher (all)  project  .claude/settings.json
+       node "$CLAUDE_PROJECT_DIR/.claude/hooks/crash.mjs"  timeout 20s
+
+Codex PreToolUse (1)
+  #10  matcher "^Bash$"  codex-user  ~/.codex/hooks.json
+       node ~/.codex/hooks/block-rm.mjs  timeout 10s
+
+Codex Stop (1)
+  #11  matcher (all)  codex-user  ~/.codex/config.toml
+       node ~/.codex/hooks/log.mjs  timeout 10s
+
+Codex notify (~/.codex/config.toml)
+       notify-send Codex  runs after each turn with a JSON argument; not a hook, not run by this tool
+
+Files read
+  user             ~/.claude/settings.json  2 hooks
+  project          .claude/settings.json  5 hooks
+  local            .claude/settings.local.json  1 hook
+  plugin format-on-save@demo-tools ~/.claude/plugins/cache/demo-tools/format-on-save/1.2.0/hooks/hooks.json  1 hook
+  codex-user       ~/.codex/hooks.json  1 hook
+  codex-user       ~/.codex/config.toml  1 hook
+  codex-project    .codex/hooks.json  not found
+  codex-project    .codex/config.toml  not found
+
+Lint: 4 errors, 3 warnings, 1 note
+  ERROR matcher-case  #4 PreToolUse "bash" (project)
+        "bash" never matches: names are case-sensitive and the tool is "Bash"
+        fix: write "Bash"
+  ERROR unknown-event  #5 PreTooluse "Read" (project)
+        "PreTooluse" is not a Claude Code hook event, so this hook never fires; did you mean "PreToolUse"?
+        fix: rename the key to "PreToolUse"
+  ERROR missing-script  #6 PostToolUse "Write|Edit" (project)
+        script not found: ~/code/shop-api/.claude/hooks/check_types.py
+        fix: fix the path; a hook that cannot start does not block anything unless "onFailure": "block" is set
+  ERROR matcher-mcp-prefix  #8 PreToolUse "mcp__github" (local)
+        "mcp__github" is compared as an exact tool name and matches no tool; MCP tools are named mcp__<server>__<tool>
+        fix: use "mcp__github__.*" to match every tool of that server
+  WARN  matcher-unknown  #2 Notification "permission-prompt" (user)
+        "permission-prompt" is not a known Notification matcher value; did you mean "permission_prompt"?
+        fix: write "permission_prompt"
+  WARN  relative-path  #6 PostToolUse "Write|Edit" (project)
+        script path is relative, so it breaks when the current directory changes (after cd, in subfolders and worktrees)
+        fix: prefix it with "$CLAUDE_PROJECT_DIR/" (quoted), or use an absolute path
+  WARN  timeout-units  #8 PreToolUse "mcp__github" (local)
+        timeout 3000 is in seconds (50 minutes); did you mean milliseconds?
+        fix: use 3
+  NOTE  powershell-gap  #3 PreToolUse "Bash" (project)
+        a Bash guard does not run for the PowerShell tool, which Claude uses on Windows
+        fix: match "Bash|PowerShell" if the project is used on Windows
+
+Next: agent-hooks-test match PreToolUse Bash   |   agent-hooks-test run (runs your hook commands)
+
+$ npx agent-hooks-test match PreToolUse Bash --input '{"command":"git push --force"}'
+PreToolUse Bash: 1 of 5 PreToolUse hooks would fire (4 on other events)
+  no    #1 matcher "Edit|Write"  user  ~/.claude/settings.json
+        node ~/.claude/hooks/guard-env.mjs
+        - "Edit|Write" is an exact list (Edit, Write) and "Bash" is not in it
+  FIRES #3 matcher "Bash"  project  .claude/settings.json
+        node "$CLAUDE_PROJECT_DIR/.claude/hooks/block-rm.mjs"
+        - exact match "Bash" in "Bash"
+  no    #4 matcher "bash"  project  .claude/settings.json
+        node "$CLAUDE_PROJECT_DIR/.claude/hooks/ask-push.mjs"
+        - exact names are case-sensitive: "bash" is not "Bash"
+  no    #5 matcher "Read"  project  .claude/settings.json
+        node "$CLAUDE_PROJECT_DIR/.claude/hooks/block-rm.mjs"
+        - registered under "PreTooluse"; event names are case-sensitive, so it never fires for PreToolUse
+  no    #8 matcher "mcp__github"  local  .claude/settings.local.json
+        node ~/.claude/hooks/log.mjs
+        - "mcp__github" is an exact list (mcp__github) and "Bash" is not in it
+
+Codex PreToolUse Bash: 1 of 1 PreToolUse hook would fire (1 on other events)
+  FIRES #10 matcher "^Bash$"  codex-user  ~/.codex/hooks.json
+        node ~/.codex/hooks/block-rm.mjs
+        - regex /^Bash$/ matches "Bash"
+
+
+$ npx agent-hooks-test run bash-rm-rf write-env bash-write-env stop
+Bash: rm -rf /  -> DENY
+   #3 exit 2    46ms  deny  node "$CLAUDE_PROJECT_DIR/.claude/hooks/block-rm.mjs"
+      stderr: Blocked: recursive delete is not allowed (rm -rf /)
+
+Write: .env  -> DENY
+   #1 exit 0    44ms  deny  json  node ~/.claude/hooks/guard-env.mjs
+      reason: .env files hold secrets; edit .env.example instead
+
+Bash: write .env through the shell  -> NONE
+   #3 exit 0    44ms  none  node "$CLAUDE_PROJECT_DIR/.claude/hooks/block-rm.mjs"
+
+Stop  -> NONE
+   #7 exit 1    45ms  none  node "$CLAUDE_PROJECT_DIR/.claude/hooks/crash.mjs"
+      reason: exited 1
+      stderr: file://~/code/shop-api/.claude/hooks/crash.mjs:5 console.log(cfg.rules.length); ^ TypeError: Cannot read properties of undefi...
+
+Bash: rm -rf /  [Codex] -> DENY
+   #10 exit 2    42ms  deny  node ~/.codex/hooks/block-rm.mjs
+      stderr: Blocked: recursive delete is not allowed (rm -rf /)
+
+Bash: write .env through the shell  [Codex] -> NONE
+   #10 exit 0    44ms  none  node ~/.codex/hooks/block-rm.mjs
+
+Stop  [Codex] -> NONE
+   #11 exit 0    46ms  none  node ~/.codex/hooks/log.mjs
+
+1 hook run failed, timed out or printed invalid output.
+
+$ npx agent-hooks-test test
+hooks.test.json
+  PASS  rm -rf / is blocked  (deny, 1 hook)
+  FAIL  git push asks first  (none, 1 hook)
+        expected ask, got none
+        #3 exit 0    44ms  none  node "$CLAUDE_PROJECT_DIR/.claude/hooks/block-rm.mjs"
+        #1 matcher "Edit|Write" did not fire: "Edit|Write" is an exact list (Edit, Write) and "Bash" is not in it
+        #4 matcher "bash" did not fire: exact names are case-sensitive: "bash" is not "Bash"
+        #5 matcher "Read" did not fire: registered under "PreTooluse"; event names are case-sensitive, so it never fires for PreToolUse
+        #8 matcher "mcp__github" did not fire: "mcp__github" is an exact list (mcp__github) and "Bash" is not in it
+  PASS  Writing .env is blocked  (deny, 1 hook)
+  FAIL  Writing .env through the shell is blocked  (none, 1 hook)
+        expected it to be blocked, but it went through (none)
+        #3 exit 0    44ms  none  node "$CLAUDE_PROJECT_DIR/.claude/hooks/block-rm.mjs"
+        #1 matcher "Edit|Write" did not fire: "Edit|Write" is an exact list (Edit, Write) and "Bash" is not in it
+        #4 matcher "bash" did not fire: exact names are case-sensitive: "bash" is not "Bash"
+        #5 matcher "Read" did not fire: registered under "PreTooluse"; event names are case-sensitive, so it never fires for PreToolUse
+        #8 matcher "mcp__github" did not fire: "mcp__github" is an exact list (mcp__github) and "Bash" is not in it
+  PASS  Editing src/app.ts is not blocked  (none, 1 hook)
+  FAIL  No hook fails when Claude stops  (none, 1 hook)
+        hook #7 failed: exited 1
+        #7 exit 1    43ms  none  node "$CLAUDE_PROJECT_DIR/.claude/hooks/crash.mjs"
+           reason: exited 1
+           stderr: file://~/code/shop-api/.claude/hooks/crash.mjs:5 console.log(cfg.rules.length); ^ TypeError: Cannot read properties of undefi...
+
+3 passed, 3 failed
+

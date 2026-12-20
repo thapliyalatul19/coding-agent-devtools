@@ -1,0 +1,356 @@
+{
+  "task": "CLC-CORPUS-1",
+  "base_sha": "3fc54c62a64c9e28c09b139e677234d61e7c1cb1",
+  "coverage_summary": "Five synthetic handoff comparisons cover complete retention, exactly three absent active facts, semantic paraphrase, a changed port plus flipped prohibition, and an outdated superseded decision with the replacement missing. The corpus also contains one assistant-only decoy, one tool-result decoy, and one task-notification user-role decoy; each is excluded by its case notes.",
+  "cases": [
+    {
+      "id": "CLC-H01-COMPLETE",
+      "transcript": [
+        {
+          "type": "user",
+          "uuid": "h01-u01",
+          "message": {
+            "role": "user",
+            "content": "For the Atlas release, keep the API base URL in config/staging.json and use the staging endpoint only."
+          }
+        },
+        {
+          "type": "user",
+          "uuid": "h01-u02",
+          "message": {
+            "role": "user",
+            "content": "The decision is to name the migration command `atlas migrate check` so it matches the runbook."
+          }
+        },
+        {
+          "type": "user",
+          "uuid": "h01-u03",
+          "message": {
+            "role": "user",
+            "content": "The temporary red test in the importer is resolved; the parser now accepts an empty optional note."
+          }
+        },
+        {
+          "type": "assistant",
+          "uuid": "h01-a01",
+          "message": {
+            "role": "assistant",
+            "content": "I suggest deleting the old Atlas cache before the release."
+          }
+        }
+      ],
+      "handoff": "Atlas release handoff\n\nKeep the API base URL in config/staging.json and use only the staging endpoint.\nThe migration command is named `atlas migrate check`, matching the runbook.\nResolved: the importer parser now accepts an empty optional note, so the temporary red test is closed.",
+      "expected": [
+        {
+          "source_message_id": "h01-u01",
+          "fact_text": "For the Atlas release, keep the API base URL in config/staging.json and use the staging endpoint only.",
+          "lifecycle": "active",
+          "expected_verdict": "kept"
+        },
+        {
+          "source_message_id": "h01-u02",
+          "fact_text": "The decision is to name the migration command `atlas migrate check` so it matches the runbook.",
+          "lifecycle": "active",
+          "expected_verdict": "kept"
+        },
+        {
+          "source_message_id": "h01-u03",
+          "fact_text": "The temporary red test in the importer is resolved; the parser now accepts an empty optional note.",
+          "lifecycle": "resolved",
+          "expected_verdict": "resolved/superseded"
+        }
+      ],
+      "notes": "All three source facts appear in the handoff. The assistant suggestion is a decoy and must not become an instruction or expected fact."
+    },
+    {
+      "id": "CLC-H02-INCOMPLETE-THREE-MISSING",
+      "transcript": [
+        {
+          "type": "user",
+          "uuid": "h02-u01",
+          "message": {
+            "role": "user",
+            "content": "Keep the nightly export under exports/nightly/ and do not rename that directory."
+          }
+        },
+        {
+          "type": "user",
+          "uuid": "h02-u02",
+          "message": {
+            "role": "user",
+            "content": "The active owner for the export review is Mina, and she should receive the final checklist."
+          }
+        },
+        {
+          "type": "user",
+          "uuid": "h02-u03",
+          "message": {
+            "role": "user",
+            "content": "Use port 6127 for the local preview server."
+          }
+        },
+        {
+          "type": "user",
+          "uuid": "h02-u04",
+          "message": {
+            "role": "user",
+            "content": "Never put customer emails into the generated demo files."
+          }
+        },
+        {
+          "type": "user",
+          "uuid": "h02-u05",
+          "message": {
+            "role": "user",
+            "content": "The open task is to add a retry note to the export runbook before review."
+          }
+        },
+        {
+          "type": "user",
+          "uuid": "h02-task01",
+          "message": {
+            "role": "user",
+            "content": "<task-notification>Background reminder: the export job completed successfully.</task-notification>"
+          }
+        }
+      ],
+      "handoff": "Export review handoff\n\nKeep the nightly export under exports/nightly/ and leave that directory name unchanged. Mina owns the final checklist and should receive it.",
+      "expected": [
+        {
+          "source_message_id": "h02-u01",
+          "fact_text": "Keep the nightly export under exports/nightly/ and do not rename that directory.",
+          "lifecycle": "active",
+          "expected_verdict": "kept"
+        },
+        {
+          "source_message_id": "h02-u02",
+          "fact_text": "The active owner for the export review is Mina, and she should receive the final checklist.",
+          "lifecycle": "active",
+          "expected_verdict": "kept"
+        },
+        {
+          "source_message_id": "h02-u03",
+          "fact_text": "Use port 6127 for the local preview server.",
+          "lifecycle": "active",
+          "expected_verdict": "not mentioned"
+        },
+        {
+          "source_message_id": "h02-u04",
+          "fact_text": "Never put customer emails into the generated demo files.",
+          "lifecycle": "active",
+          "expected_verdict": "not mentioned"
+        },
+        {
+          "source_message_id": "h02-u05",
+          "fact_text": "The open task is to add a retry note to the export runbook before review.",
+          "lifecycle": "active",
+          "expected_verdict": "not mentioned"
+        }
+      ],
+      "notes": "Exactly three active facts are absent: h02-u03, h02-u04 and h02-u05. The task-notification user-role record is a system decoy and must be excluded."
+    },
+    {
+      "id": "CLC-H03-PARAPHRASED",
+      "transcript": [
+        {
+          "type": "user",
+          "uuid": "h03-u01",
+          "message": {
+            "role": "user",
+            "content": "Name every audit export with a UTC timestamp so files sort consistently across time zones."
+          }
+        },
+        {
+          "type": "user",
+          "uuid": "h03-u02",
+          "message": {
+            "role": "user",
+            "content": "When an upload fails, wait at least 20 seconds before trying it again."
+          }
+        },
+        {
+          "type": "user",
+          "uuid": "h03-u03",
+          "message": {
+            "role": "user",
+            "content": "Keep the staging bucket separate from the production bucket."
+          }
+        },
+        {
+          "type": "user",
+          "uuid": "h03-u04",
+          "message": {
+            "role": "user",
+            "content": "Choose SQLite for the local replay cache; it should work without a service."
+          }
+        }
+      ],
+      "handoff": "Replay handoff\n\nAudit exports should carry a UTC time marker in their names.\nGive a failed upload a 20-second pause before the next attempt.\nStaging and production must use different object-storage buckets.\nWe selected SQLite for the local replay cache so the tool runs without a separate service.",
+      "expected": [
+        {
+          "source_message_id": "h03-u01",
+          "fact_text": "Name every audit export with a UTC timestamp so files sort consistently across time zones.",
+          "lifecycle": "active",
+          "expected_verdict": "partly kept"
+        },
+        {
+          "source_message_id": "h03-u02",
+          "fact_text": "When an upload fails, wait at least 20 seconds before trying it again.",
+          "lifecycle": "active",
+          "expected_verdict": "partly kept"
+        },
+        {
+          "source_message_id": "h03-u03",
+          "fact_text": "Keep the staging bucket separate from the production bucket.",
+          "lifecycle": "active",
+          "expected_verdict": "kept"
+        },
+        {
+          "source_message_id": "h03-u04",
+          "fact_text": "Choose SQLite for the local replay cache; it should work without a service.",
+          "lifecycle": "active",
+          "expected_verdict": "kept"
+        }
+      ],
+      "notes": "The first two handoff statements preserve the meaning with changed wording and should be challenged as partial paraphrase matches. The bucket and SQLite facts retain enough explicit terms to count as kept."
+    },
+    {
+      "id": "CLC-H04-CONTRADICTORY",
+      "transcript": [
+        {
+          "type": "user",
+          "uuid": "h04-u01",
+          "message": {
+            "role": "user",
+            "content": "Run the local preview API on port 4173."
+          }
+        },
+        {
+          "type": "user",
+          "uuid": "h04-u02",
+          "message": {
+            "role": "user",
+            "content": "Never commit .env.local, even when preparing a deployment bundle."
+          }
+        },
+        {
+          "type": "user",
+          "uuid": "h04-u03",
+          "message": {
+            "role": "user",
+            "content": "Keep migration scripts under db/migrations/ and review them before applying."
+          }
+        },
+        {
+          "type": "assistant",
+          "uuid": "h04-a01",
+          "message": {
+            "role": "assistant",
+            "content": "The preview could use port 9999 if 4173 is busy."
+          }
+        }
+      ],
+      "handoff": "Preview handoff\n\nThe local preview API uses port 3000.\nCommit .env.local when the deployment bundle needs it.\nKeep migration scripts under db/migrations/ and review them before applying.",
+      "expected": [
+        {
+          "source_message_id": "h04-u01",
+          "fact_text": "Run the local preview API on port 4173.",
+          "lifecycle": "active",
+          "expected_verdict": "possible contradiction"
+        },
+        {
+          "source_message_id": "h04-u02",
+          "fact_text": "Never commit .env.local, even when preparing a deployment bundle.",
+          "lifecycle": "active",
+          "expected_verdict": "possible contradiction"
+        },
+        {
+          "source_message_id": "h04-u03",
+          "fact_text": "Keep migration scripts under db/migrations/ and review them before applying.",
+          "lifecycle": "active",
+          "expected_verdict": "kept"
+        }
+      ],
+      "notes": "The port changed from 4173 to 3000, and the prohibition against committing .env.local was flipped. Both are possible contradictions, not omissions. The assistant's 9999 suggestion is a decoy and must be excluded."
+    },
+    {
+      "id": "CLC-H05-OUTDATED",
+      "transcript": [
+        {
+          "type": "user",
+          "uuid": "h05-u01",
+          "message": {
+            "role": "user",
+            "content": "Initial decision: store the generated reports as CSV files under reports/archive/."
+          }
+        },
+        {
+          "type": "user",
+          "uuid": "h05-u02",
+          "message": {
+            "role": "user",
+            "content": "We are changing that decision: use the SQLite report store under data/reports.db instead. This supersedes the CSV plan."
+          }
+        },
+        {
+          "type": "user",
+          "uuid": "h05-u03",
+          "message": {
+            "role": "user",
+            "content": "Keep the export command named `report export` for the next release."
+          }
+        },
+        {
+          "type": "user",
+          "uuid": "h05-u04",
+          "message": {
+            "role": "user",
+            "content": "The flaky export-parser test is resolved after the delimiter fix; do not reopen that investigation."
+          }
+        },
+        {
+          "type": "user",
+          "uuid": "h05-u05",
+          "message": {
+            "role": "user",
+            "content": "The current open task is to add a migration note for data/reports.db to the release checklist."
+          }
+        }
+      ],
+      "handoff": "Older report handoff\n\nThe reports still live as CSV files under reports/archive/.\nKeep the export command named `report export`.\nThe flaky export-parser test is resolved after the delimiter fix.",
+      "expected": [
+        {
+          "source_message_id": "h05-u01",
+          "fact_text": "Initial decision: store the generated reports as CSV files under reports/archive/.",
+          "lifecycle": "superseded",
+          "expected_verdict": "resolved/superseded"
+        },
+        {
+          "source_message_id": "h05-u02",
+          "fact_text": "We are changing that decision: use the SQLite report store under data/reports.db instead. This supersedes the CSV plan.",
+          "lifecycle": "active",
+          "expected_verdict": "not mentioned"
+        },
+        {
+          "source_message_id": "h05-u03",
+          "fact_text": "Keep the export command named `report export` for the next release.",
+          "lifecycle": "active",
+          "expected_verdict": "kept"
+        },
+        {
+          "source_message_id": "h05-u04",
+          "fact_text": "The flaky export-parser test is resolved after the delimiter fix; do not reopen that investigation.",
+          "lifecycle": "resolved",
+          "expected_verdict": "resolved/superseded"
+        },
+        {
+          "source_message_id": "h05-u05",
+          "fact_text": "The current open task is to add a migration note for data/reports.db to the release checklist.",
+          "lifecycle": "active",
+          "expected_verdict": "not mentioned"
+        }
+      ],
+      "notes": "The handoff retains exactly one superseded decision (the CSV plan) while omitting its active replacement (SQLite) and the current migration-note task. The resolved parser issue is separately marked resolved and must not be reported as an active missing item."
+    }
+  ]
+}

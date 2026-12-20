@@ -1,0 +1,24 @@
+{
+  "name": "agent-hooks-test",
+  "displayName": "Hook Tester for Claude Code and Codex",
+  "version": "0.1.0",
+  "description": "Check why Claude Code and Codex hooks do not fire, then run them against synthetic sample events.",
+  "author": {
+    "name": "Atul Thapliyal"
+  },
+  "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-hooks-test#readme",
+  "repository": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-hooks-test",
+  "license": "Apache-2.0",
+  "keywords": [
+    "claude code",
+    "hooks",
+    "PreToolUse",
+    "hook testing",
+    "codex",
+    "guardrails",
+    "settings.json",
+    "agent security",
+    "ci",
+    "developer tools"
+  ]
+}

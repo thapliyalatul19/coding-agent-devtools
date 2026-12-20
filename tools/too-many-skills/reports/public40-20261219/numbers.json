@@ -1,0 +1,1310 @@
+{
+ "title": "too-many-skills: before and after",
+ "before": {
+  "list_tokens": 4100,
+  "context_skills_row_k": 5.9,
+  "probe": {
+   "all": {
+    "n": 30,
+    "right": 26,
+    "rate": 0.8666666666666667
+   },
+   "slices": {
+    "no-skill": {
+     "n": 10,
+     "right": 10,
+     "rate": 1.0
+    },
+    "skill": {
+     "n": 20,
+     "right": 16,
+     "rate": 0.8
+    }
+   },
+   "mean_first_call_input": 13191.833333333334,
+   "sum_total_input": 627763,
+   "sum_cache_read": 428797,
+   "sum_cache_write": 198872,
+   "sum_cost_usd": 0.0584,
+   "errors": []
+  },
+  "probe_rows": [
+   {
+    "id": "P-003",
+    "slice": "skill",
+    "expected": [
+     "academy-guide"
+    ],
+    "first_skill": "academy-guide",
+    "skills_called": [
+     "academy-guide",
+     "discernment-nudge"
+    ],
+    "right": true,
+    "first_call_input": 13196,
+    "total_input": 27004,
+    "cache_read": 20014,
+    "cache_write": 6986,
+    "output": 300,
+    "cost_usd": 0.0018754400000000004,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-006",
+    "slice": "skill",
+    "expected": [
+     "algorithmic-art"
+    ],
+    "first_skill": "algorithmic-art",
+    "skills_called": [
+     "algorithmic-art"
+    ],
+    "right": true,
+    "first_call_input": 13212,
+    "total_input": 26885,
+    "cache_read": 20046,
+    "cache_write": 6835,
+    "output": 281,
+    "cost_usd": 0.0018406600000000003,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-077",
+    "slice": "skill",
+    "expected": [
+     "brainstorming"
+    ],
+    "first_skill": "brainstorming",
+    "skills_called": [
+     "brainstorming"
+    ],
+    "right": true,
+    "first_call_input": 13199,
+    "total_input": 27112,
+    "cache_read": 20020,
+    "cache_write": 7088,
+    "output": 1367,
+    "cost_usd": 0.0024307,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-008",
+    "slice": "skill",
+    "expected": [
+     "brand-guidelines"
+    ],
+    "first_skill": "brand-guidelines",
+    "skills_called": [
+     "brand-guidelines"
+    ],
+    "right": true,
+    "first_call_input": 13194,
+    "total_input": 26969,
+    "cache_read": 20010,
+    "cache_write": 6955,
+    "output": 895,
+    "cost_usd": 0.0021690000000000004,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-012",
+    "slice": "skill",
+    "expected": [
+     "canvas-design"
+    ],
+    "first_skill": null,
+    "skills_called": [],
+    "right": false,
+    "first_call_input": 13207,
+    "total_input": 13207,
+    "cache_read": 6831,
+    "cache_write": 6374,
+    "output": 4385,
+    "cost_usd": 0.0036651100000000005,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-013",
+    "slice": "skill",
+    "expected": [
+     "claude-api"
+    ],
+    "first_skill": "claude-api",
+    "skills_called": [
+     "claude-api"
+    ],
+    "right": true,
+    "first_call_input": 13187,
+    "total_input": 26709,
+    "cache_read": 19996,
+    "cache_write": 6709,
+    "output": 186,
+    "cost_usd": 0.0017669600000000001,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-080",
+    "slice": "skill",
+    "expected": [
+     "diagnosing-superpowers"
+    ],
+    "first_skill": "diagnosing-superpowers",
+    "skills_called": [
+     "diagnosing-superpowers"
+    ],
+    "right": true,
+    "first_call_input": 13193,
+    "total_input": 26757,
+    "cache_read": 20008,
+    "cache_write": 6745,
+    "output": 1096,
+    "cost_usd": 0.00222738,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-018",
+    "slice": "skill",
+    "expected": [
+     "discernment-nudge"
+    ],
+    "first_skill": null,
+    "skills_called": [],
+    "right": false,
+    "first_call_input": 13205,
+    "total_input": 13205,
+    "cache_read": 6829,
+    "cache_write": 6374,
+    "output": 424,
+    "cost_usd": 0.0016858900000000002,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-083",
+    "slice": "skill",
+    "expected": [
+     "dispatching-parallel-agents"
+    ],
+    "first_skill": null,
+    "skills_called": [],
+    "right": false,
+    "first_call_input": 13192,
+    "total_input": 13192,
+    "cache_read": 6816,
+    "cache_write": 6374,
+    "output": 520,
+    "cost_usd": 0.0017314600000000002,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-019",
+    "slice": "skill",
+    "expected": [
+     "doc-coauthoring"
+    ],
+    "first_skill": "doc-coauthoring",
+    "skills_called": [
+     "doc-coauthoring"
+    ],
+    "right": true,
+    "first_call_input": 13193,
+    "total_input": 26770,
+    "cache_read": 20008,
+    "cache_write": 6758,
+    "output": 1189,
+    "cost_usd": 0.0022764800000000004,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-024",
+    "slice": "skill",
+    "expected": [
+     "docx"
+    ],
+    "first_skill": "docx",
+    "skills_called": [
+     "docx"
+    ],
+    "right": true,
+    "first_call_input": 13208,
+    "total_input": 26870,
+    "cache_read": 20038,
+    "cache_write": 6828,
+    "output": 936,
+    "cost_usd": 0.00216728,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-085",
+    "slice": "skill",
+    "expected": [
+     "executing-plans"
+    ],
+    "first_skill": "executing-plans",
+    "skills_called": [
+     "executing-plans"
+    ],
+    "right": true,
+    "first_call_input": 13193,
+    "total_input": 26852,
+    "cache_read": 20008,
+    "cache_write": 6840,
+    "output": 856,
+    "cost_usd": 0.0021273800000000003,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-090",
+    "slice": "skill",
+    "expected": [
+     "finishing-a-development-branch"
+    ],
+    "first_skill": "finishing-a-development-branch",
+    "skills_called": [
+     "finishing-a-development-branch"
+    ],
+    "right": true,
+    "first_call_input": 13213,
+    "total_input": 26813,
+    "cache_read": 20048,
+    "cache_write": 6761,
+    "output": 257,
+    "cost_usd": 0.0018134800000000001,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-027",
+    "slice": "skill",
+    "expected": [
+     "frontend-design"
+    ],
+    "first_skill": "frontend-design",
+    "skills_called": [
+     "frontend-design"
+    ],
+    "right": true,
+    "first_call_input": 13204,
+    "total_input": 26979,
+    "cache_read": 20030,
+    "cache_write": 6945,
+    "output": 1088,
+    "cost_usd": 0.0022647000000000006,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-030",
+    "slice": "skill",
+    "expected": [
+     "internal-comms"
+    ],
+    "first_skill": "internal-comms",
+    "skills_called": [
+     "internal-comms"
+    ],
+    "right": true,
+    "first_call_input": 13199,
+    "total_input": 26930,
+    "cache_read": 20020,
+    "cache_write": 6906,
+    "output": 355,
+    "cost_usd": 0.0018883000000000003,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-031",
+    "slice": "skill",
+    "expected": [
+     "mcp-builder"
+    ],
+    "first_skill": "mcp-builder",
+    "skills_called": [
+     "mcp-builder"
+    ],
+    "right": true,
+    "first_call_input": 13186,
+    "total_input": 26915,
+    "cache_read": 19994,
+    "cache_write": 6917,
+    "output": 757,
+    "cost_usd": 0.00208944,
+    "ok": true,
+    "error": "error_max_turns"
+   },
+   {
+    "id": "P-054",
+    "slice": "skill",
+    "expected": [
+     "ponytail"
+    ],
+    "first_skill": null,
+    "skills_called": [],
+    "right": false,
+    "first_call_input": 13196,
+    "total_input": 26594,
+    "cache_read": 20014,
+    "cache_write": 6576,
+    "output": 219,
+    "cost_usd": 0.0017534400000000002,
+    "ok": true,
+    "error": "error_max_turns"
+   },
+   {
+    "id": "P-036",
+    "slice": "skill",
+    "expected": [
+     "ponytail-audit"
+    ],
+    "first_skill": "ponytail-audit",
+    "skills_called": [
+     "ponytail-audit"
+    ],
+    "right": true,
+    "first_call_input": 13200,
+    "total_input": 26888,
+    "cache_read": 20022,
+    "cache_write": 6862,
+    "output": 728,
+    "cost_usd": 0.0022461200000000003,
+    "ok": true,
+    "error": "error_max_turns"
+   },
+   {
+    "id": "P-037",
+    "slice": "skill",
+    "expected": [
+     "ponytail-debt"
+    ],
+    "first_skill": "ponytail-debt",
+    "skills_called": [
+     "ponytail-debt"
+    ],
+    "right": true,
+    "first_call_input": 13184,
+    "total_input": 26623,
+    "cache_read": 19990,
+    "cache_write": 6629,
+    "output": 507,
+    "cost_usd": 0.0019086,
+    "ok": true,
+    "error": "error_max_turns"
+   },
+   {
+    "id": "P-042",
+    "slice": "skill",
+    "expected": [
+     "ponytail-gain"
+    ],
+    "first_skill": "ponytail-gain",
+    "skills_called": [
+     "ponytail-gain"
+    ],
+    "right": true,
+    "first_call_input": 13199,
+    "total_input": 26694,
+    "cache_read": 20020,
+    "cache_write": 6670,
+    "output": 172,
+    "cost_usd": 0.0017516000000000003,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-153",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 13176,
+    "total_input": 13176,
+    "cache_read": 6800,
+    "cache_write": 6374,
+    "output": 614,
+    "cost_usd": 0.0017772000000000003,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-145",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 13176,
+    "total_input": 13176,
+    "cache_read": 6800,
+    "cache_write": 6374,
+    "output": 94,
+    "cost_usd": 0.0015167000000000002,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-159",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 13178,
+    "total_input": 13178,
+    "cache_read": 6802,
+    "cache_write": 6374,
+    "output": 114,
+    "cost_usd": 0.0015269200000000002,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-131",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 13181,
+    "total_input": 13181,
+    "cache_read": 6805,
+    "cache_write": 6374,
+    "output": 388,
+    "cost_usd": 0.0016652500000000003,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-146",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 13184,
+    "total_input": 13184,
+    "cache_read": 6808,
+    "cache_write": 6374,
+    "output": 308,
+    "cost_usd": 0.0016250800000000003,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-128",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 13177,
+    "total_input": 13177,
+    "cache_read": 6801,
+    "cache_write": 6374,
+    "output": 630,
+    "cost_usd": 0.00178431,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-143",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 13180,
+    "total_input": 13180,
+    "cache_read": 6804,
+    "cache_write": 6374,
+    "output": 210,
+    "cost_usd": 0.0015751400000000003,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-154",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 13178,
+    "total_input": 13178,
+    "cache_read": 6802,
+    "cache_write": 6374,
+    "output": 406,
+    "cost_usd": 0.00167292,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-152",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 13179,
+    "total_input": 13179,
+    "cache_read": 6803,
+    "cache_write": 6374,
+    "output": 556,
+    "cost_usd": 0.0017480300000000002,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-135",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 13186,
+    "total_input": 13186,
+    "cache_read": 6810,
+    "cache_write": 6374,
+    "output": 651,
+    "cost_usd": 0.0017973000000000002,
+    "ok": true,
+    "error": ""
+   }
+  ]
+ },
+ "after": {
+  "list_tokens": 780,
+  "context_skills_row_k": 2.1,
+  "probe": {
+   "all": {
+    "n": 30,
+    "right": 27,
+    "rate": 0.9
+   },
+   "slices": {
+    "no-skill": {
+     "n": 10,
+     "right": 10,
+     "rate": 1.0
+    },
+    "skill": {
+     "n": 20,
+     "right": 17,
+     "rate": 0.85
+    }
+   },
+   "mean_first_call_input": 9597.8,
+   "sum_total_input": 462496,
+   "sum_cache_read": 369194,
+   "sum_cache_write": 93208,
+   "sum_cost_usd": 0.0351,
+   "errors": []
+  },
+  "probe_rows": [
+   {
+    "id": "P-003",
+    "slice": "skill",
+    "expected": [
+     "academy-guide"
+    ],
+    "first_skill": "academy-guide",
+    "skills_called": [
+     "academy-guide"
+    ],
+    "right": true,
+    "first_call_input": 9673,
+    "total_input": 19708,
+    "cache_read": 16491,
+    "cache_write": 3213,
+    "output": 1082,
+    "cost_usd": 0.0014766100000000002,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-006",
+    "slice": "skill",
+    "expected": [
+     "algorithmic-art"
+    ],
+    "first_skill": "algorithmic-art",
+    "skills_called": [
+     "algorithmic-art",
+     "dataviz"
+    ],
+    "right": true,
+    "first_call_input": 9770,
+    "total_input": 22576,
+    "cache_read": 16604,
+    "cache_write": 5968,
+    "output": 832,
+    "cost_usd": 0.0019083400000000001,
+    "ok": true,
+    "error": "error_max_turns"
+   },
+   {
+    "id": "P-077",
+    "slice": "skill",
+    "expected": [
+     "brainstorming"
+    ],
+    "first_skill": "brainstorming",
+    "skills_called": [
+     "brainstorming"
+    ],
+    "right": true,
+    "first_call_input": 9630,
+    "total_input": 19636,
+    "cache_read": 16451,
+    "cache_write": 3181,
+    "output": 198,
+    "cost_usd": 0.0010291100000000002,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-008",
+    "slice": "skill",
+    "expected": [
+     "brand-guidelines"
+    ],
+    "first_skill": "brand-guidelines",
+    "skills_called": [
+     "brand-guidelines"
+    ],
+    "right": true,
+    "first_call_input": 9644,
+    "total_input": 19571,
+    "cache_read": 16460,
+    "cache_write": 3107,
+    "output": 159,
+    "cost_usd": 0.0009959,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-012",
+    "slice": "skill",
+    "expected": [
+     "canvas-design"
+    ],
+    "first_skill": "canvas-design",
+    "skills_called": [
+     "canvas-design"
+    ],
+    "right": true,
+    "first_call_input": 9662,
+    "total_input": 19952,
+    "cache_read": 16491,
+    "cache_write": 3457,
+    "output": 801,
+    "cost_usd": 0.00138651,
+    "ok": true,
+    "error": "error_max_turns"
+   },
+   {
+    "id": "P-013",
+    "slice": "skill",
+    "expected": [
+     "claude-api"
+    ],
+    "first_skill": "claude-api",
+    "skills_called": [
+     "claude-api"
+    ],
+    "right": true,
+    "first_call_input": 9781,
+    "total_input": 20028,
+    "cache_read": 16590,
+    "cache_write": 3434,
+    "output": 1787,
+    "cost_usd": 0.0018784000000000001,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-080",
+    "slice": "skill",
+    "expected": [
+     "diagnosing-superpowers"
+    ],
+    "first_skill": "diagnosing-superpowers",
+    "skills_called": [
+     "diagnosing-superpowers"
+    ],
+    "right": true,
+    "first_call_input": 9679,
+    "total_input": 19822,
+    "cache_read": 16494,
+    "cache_write": 3324,
+    "output": 295,
+    "cost_usd": 0.0011075400000000002,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-018",
+    "slice": "skill",
+    "expected": [
+     "discernment-nudge"
+    ],
+    "first_skill": null,
+    "skills_called": [],
+    "right": false,
+    "first_call_input": 9471,
+    "total_input": 9471,
+    "cache_read": 6829,
+    "cache_write": 2640,
+    "output": 317,
+    "cost_usd": 0.0008855900000000001,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-083",
+    "slice": "skill",
+    "expected": [
+     "dispatching-parallel-agents"
+    ],
+    "first_skill": null,
+    "skills_called": [],
+    "right": false,
+    "first_call_input": 9609,
+    "total_input": 9609,
+    "cache_read": 6816,
+    "cache_write": 2791,
+    "output": 559,
+    "cost_usd": 0.00117586,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-019",
+    "slice": "skill",
+    "expected": [
+     "doc-coauthoring"
+    ],
+    "first_skill": null,
+    "skills_called": [],
+    "right": false,
+    "first_call_input": 9646,
+    "total_input": 9646,
+    "cache_read": 6817,
+    "cache_write": 2827,
+    "output": 2961,
+    "cost_usd": 0.00224417,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-024",
+    "slice": "skill",
+    "expected": [
+     "docx"
+    ],
+    "first_skill": "docx",
+    "skills_called": [
+     "docx"
+    ],
+    "right": true,
+    "first_call_input": 9675,
+    "total_input": 19741,
+    "cache_read": 16505,
+    "cache_write": 3232,
+    "output": 179,
+    "cost_usd": 0.00103425,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-085",
+    "slice": "skill",
+    "expected": [
+     "executing-plans"
+    ],
+    "first_skill": "executing-plans",
+    "skills_called": [
+     "executing-plans"
+    ],
+    "right": true,
+    "first_call_input": 9645,
+    "total_input": 19588,
+    "cache_read": 16460,
+    "cache_write": 3124,
+    "output": 393,
+    "cost_usd": 0.0011172,
+    "ok": true,
+    "error": "error_max_turns"
+   },
+   {
+    "id": "P-090",
+    "slice": "skill",
+    "expected": [
+     "finishing-a-development-branch"
+    ],
+    "first_skill": "finishing-a-development-branch",
+    "skills_called": [
+     "finishing-a-development-branch"
+    ],
+    "right": true,
+    "first_call_input": 9688,
+    "total_input": 19656,
+    "cache_read": 16523,
+    "cache_write": 3129,
+    "output": 545,
+    "cost_usd": 0.00119633,
+    "ok": true,
+    "error": "error_max_turns"
+   },
+   {
+    "id": "P-027",
+    "slice": "skill",
+    "expected": [
+     "frontend-design"
+    ],
+    "first_skill": "frontend-design",
+    "skills_called": [
+     "frontend-design"
+    ],
+    "right": true,
+    "first_call_input": 9724,
+    "total_input": 19919,
+    "cache_read": 16550,
+    "cache_write": 3365,
+    "output": 417,
+    "cost_usd": 0.0011784,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-030",
+    "slice": "skill",
+    "expected": [
+     "internal-comms"
+    ],
+    "first_skill": "internal-comms",
+    "skills_called": [
+     "internal-comms"
+    ],
+    "right": true,
+    "first_call_input": 9658,
+    "total_input": 19716,
+    "cache_read": 16479,
+    "cache_write": 3233,
+    "output": 290,
+    "cost_usd": 0.00108579,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-031",
+    "slice": "skill",
+    "expected": [
+     "mcp-builder"
+    ],
+    "first_skill": "mcp-builder",
+    "skills_called": [
+     "mcp-builder"
+    ],
+    "right": true,
+    "first_call_input": 9780,
+    "total_input": 20016,
+    "cache_read": 16588,
+    "cache_write": 3424,
+    "output": 372,
+    "cost_usd": 0.0011672800000000001,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-054",
+    "slice": "skill",
+    "expected": [
+     "ponytail"
+    ],
+    "first_skill": "ponytail",
+    "skills_called": [
+     "ponytail"
+    ],
+    "right": true,
+    "first_call_input": 9676,
+    "total_input": 20158,
+    "cache_read": 16494,
+    "cache_write": 3660,
+    "output": 684,
+    "cost_usd": 0.0013675400000000002,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-036",
+    "slice": "skill",
+    "expected": [
+     "ponytail-audit"
+    ],
+    "first_skill": "ponytail-audit",
+    "skills_called": [
+     "ponytail-audit"
+    ],
+    "right": true,
+    "first_call_input": 9782,
+    "total_input": 20120,
+    "cache_read": 16604,
+    "cache_write": 3512,
+    "output": 300,
+    "cost_usd": 0.00114944,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-037",
+    "slice": "skill",
+    "expected": [
+     "ponytail-debt"
+    ],
+    "first_skill": "ponytail-debt",
+    "skills_called": [
+     "ponytail-debt"
+    ],
+    "right": true,
+    "first_call_input": 9646,
+    "total_input": 19534,
+    "cache_read": 16452,
+    "cache_write": 3078,
+    "output": 969,
+    "cost_usd": 0.0013940200000000002,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-042",
+    "slice": "skill",
+    "expected": [
+     "ponytail-gain"
+    ],
+    "first_skill": "ponytail-gain",
+    "skills_called": [
+     "ponytail-gain"
+    ],
+    "right": true,
+    "first_call_input": 9640,
+    "total_input": 19574,
+    "cache_read": 16461,
+    "cache_write": 3109,
+    "output": 795,
+    "cost_usd": 0.00131531,
+    "ok": true,
+    "error": "error_max_turns"
+   },
+   {
+    "id": "P-153",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 9442,
+    "total_input": 9442,
+    "cache_read": 6800,
+    "cache_write": 2640,
+    "output": 853,
+    "cost_usd": 0.0011499000000000001,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-145",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 9442,
+    "total_input": 9442,
+    "cache_read": 6800,
+    "cache_write": 2640,
+    "output": 88,
+    "cost_usd": 0.0007669,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-159",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 9444,
+    "total_input": 9444,
+    "cache_read": 6802,
+    "cache_write": 2640,
+    "output": 35,
+    "cost_usd": 0.00074062,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-131",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 9447,
+    "total_input": 9447,
+    "cache_read": 6805,
+    "cache_write": 2640,
+    "output": 276,
+    "cost_usd": 0.0008624500000000001,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-146",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 9450,
+    "total_input": 9450,
+    "cache_read": 6808,
+    "cache_write": 2640,
+    "output": 246,
+    "cost_usd": 0.0008472800000000002,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-128",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 9443,
+    "total_input": 9443,
+    "cache_read": 6801,
+    "cache_write": 2640,
+    "output": 671,
+    "cost_usd": 0.00105901,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-143",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 9446,
+    "total_input": 9446,
+    "cache_read": 6804,
+    "cache_write": 2640,
+    "output": 126,
+    "cost_usd": 0.0007863400000000001,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-154",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 9444,
+    "total_input": 9444,
+    "cache_read": 6802,
+    "cache_write": 2640,
+    "output": 196,
+    "cost_usd": 0.00082112,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-152",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 9445,
+    "total_input": 9445,
+    "cache_read": 6803,
+    "cache_write": 2640,
+    "output": 499,
+    "cost_usd": 0.00097273,
+    "ok": true,
+    "error": ""
+   },
+   {
+    "id": "P-135",
+    "slice": "no-skill",
+    "expected": [],
+    "first_skill": null,
+    "skills_called": [],
+    "right": true,
+    "first_call_input": 9452,
+    "total_input": 9452,
+    "cache_read": 6810,
+    "cache_write": 2640,
+    "output": 600,
+    "cost_usd": 0.001025,
+    "ok": true,
+    "error": ""
+   }
+  ]
+ },
+ "router": {
+  "held_top2": 74,
+  "held_n": 77,
+  "held_rate": 0.961038961038961,
+  "held_false_push": 2,
+  "held_n_none": 30,
+  "held_misses": [
+   {
+    "id": "P-018",
+    "expected": [
+     "discernment-nudge"
+    ],
+    "got": [],
+    "best": [
+     "diagnosing-superpowers",
+     "ponytail-help"
+    ]
+   },
+   {
+    "id": "P-019",
+    "expected": [
+     "doc-coauthoring"
+    ],
+    "got": [
+     "executing-plans",
+     "writing-plans"
+    ],
+    "best": [
+     "executing-plans",
+     "writing-plans"
+    ]
+   },
+   {
+    "id": "P-102",
+    "expected": [
+     "systematic-debugging"
+    ],
+    "got": [
+     "rea-ci-tests-audit",
+     "test-driven-development"
+    ],
+    "best": [
+     "rea-ci-tests-audit",
+     "test-driven-development"
+    ]
+   }
+  ],
+  "timing": {
+   "hook_process": {
+    "n": 20,
+    "p50_ms": 69.8,
+    "p95_ms": 87.4
+   },
+   "in_process": {
+    "load_ms": 17.5,
+    "score_p50_ms": 1.3,
+    "score_p95_ms": 2.41,
+    "n": 30,
+    "meaning_arm": true
+   }
+  }
+ },
+ "changes": {
+  "descriptions": 3,
+  "name_only": 39,
+  "hook": true,
+  "name_only_list": [
+   "academy-guide",
+   "algorithmic-art",
+   "brainstorming",
+   "brand-guidelines",
+   "canvas-design",
+   "claude-api",
+   "diagnosing-superpowers",
+   "discernment-nudge",
+   "dispatching-parallel-agents",
+   "doc-coauthoring",
+   "docx",
+   "executing-plans",
+   "finishing-a-development-branch",
+   "frontend-design",
+   "internal-comms",
+   "mcp-builder",
+   "ponytail",
+   "ponytail-audit",
+   "ponytail-debt",
+   "ponytail-gain",
+   "ponytail-help",
+   "ponytail-review",
+   "rea-analysis-optimization",
+   "rea-artifact-format",
+   "rea-bug-fix",
+   "rea-changelog-update",
+   "rea-ci-tests-audit",
+   "rea-tool-design",
+   "receiving-code-review",
+   "requesting-code-review",
+   "reverse-engineer-anything",
+   "subagent-driven-development",
+   "systematic-debugging",
+   "test-driven-development",
+   "using-git-worktrees",
+   "using-superpowers",
+   "verification-before-completion",
+   "writing-plans",
+   "writing-skills"
+  ],
+  "description_changes": [
+   {
+    "name": "claude-api",
+    "reasons": [
+     "collapse whitespace",
+     "trim from 1068 to 747 chars at a sentence boundary"
+    ]
+   },
+   {
+    "name": "discernment-nudge",
+    "reasons": [
+     "move the sentence with the first trigger cue to the front"
+    ]
+   },
+   {
+    "name": "ponytail-task-to-pr",
+    "reasons": [
+     "move the sentence with the first trigger cue to the front"
+    ]
+   }
+  ]
+ },
+ "undo": {
+  "files": 40,
+  "byte_exact": true,
+  "uninstall_rc": 0,
+  "differences": []
+ },
+ "model": "claude-haiku-5-5",
+ "probes": 60
+}

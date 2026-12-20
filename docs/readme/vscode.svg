@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="135" height="26" viewBox="0 0 135 26" role="img" aria-label="VS Code 1.106+">
+  <title>VS Code 1.106+</title>
+  <clipPath id="edge"><rect width="135" height="26" rx="6"/></clipPath>
+  <g clip-path="url(#edge)"><rect width="135" height="26" fill="#1c3048"/><rect x="77" width="58" height="26" fill="#155aa5"/></g>
+  <g fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+    <text x="38.5" y="18">VS Code</text><text x="106" y="18">1.106+</text>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+{
+  "name": "agent-lockfile",
+  "displayName": "Agent Lockfile for skills, plugins and MCP servers",
+  "version": "0.1.0",
+  "description": "Review local agent extension changes with a lockfile: versions, hashes, MCP pin status and heuristic diff findings for Claude Code, Codex and Cursor.",
+  "author": {
+    "name": "Atul"
+  },
+  "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-lockfile#readme",
+  "repository": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-lockfile",
+  "license": "Apache-2.0",
+  "keywords": [
+    "claude code",
+    "skills",
+    "plugins",
+    "mcp",
+    "mcp servers",
+    "lockfile",
+    "hash pinning",
+    "supply chain security",
+    "codex",
+    "cursor"
+  ]
+}

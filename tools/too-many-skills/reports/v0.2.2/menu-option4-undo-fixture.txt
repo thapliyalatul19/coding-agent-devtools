@@ -1,0 +1,3 @@
+3  Just show the report - changes nothing
+4  Undo the last change
+Undone: restored 2 file(s), removed 0 file(s) the tool created. Every restored file matches its saved hash.

@@ -1,0 +1,23 @@
+# v0.2.2 checks C and D: what a change leaves behind (scratch config folder, 10 synthetic skills; Claude Code 2.1.295)
+
+Start: the folder holds only `skills/`.
+
+C. `tune --apply safe` (also --apply all, and menu options 1 and 2) runs `claude -p /context` twice, before and after,
+to measure the list. `/context` makes no model call, but starting Claude Code against the folder makes Claude Code
+itself create a state file, `backups/`, `projects/` and `sessions/` in it. After `tune --apply safe` with no --yes:
+
+    (Claude Code state file)  backups/  projects/  sessions/  skills/  too-many-skills/
+
+The same four Claude Code entries appear after a bare `CLAUDE_CONFIG_DIR=<folder> claude -p /context` with this tool
+not involved. They are Claude Code's own and not tracked by the tool, so `undo` and `uninstall` leave them.
+Model calls happen only with --yes (vocabulary step) or --rewrite --yes (description rewrite).
+`tune`, `tune --summary` and menu option 3 do not start Claude Code against the folder (only `claude --version`).
+
+D. `uninstall` after `tune --apply all` printed: "Restored 0 file(s) to their saved bytes and removed 8 file(s) the
+tool had created." Files the tool created (for example `settings.json` when the folder had none) are removed; files
+that existed are restored byte for byte. After uninstall the folder held the four Claude Code entries and `skills/`,
+and no `settings.json`.
+
+E. `claude plugin validate <folder-of-skills>` on a skill whose description is `[unclosed list` and on one that is
+`Use when: this has a colon: problem` printed "Validation passed" both times; `tune --summary` counted the second as
+broken (1 of 1). So the README no longer says `plugin validate` finds broken skill YAML.

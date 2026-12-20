@@ -1,0 +1,16 @@
+{
+  "name": "permission-rules-debugger",
+  "owner": {
+    "name": "Atul"
+  },
+  "plugins": [
+    {
+      "name": "permission-rules-debugger",
+      "source": "./",
+      "description": "Inspect Claude Code permissions in settings.json: replay tool calls against current allow and deny rules, show matching rules, and lint the configuration."
+    }
+  ],
+  "metadata": {
+    "description": "Inspect Claude Code permissions in settings.json: replay tool calls against current allow and deny rules, show matching rules, and lint the configuration."
+  }
+}

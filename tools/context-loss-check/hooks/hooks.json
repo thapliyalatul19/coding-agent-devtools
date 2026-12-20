@@ -1,0 +1,4 @@
+{
+  "description": "Automatic restore is off. Use the bundled CLI restore --preview and review the excerpts before using them.",
+  "hooks": {}
+}

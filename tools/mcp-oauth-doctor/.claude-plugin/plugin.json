@@ -1,0 +1,23 @@
+{
+  "name": "mcp-oauth-doctor",
+  "displayName": "MCP OAuth Doctor",
+  "version": "0.1.0",
+  "description": "Inspect public MCP OAuth discovery and metadata, name the failing step, and explain the relevant protocol rule without signing in.",
+  "author": {
+    "name": "Atul"
+  },
+  "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/mcp-oauth-doctor#readme",
+  "repository": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/mcp-oauth-doctor",
+  "license": "Apache-2.0",
+  "keywords": [
+    "mcp",
+    "mcp oauth",
+    "oauth",
+    "authorization",
+    "pkce",
+    "mcp server",
+    "claude code",
+    "debugging",
+    "developer tools"
+  ]
+}

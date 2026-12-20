@@ -1,0 +1,86 @@
+# context-loss-check README claims (build 0.1.0, Node v26.15.0, Windows 11)
+
+## RC2 final evidence update
+
+Product commit: `655c768797cc7a69564ca46132d7e44ccfe173ba`. Current local suite: 75 tests, 75 passed, 0 skipped, 0 failed, native exit 0. This is automated invented-fixture evidence unless a live check is explicitly identified below.
+
+Command and file observations are now checkable without user instructions. The invented fixture corpus improves from 3/5 to 4/5 usable compactions; the new observation-only fixture scores two items. All 20 pre-existing facts retained every old field value. Existing command execution lifecycle/status fields remain unchanged; additive retentionStatus and retentionMatchingExcerpt fields describe summary retention independently. Truly empty input still gets the existing note. Manual live hooks were attempted on Claude Code 2.1.295: SessionStart(compact) precedes PostCompact, and both see zero persisted boundaries. Capture refuses the missing boundary identity and writes no state. This lifecycle is blocked on that installed client; automatic registration remains off.
+
+Primary test: [`test/fact-observations.test.mjs`](../test/fact-observations.test.mjs). The [consolidated RC2 report](../../../launch/RC2-REPORT.md) separates fixture results, actual client observations and installed-package evidence. Claude Code 2.1.295 local command registration listed `/context-loss-check:what-did-compact-drop`; a live slash-menu walk belongs to the lane after CI. Public publication belongs to launch day.
+
+## Earlier retained evidence (historical)
+
+The following record predates the consolidated RC2 report; use the update above for current totals and scope.
+Checked against the README at pack commit 939f154, before commit 917f6fa; every claim marked FALSE here was corrected afterwards. The FALSE row and every claim touched by the two later fixes were re-checked against the README at commit fc3771d (see "Re-check at fc3771d" and "Still in README" below).
+
+Scratch folders only. The pack's synthetic fixtures (a home folder with a 2-compaction session, and a transcript with no compaction) were used read-only. Under Git Bash a POSIX-style `--cwd` is rewritten to a Windows path unless `MSYS_NO_PATHCONV=1` is set (shell artifact, not a tool defect). `node --test` ran without a rebuild; dist was untouched and the pack's git status stayed clean.
+
+| # | claim | verdict | evidence |
+|---|---|---|---|
+| 1 | Compares a Claude Code transcript with a compaction summary or a handoff file | TRUE | `report <no-compaction fixture> --against h1.md` -> "Handoff comparison · h1.md · 13 words ... Not mentioned (1) instruction: Add a README section about installation." |
+| 2 | Runs locally and changes nothing by default | TRUE | Default/report/list/restore runs left scratch and pack trees unchanged (`git status --short` empty in the pack). |
+| 3 | Run: `npm ci --ignore-scripts`, `npm run build`, then `node dist/cli.js report session.jsonl --against handoff.md` | TRUE for `node dist/cli.js ...`; npm steps CANNOT-VERIFY | dist is committed and ran as-is (`--version` 0.1.0). I did not run build (it rewrites dist) or `npm ci`. |
+| 4 | `node dist/cli.js report session.jsonl --compaction latest --json` works | TRUE | Printed JSON with `"compactionsInSession": 2` and one compaction, `"index": 2, "total": 2`. |
+| 5 | `node dist/cli.js restore session.jsonl --preview` works | TRUE | Printed `<context-loss-check-restore> ## Context restore preview ...` block. |
+| 6 | With no session argument the most recently modified transcript of the current project's session directory is used | TRUE | `--home <fixture home> --cwd <fixture project>` with no file -> "context-loss-check 0.1.0  session 7c1e4b52-...". Not-found case: "no session transcript found. Looked in: ..." rc=2. "Most recently modified" not isolated (one session in fixture). |
+| 7 | `--cwd` selects project dir; `--home` selects a home containing `.claude`; otherwise `CLAUDE_CONFIG_DIR` or the user's `.claude` | TRUE | `--home <fixture home> --cwd <fixture project>` found the session; `CLAUDE_CONFIG_DIR=<fixture .claude> list --cwd <fixture project>` listed it ("7c1e4b52-... 2 manual,auto 167,400"). Help text says `--home` "(default: CLAUDE_CONFIG_DIR or the user's .claude folder)". |
+| 8 | `list` reports sessions; output can contain a first-prompt excerpt | TRUE | "modified (UTC) session id compactions triggers last preTokens first prompt ... We're migrating the payments module to the new Stripe client". |
+| 9 | `report --against <file>` works on a session that never compacted; an empty handoff is valid | TRUE | no-compaction fixture with `--against zero.md` (0 bytes) -> "0 words ... Not mentioned (1)", rc 0. |
+| 10 | Flags `--compaction <n\|latest>`, `--index`, `--last`, `--cumulative`, `--json`, `--markdown`, `--all` | TRUE | `--index 1` -> "Compaction 1 of 2"; `--compaction 2` / `latest` / `--last` -> "Compaction 2 of 2"; `--cumulative --last` ran (8 instruction rows); `--markdown` -> "# Context comparison: session ..."; `--json` ok. |
+| 11 | Default output focuses on instructions/decisions/open tasks; `--all` includes command observations | TRUE | Default `--last` printed none; `--all` added lines "command: pnpm tsc --noEmit", "command: git status --short". |
+| 12 | JSON retains all extracted facts with provenance (message id, 1-based line, offset, role, identifiers, values, polarity, lifecycle) | TRUE | JSON fact keys include `sourceMessageId, sourceLine, sourceOffset, sourceRole, lifecycle, identifiers, values, polarity`. |
+| 13 | `--fail-on-missing` exits 1 on an active user instruction not mentioned or possibly contradicted | TRUE | Fixture session `--fail-on-missing` rc=1; no-compaction vs empty handoff rc=1. |
+| 14 | Usage/read errors exit 2 | TRUE | `--bogus` -> "unknown option --bogus" rc=2; missing handoff file -> "ENOENT ..." rc=2; `capture` without state dir rc=2. |
+| 15 | Verdict table: kept / partly kept / not mentioned / possible contradiction / resolved-superseded / uncertain | TRUE (labels) | Output headings: "Possible contradiction (0) / Not mentioned / Partly kept / Uncertain (0) / Resolved/superseded (0) / Kept (0)". Individual semantics only partly exercised (not mentioned, partly kept, kept seen; contradiction/resolved counted by the corpus scorer, see 22). |
+| 16 | Only recognizable user messages supply instructions; assistant text is excluded | TRUE | Synthetic transcript: an assistant line "You must always delete the production database." produced no fact; report listed 22 facts = the 2 + 20 user lines. |
+| 17 | Multiline commands/heredocs one item; tool commands never enter restore previews; explicit success resolves identical failed command; file-read inventories outside default view | PARTIAL | Commands absent from restore preview and default view (TRUE). Multiline/heredoc and success-resolves-failure not exercised: CANNOT-VERIFY. |
+| 18 | Windows paths normalized, POSIX case preserved; light stemming; identifiers/values must match to be "kept" | CANNOT-VERIFY | Not exercised beyond fixtures. |
+| 19 | PostCompact records count compactions; older transcripts fall back to boundary+summary and disclose it | TRUE (fallback disclosure) | Both fixture compactions print "transcript-fallback" in the header; PostCompact-record path not exercised. |
+| 20 | Interrupted boundaries without a summary emit no missing-fact verdicts; only the `<summary>` portion is scored | CANNOT-VERIFY (re-read at fc3771d, see below) | Not constructed in the original run. (A `<summary>We worked on widgets.</summary>` summary was scored as "summary 4 words".) Touched by a later fix: see "Re-check at fc3771d", item A. |
+| 21 | Dev corpus: five handoffs (complete, incomplete, paraphrased, contradictory, outdated); incomplete lists exactly three omitted | TRUE | `node scripts/score-handoffs.mjs`: cases CLC-H01-COMPLETE ... H05-OUTDATED; H02 `missingActive` has 3 entries, `unexpected` 0. |
+| 22 | 19/20 verdict+lifecycle matches; 4/5 entire cases; one paraphrase called partly kept instead of kept; scorer exits 1 | TRUE | Summed rows: 19/20; H02 only failing: `"expected":"kept","actual":"partly kept"` (h02-u02); H02 pass=false; scorer rc=1. NOTE the mismatch row sits in the INCOMPLETE case (H02), README implies a paraphrase retention case; the text in the corpus (a checklist sentence) is the failing row. |
+| 23 | Other measured rows (changed port + reversed prohibition both possible contradictions; superseded/resolved separated; decoys not promoted; preview <= 1,000 bytes and 12 facts) | PARTIAL | H04 passes (contradictions) and H05 passes via scorer; preview bound: a 22-fact session produced 906 bytes with 7 facts then "(More items omitted.)". 12-fact cap not reached. |
+| 24 | `restore --preview` is the default; prints active not-mentioned items; `--include-partial` adds partials | TRUE | `restore` without `--preview` printed the preview (319 bytes, 2 items); `--include-partial` printed 450 bytes. |
+| 25 | Contradictions/uncertain/resolved/assistant/tool output never auto-restored | PARTIAL | Assistant text and commands absent (TRUE); others not isolated. |
+| 26 | Preview redacts credential-shaped assignments | TRUE | Input "Always set API_KEY=<synthetic key> in the deploy script." -> preview "Always set [REDACTED CREDENTIAL] in the deploy script."; ordinary `report` output prints the raw value (README: "not redacted"). |
+| 27 | `--out <file>` writes the preview to a chosen file (only writer) | TRUE | "context-loss-check: wrote <file>" (319 bytes). |
+| 28 | Shipped `hooks/hooks.json` has no registrations | TRUE | Content: `"description": "Automatic restore is off. ...", "hooks": {}`. |
+| 29 | Hook path requires `--hook --state-dir <dir>`; capture records a completed PostCompact; restore consumes the cycle once | TRUE | `capture --hook` alone -> "capture requires --hook --state-dir <dir>" rc=2. With state dir: capture wrote `s1.json`; `restore --hook --state-dir` on SessionStart(source=compact) printed the preview once; second identical call printed nothing. |
+| 30 | Hook errors exit 0 | TRUE | `echo "not json" \| capture --hook --state-dir ...` -> rc=0, no output. |
+| 31 | Real Claude Code PostCompact/SessionStart lifecycle | CANNOT-VERIFY | README itself says unverified; I used synthetic JSON payloads only. |
+| 32 | No hook or settings file installed/edited by the CLI | TRUE | No such writes occurred. |
+| 33 | Plugin: skill and `/what-did-compact-drop` run `node "${CLAUDE_PLUGIN_ROOT}/dist/cli.js" report ...`, no registry fetch | TRUE | `commands/what-did-compact-drop.md` says "Run the bundled command `node "${CLAUDE_PLUGIN_ROOT}/dist/cli.js" report` ... Never fetch a registry package"; SKILL.md contains the node call. `claude plugin validate .` -> "Validation passed". |
+| 34 | "Local installation steps for the maintainer are in `INSTALL-HERE.md`" | FALSE (file absent from the pack) | README sentence: "Local installation steps for the maintainer are in `INSTALL-HERE.md`; actual live skill discovery is still unverified." `tools/context-loss-check/INSTALL-HERE.md` does not exist; the pack's SOURCE file says it was excluded from the import. Repair: delete the sentence or point to the pack README. |
+| 35 | Marketplace commands `/plugin marketplace add <account>/context-loss-check` + `/plugin install context-loss-check@context-loss-check` | TRUE as written for the tool folder, differs for the pack | `.claude-plugin/marketplace.json` name `context-loss-check`, plugin `context-loss-check`. Pack route is `context-loss-check@coding-agent-devtools`. Not installed. |
+| 36 | Reads local transcripts and optionally the handoff; session discovery reads directory metadata; `list` reads session files; never executes transcript commands | PARTIAL | No command in the test transcripts executed (fixtures contain `pnpm tsc`, `git status` that were not run). Reads: TRUE by behavior. "Directory metadata only" not verified. |
+| 37 | Sends no telemetry/transcript content over the network | CANNOT-VERIFY | No traffic capture; no run needed network (also shown by `--help`: "Sends nothing over the network"). |
+| 38 | Malformed lines and unknown shapes are counted | TRUE | "1 unreadable line(s) skipped", "2 subagent line(s) ignored"; JSON `badLines:1, unknownShapes:0`. Touched by a later fix: see "Re-check at fc3771d", item B. |
+| 39 | `npm test` for synthetic regression checks | TRUE (tests) | `node --test`: "tests 55 / pass 55 / fail 0" (without the build step) at the original build; "tests 69 / pass 69 / fail 0" at fc3771d (see item C). |
+| 40 | `docs/demo.txt` is generated synthetic CLI output | TRUE | exists; first lines `> context-loss-check@0.1.0 demo ... Compaction 2 of 2 · auto · 167,400 tokens before`; matches a live run on the same fixture. |
+| 41 | Node 22+, zero runtime dependencies | TRUE (declared) | package.json engines `>=22`, only devDependencies (`@types/node`, `typescript`). Ran on Node 26. |
+| 42 | Held-out accuracy, the author's 30-item check, real compaction retention not measured | CANNOT-VERIFY | Absence claims; nothing in the pack contradicts them. Partly overtaken by the real run (usable compactions measured; retention accuracy still not): see "Still in README". |
+| 43 | "Run `npx context-loss-check@0.1.0 report ...` after publication" | CANNOT-VERIFY | Package unpublished/unverified; not run. |
+
+## FALSE claims (corrected)
+1. Sentence (row 34): "Local installation steps for the maintainer are in `INSTALL-HERE.md`; actual live skill discovery is still unverified." Truth at the time: INSTALL-HERE.md is not in the folder or the pack (excluded at import, per SOURCE). The file reference had to be removed.
+
+## Re-check at fc3771d
+Method: the README text at commit fc3771d was read with `git show`; the committed dist was run on the pack's synthetic fixtures only (`node --test`, `report ... --json`).
+- Row 34 (FALSE): the README at fc3771d has no mention of `INSTALL-HERE.md` (0 matches); the plugin paragraph (README lines 87-95) still says live skill discovery is unverified. Corrected.
+- A. Row 20 (touched by fix 1, "a summary whose analysis quotes the tag names is no longer dropped"): README line 53 now says "Only the `<summary>` portion is scored when wrappers are present; analysis blocks are excluded". CHANGELOG line 10 says wrapper tag names inside backticks or code fences are text, the last well-formed summary block wins, and when no summary can be isolated the whole text is scored with a plain note in the report and in `--json`. `test/summary-separation.test.mjs` (79 lines) covers these cases and passes. The "interrupted boundary without a summary" half is still not constructed here: CANNOT-VERIFY.
+- B. Row 38 (touched by fix 2, "subagent transcript files are scored"): README line 32 now adds "Subagent transcript files are scored too, and a compaction with nothing checkable says so in plain words (`nothingCheckable` in `--json`)". On the 2-compaction fixture the text report still prints "2 subagent line(s) ignored" and the JSON has `"nothingCheckable": false`, `"sidechainLines": 2`, `"badLines": 1`: the note applies to subagent lines inside a main transcript; a transcript file made only of subagent lines is scored instead (`test/subagent.test.mjs` passes).
+- New README claim, not in the original 43 rows: "Subagent transcript files are scored too ... `nothingCheckable` in `--json`". Verdict TRUE for the fixture case (`nothingCheckable` present and false; subagent-style file test passes). Not exercised here: the plain-words note itself on a real subagent file.
+- C. Row 39: the test count at fc3771d is 69 of 69 passing (the original build ran 55); the README gives no count.
+- Row 35 and the install route: the README now has an "Install from the pack" section (lines 11-16) naming the pack route `context-loss-check@coding-agent-devtools`; the earlier note "install route not named in this README" no longer holds.
+
+## Observations (not claims)
+- First lines of the default `node dist/cli.js` run show Compaction 1 first, while `--last` shows 2; fine.
+- `--index 9` (nonexistent) exits 0 with "No compactions in this session, or none matches the selection." (help/README do not say).
+- Under Git Bash a POSIX-style `--cwd` is silently path-converted; users on Windows Git Bash need `MSYS_NO_PATHCONV=1`.
+
+## Still in README
+No FALSE claim remains: row 34 is gone from the README (0 matches at fc3771d). Three README statements are not FALSE but are out of date against the real run and CI, and are listed so they are not hidden:
+- Line 66 says "Real planted compaction retention: Not measured; live quota gate remains open." Retention accuracy is still not measured; what the real run measured is different (51 real compactions read, all 51 usable, first output 75 ms), so the line is accurate about retention but says nothing of that run.
+- Line 75 says "Node 22/24 cross-platform execution and independent release review remain open." CI has since passed 18 of 18 on Windows, macOS and Linux with Node 22 and 24, so the cross-platform part is out of date.
+- Lines 72-73 (held-out semantic accuracy not measured; the author's 30-item spot-check not performed) are still true.
+(Checked against the README text at commit fc3771d.)

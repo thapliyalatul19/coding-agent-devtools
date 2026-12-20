@@ -1,0 +1,4 @@
+Built from the maintainer's development repository at commit ae426f4c67db36e6c727d9ecc554bf898be50c80 (mcp-oauth-doctor/). That development history is not published.
+Includes one repair: an issuer that differs only by the root slash is the same URL under RFC 3986 6.2.3 and passes; the README says remote http(s) only.
+Not included in this import: internal development notes (none ship in a package).
+Docs edit 2026-12-19: README claims corrected after a run-by-run check; marketplace.json owner and description. No code change.

@@ -1,0 +1,141 @@
+name: ci
+# Cost rules:
+# - a push or pull request that changes only Markdown files runs no jobs (paths-ignore);
+# - a change under tools/<name>/ tests only that tool; a change outside tools/ (workflow, root files) tests every tool;
+# - macOS runs only on a release-candidate tag (rc-*) or a manual run; pushes and pull requests use Linux and Windows;
+# - a manual run (workflow_dispatch) or an rc-* tag always tests every tool on all three systems: use it for the release commit.
+on:
+  push:
+    branches: ['**']
+    tags: ['rc-*']
+    paths-ignore: ['**.md']
+  pull_request:
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      node_tools: ${{ steps.p.outputs.node_tools }}
+      python_tools: ${{ steps.p.outputs.python_tools }}
+      os: ${{ steps.p.outputs.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: p
+        name: Choose tools and systems for this run
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -u
+          full=0
+          case "$EVENT" in workflow_dispatch) full=1 ;; esac
+          case "$REF" in refs/tags/rc-*) full=1 ;; esac
+          if [ "$full" = 1 ]; then
+            os='["ubuntu-latest","windows-latest","macos-latest"]'
+          else
+            os='["ubuntu-latest","windows-latest"]'
+          fi
+          range=""
+          if [ "$full" = 0 ]; then
+            if [ "$EVENT" = pull_request ]; then range="$BASE...HEAD"
+            elif [ -n "$BEFORE" ] && ! printf '%s' "$BEFORE" | grep -q '^0*$' && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then range="$BEFORE..HEAD"
+            else full=1; fi
+          fi
+          if [ "$full" = 0 ]; then
+            changed=$(git diff --name-only "$range")
+            echo "changed files:"; printf '%s\n' "$changed"
+            # anything outside tools/<name>/ (workflow, root config) tests every tool
+            if printf '%s\n' "$changed" | grep -v '\.md$' | grep -qv '^tools/[^/]*/'; then full=1; fi
+          fi
+          pick() { # $1 = marker file
+            for f in tools/*/"$1"; do
+              [ -f "$f" ] || continue
+              n=$(basename "$(dirname "$f")")
+              if [ "$full" = 1 ] || printf '%s\n' "$changed" | grep -v '\.md$' | grep -q "^tools/$n/"; then printf '%s\n' "$n"; fi
+            done | node -e "const l=require('fs').readFileSync(0,'utf8').split('\n').filter(Boolean);process.stdout.write(JSON.stringify(l))"
+          }
+          node_tools=$(pick package.json)
+          python_tools=$(pick pyproject.toml)
+          echo "full=$full os=$os node=$node_tools python=$python_tools"
+          echo "node_tools=$node_tools" >> "$GITHUB_OUTPUT"
+          echo "python_tools=$python_tools" >> "$GITHUB_OUTPUT"
+          echo "os=$os" >> "$GITHUB_OUTPUT"
+  node:
+    needs: plan
+    if: needs.plan.outputs.node_tools != '[]'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(needs.plan.outputs.os) }}
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Build, test and pack the chosen Node tools from source
+        shell: bash
+        env:
+          TOOLS: ${{ needs.plan.outputs.node_tools }}
+        run: |
+          set -u
+          mkdir -p "$RUNNER_TEMP/packs"
+          fail=0
+          for n in $(node -e "for (const t of JSON.parse(process.env.TOOLS)) console.log(t)"); do
+            d="tools/$n"
+            echo "::group::$n"
+            if (cd "$d" && npm ci --no-audit --no-fund && npm test && npm pack --pack-destination "$RUNNER_TEMP/packs") && { [ ! -d "$d/dist" ] || [ -z "$(git status --porcelain --ignored --untracked-files=all -- "$d/dist")" ] || { echo "::error::$n built dist differs from the committed dist"; git status --porcelain --ignored --untracked-files=all -- "$d/dist" | head -20; git diff --summary --stat -- "$d/dist" | head -20; false; }; }; then
+              echo "RESULT $n PASS"
+            else
+              echo "RESULT $n FAIL"; fail=1
+            fi
+            if [ -d "$d/dist" ]; then
+              (cd "$d" && find dist -type f | LC_ALL=C sort | while read -r p; do
+                node -e "const c=require('crypto'),fs=require('fs');process.stdout.write(c.createHash('sha256').update(fs.readFileSync(process.argv[1])).digest('hex'))" "$p"; echo "  $p"
+              done) > "$RUNNER_TEMP/packs/$n.dist-sha256.txt"
+            fi
+            echo "::endgroup::"
+          done
+          (cd "$RUNNER_TEMP/packs" && for t in *.tgz; do [ -f "$t" ] && node -e "const c=require('crypto'),fs=require('fs');console.log(c.createHash('sha256').update(fs.readFileSync(process.argv[1])).digest('hex')+'  '+process.argv[1])" "$t"; done) | tee "$RUNNER_TEMP/packs/SHA256SUMS.txt"
+          exit $fail
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: packs-${{ matrix.os }}-node${{ matrix.node }}
+          path: ${{ runner.temp }}/packs
+  python:
+    needs: plan
+    if: needs.plan.outputs.python_tools != '[]'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(needs.plan.outputs.os) }}
+        python: ['3.10', '3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test the chosen Python tools
+        shell: bash
+        env:
+          TOOLS: ${{ needs.plan.outputs.python_tools }}
+        run: |
+          set -eu
+          python -m pip install pytest
+          for n in $(python -c "import json,os; print('\n'.join(json.loads(os.environ['TOOLS'])))"); do
+            (cd "tools/$n" && python -m pip install . && python -m pytest)
+          done

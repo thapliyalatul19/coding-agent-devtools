@@ -1,0 +1,41 @@
+$ npx codex-undo list
+Snapshots for ~/code/shop-app  (3 total, newest first)
+     id  time      agent               changed after  taken before
+     #3  14:02:11  codex               +1 ~0 -0       apply_patch: src/checkout.ts
+     #2  14:02:11  codex       turn    +0 ~0 -2       prompt: clean up the old scripts
+                                                      then Bash: rm -rf scripts src/checkout.js && echo done
+     #1  14:02:11  claude-code turn    +0 ~1 -0       prompt: add a 10% discount to the cart total
+                                                      then Edit: src/cart.js
+
+codex-undo undo goes back to #2; codex-undo restore <id> goes to any snapshot.
+
+$ npx codex-undo diff --stat
+Changes since #2 (14:02:11, codex, prompt: clean up the old scripts): 3 files
+  deleted   scripts/deploy.sh
+  deleted   src/checkout.js
+  created   src/checkout.ts
+
+$ npx codex-undo undo --yes
+Undo the last turn: back to #2 (14:02:11, codex, prompt: clean up the old scripts)
+  remove    src/checkout.ts
+  recreate  scripts/deploy.sh
+  recreate  src/checkout.js
+2 recreated, 1 removed (created after the snapshot).
+Done. 3 changes applied. The state before this was saved as #4: codex-undo redo puts it back.
+
+$ npx codex-undo undo --dry-run
+Undo the last turn: back to #1 (14:02:11, claude-code, prompt: add a 10% discount to the cart total)
+  restore   src/cart.js
+1 file put back.
+Dry run: nothing changed.
+
+$ npx codex-undo status
+codex-undo 0.1.0
+  project    ~/code/shop-app
+  store      ~/.codex-undo/03445c0106f41d55  (7 KB, 10 stored copies)
+  snapshots  4, 2 turn starts
+  latest     #4 at 14:02:11 (safety, before undo to #2)
+  since then +2 ~0 -1
+  codex      hooks not installed (~/.codex/hooks.json)
+  claude     install the plugin: /plugin install codex-undo@codex-undo
+

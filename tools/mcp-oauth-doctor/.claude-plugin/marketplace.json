@@ -1,0 +1,14 @@
+{
+  "name": "mcp-oauth-doctor",
+  "description": "Inspect public MCP OAuth discovery and metadata, name the failing step, and explain the relevant protocol rule without signing in.",
+  "owner": {
+    "name": "Atul Thapliyal"
+  },
+  "plugins": [
+    {
+      "name": "mcp-oauth-doctor",
+      "source": "./",
+      "description": "Inspect public MCP OAuth discovery and metadata, name the failing step, and explain the relevant protocol rule without signing in."
+    }
+  ]
+}

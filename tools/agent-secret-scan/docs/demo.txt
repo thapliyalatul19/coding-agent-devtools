@@ -1,0 +1,87 @@
+$ npx agent-secret-scan
+Found 12 secrets in 10 places (1 file is tracked by git)
+Scanned 12 files (Claude Code, MCP configs, Codex, Cursor), 15 transcript lines.
+1 low-confidence match not shown (local-only passwords, test keys). Add --all to see them.
+
+.claude/settings.local.json  Claude Code local settings (allow/ask/deny rules)  tracked by git
+  HIGH  Password typed inside a command  allow rule #2
+        Bash(mysql -u root -p«Tr9…(14 chars)» shop -e "select count(*) from orders")
+  HIGH  curl -u user:password  allow rule #4
+        Bash(curl -u deploy:«CuV…(12 chars)» https://ci.internal.example/api/jobs)
+  HIGH  GitHub token  allow rule #5
+        Bash(export GITHUB_TOKEN=«ghp_…(40 chars)» && gh pr list)
+
+.mcp.json  MCP servers (project .mcp.json)
+  MED   Secret in a *_KEY/*_TOKEN/*PASSWORD variable  mcpServers.linear.env.LINEAR_API_KEY
+        «lin_…(48 chars)»
+
+~/.claude.json  Claude Code MCP servers and legacy allowedTools (~/.claude.json)
+  MED   Bearer / Authorization header  mcpServers.sentry.headers.Authorization
+        Bearer «5PCo…(40 chars)»
+
+~/.claude/history.jsonl  Claude Code prompt history
+  HIGH  Anthropic API key  line 2
+        use this key for the test: «sk-a…(53 chars)»
+
+~/.claude/projects/-Users-me-code-old-blog/0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.jsonl  Claude Code transcript
+  HIGH  Password typed inside a command  line 1, session 0b1c2d3e
+        deploy with sshpass -p «SsP…(12 chars)» ssh deploy@blog.example
+
+~/.claude/projects/-Users-me-code-shop-api/7f3c9a2e-1b4d-4c8e-9a51-2d0f6e8b4c11.jsonl  Claude Code transcript
+  HIGH  Anthropic API key  line 1, session 7f3c9a2e
+        use this key for the test: «sk-a…(53 chars)»
+  HIGH  Password env var set inline  line 2, session 7f3c9a2e, seen 2x
+        PGPASSWORD=«pgp…(14 chars)» psql -h db.prod.internal -U app -c "select 1"
+  HIGH  AWS access key ID  line 5, session 7f3c9a2e
+        …development AWS_ACCESS_KEY_ID=«AKIA…(20 chars)» SLACK_BOT_TOKEN=«xoxb…(42 chars)» DATABASE_URL=post…
+        … 2 more here (--all)
+
+~/.codex/config.toml  Codex config (MCP servers, env)
+  MED   Secret in a *_KEY/*_TOKEN/*PASSWORD variable  line 6
+        env = { "LINEAR_API_KEY" = "«lin_…(48 chars)»" }
+
+~/.codex/rules/default.rules  Codex saved approval rules
+  HIGH  Password typed inside a command  rule on line 2
+        redis-cli -a «Rei…(14 chars)» -h cache.internal
+
+~/.codex/sessions/2026/12/17/rollout-2026-12-17T10-00-00-019b2c3d-4e5f-7a6b-8c9d-0e1f2a3b4c5d.jsonl  Codex session log
+  HIGH  Password typed inside a command  line 3, session 019b2c3d
+        mysql -h staging -u admin -p«Tr9…(14 chars)» shop < migrate.sql
+  HIGH  Password typed inside a command  line 4, session 019b2c3d
+        sshpass -p «SsP…(12 chars)» ssh deploy@staging
+
+~/.cursor/mcp.json  Cursor MCP servers (user)
+  HIGH  Slack token  mcpServers.slack.env.SLACK_BOT_TOKEN
+        «xoxb…(42 chars)»
+
+What to do
+  1. Rotate every secret above: revoke it and make a new one. Deleting it does not un-leak it.
+  2. Stop tracking: git rm --cached .claude/settings.local.json, then add it to .gitignore.
+     Older commits keep it: check them with --git-history.
+  3. Clean local rules and transcripts: npx agent-secret-scan redact --dry-run, then without --dry-run.
+  4. MCP configs: reference an env var instead of the token, e.g. "GITHUB_TOKEN": "${GITHUB_TOKEN}".
+  5. Next time, use env vars, and don't pick "Yes, and don't ask again" for a command with a
+     password in it: Claude Code saves that exact command in .claude/settings.local.json.
+
+$ npx agent-secret-scan redact --dry-run
+Would make 14 replacements in 6 files (dry run, nothing written):
+  would  .claude/settings.local.json  3 in permission rules (rules #2, #4, #5)
+  would  ~/.claude/history.jsonl  1 in transcript lines (line 2)
+  would  ~/.claude/projects/-Users-me-code-old-blog/0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.jsonl  1 in transcript lines (line 1)
+  would  ~/.claude/projects/-Users-me-code-shop-api/7f3c9a2e-1b4d-4c8e-9a51-2d0f6e8b4c11.jsonl  6 in transcript lines (lines 1, 2, 5, 7)
+  would  ~/.codex/rules/default.rules  1 in Codex rules (line 2)
+  would  ~/.codex/sessions/2026/12/17/rollout-2026-12-17T10-00-00-019b2c3d-4e5f-7a6b-8c9d-0e1f2a3b4c5d.jsonl  2 in transcript lines (lines 3, 4)
+Left 4 findings in 4 files as is (MCP configs, env blocks, git history): edit those yourself, e.g. move the token into an env var.
+Redacting does not un-leak a secret. Rotate it too.
+
+# The Claude Code plugin runs this before each Bash command (event JSON on stdin; output formatted here):
+$ npx agent-secret-scan hook
+{
+  "hookSpecificOutput": {
+    "hookEventName": "PreToolUse",
+    "permissionDecision": "ask",
+    "permissionDecisionReason": "agent-secret-scan: this command has a password (Tr9…(14 chars)) typed into it. If you allow it, choose \"Yes\", not \"Yes, and don't ask again\": that option saves the whole command, secret included, in plain text in .claude/settings.local.json. Safer: put it in the MYSQL_PWD env var or ~/.my.cnf.",
+    "additionalContext": "agent-secret-scan: the command contains an inline password. Prefer commands that read secrets from environment variables or config files instead of typing them inline, and do not repeat the secret in output, files or commit messages."
+  }
+}
+

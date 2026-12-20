@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "implementation": "../codex-undo/src",
+  "files": [
+    {
+      "path": "../codex-undo/src/gitignore.ts",
+      "sha256": "c966696e4ac59f4f1e92bd2cd18f9f05a2f602e5d31f8bdcf5cddf279ef2654f"
+    },
+    {
+      "path": "../codex-undo/src/hook.ts",
+      "sha256": "468f1ad148085cfbe91cb7cd98906cc18458f316ccaa7628c27826c19508382d"
+    },
+    {
+      "path": "../codex-undo/src/prune.ts",
+      "sha256": "1ffd5e6463a4b369e7ea3170311f5f39289639d860566fdc6195ff64d3b25d91"
+    },
+    {
+      "path": "../codex-undo/src/redact.ts",
+      "sha256": "7f481711037e6d1c720db9071fb1dc3d26ebedc24cfdf5a787185926d02bf30d"
+    },
+    {
+      "path": "../codex-undo/src/scan.ts",
+      "sha256": "1064e5e16c4f75811a7b5efc693f1c74b242b97dc842f7d36901238ec71243ca"
+    },
+    {
+      "path": "../codex-undo/src/snapshot.ts",
+      "sha256": "e636e735289ae1f97bda07dcdf5033c01db1530dc1af5ae17f5b426fc2ee54fe"
+    },
+    {
+      "path": "../codex-undo/src/store.ts",
+      "sha256": "e16a8f803949cfa3289311f5b2140811d062330368e4a2297fb84232f7e19c99"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "agent-diff-review",
+  "displayName": "Diff Review for Claude Code and Codex",
+  "version": "0.1.0",
+  "description": "Review terminal-agent file changes using shared Codex Undo snapshots and a companion VS Code Keep/Undo panel.",
+  "author": {
+    "name": "Atul"
+  },
+  "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-diff-review#readme",
+  "repository": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-diff-review",
+  "license": "Apache-2.0",
+  "keywords": [
+    "claude code",
+    "codex",
+    "vscode",
+    "cursor",
+    "diff",
+    "code review",
+    "keep",
+    "undo",
+    "hooks",
+    "developer tools"
+  ]
+}

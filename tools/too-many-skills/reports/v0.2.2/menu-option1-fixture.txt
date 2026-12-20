@@ -1,0 +1,21 @@
+too-many-skills: reading your skills and session history...
+Skills found: 34
+Tokens your skills' list costs per request (estimate from text length): about 2682
+Broken skills (Claude Code cannot read their description): 2
+Never used in the last 30 days: unknown (no usage history found)
+Tokens a safe + medium apply would save per request (estimate): about 1528
+
+1  Fix the safe things (recommended) - repairs broken skills, nothing else
+2  Fix everything and show me before and after - also lists rarely used long skills by name only and installs the router (about 3 Claude calls on your login, 30 MB download)
+3  Just show the report - changes nothing
+4  Undo the last change
+Broken skills fixed (description quoted, backed up): 2.
+
+Your skills' list tokens per request (measured by /context, built-in skills not counted): <= 3450 -> <= 3470
+Skills listed by name only: 0
+Broken skills fixed: 2
+Router: off
+Report: <scratch>/fx/cfg\too-many-skills\reports\tune-20261219T070054Z\report.html
+
+1  Undo   2  Done
+Done. Start a new Claude Code session to use it.

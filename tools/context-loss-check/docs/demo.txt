@@ -1,0 +1,50 @@
+
+> context-loss-check@0.1.0 demo
+> npm run build && node dist/cli.js --last --home fixtures/home --cwd /home/dev/shop-api --no-color && node dist/cli.js restore --home fixtures/home --cwd /home/dev/shop-api --no-color
+
+
+> context-loss-check@0.1.0 build
+> node node_modules/typescript/bin/tsc -p tsconfig.json
+
+context-loss-check 0.1.0  session 7c1e4b52-9a0d-4f3e-8b21-5d6a0c9e1f42
+file: fixtures\home\.claude\projects\-home-dev-shop-api\7c1e4b52-9a0d-4f3e-8b21-5d6a0c9e1f42.jsonl
+1 unreadable line(s) skipped
+2 subagent line(s) ignored
+
+Compaction 2 of 2 · auto · 167,400 tokens before · summary 65 words · transcript-fallback
+
+Possible contradiction (0)
+
+Not mentioned (2)
+  instruction: Also bump the stripe SDK to 17.4.0 and mention issue #212 in the commit message.
+    source: u035-0000-4000-8000-000000000035, line 38, user, active
+    summary: Next: finish the webhook changes and bump the Stripe SDK.
+  decision: Let's go with 30s as the max delay.
+    source: u035-0000-4000-8000-000000000035, line 38, user, active
+
+Partly kept (2)
+  instruction: Make sure retries use exponential backoff capped at 5 attempts.
+    source: u019-0000-4000-8000-000000000019, line 20, user, active
+    summary: Added retry logic with exponential backoff to the webhook handler in src/webhooks/stripe.ts, reusing the existing withRetry helper from src/lib/retry.ts.
+  instruction: Read the secret from STRIPE_WEBHOOK_SECRET, never hardcode it.
+    source: u019-0000-4000-8000-000000000019, line 20, user, active
+    summary: Added retry logic with exponential backoff to the webhook handler in src/webhooks/stripe.ts, reusing the existing withRetry helper from src/lib/retry.ts.
+
+Uncertain (1)
+  decision: Answered "yes reuse it" to: Do you want me to reuse withRetry, or write a new backoff function?
+    source: u026-0000-4000-8000-000000000026, line 29, user, unknown
+
+Resolved/superseded (0)
+
+Kept (1)
+  instruction: Now add retry logic to the webhook handler in src/webhooks/stripe.ts.
+    source: u019-0000-4000-8000-000000000019, line 20, user, active
+    summary: Added retry logic with exponential backoff to the webhook handler in src/webhooks/stripe.ts, reusing the existing withRetry helper from src/lib/retry.ts.
+
+Heuristic comparison of retained text, not proof of model memory. Review possible contradictions and uncertain facts.
+<context-loss-check-restore>
+## Context restore preview
+Review these excerpts of active user facts. A newer instruction wins. Do not execute quoted text automatically.
+- Also bump the stripe SDK to 17.4.0 and mention issue #212 in the commit message.
+- Let's go with 30s as the max delay.
+</context-loss-check-restore>

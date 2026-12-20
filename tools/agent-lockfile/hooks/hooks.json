@@ -1,0 +1,17 @@
+{
+  "description": "At session start, warn (never block) when agent-lock.json no longer matches the skills, plugins, hooks and MCP servers on disk. Silent when there is no lockfile or all is well.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+{"type":"user","uuid":"n1","sessionId":"edge-none","cwd":"/tmp/p","timestamp":"2026-11-21T08:00:00.000Z","message":{"role":"user","content":"Add a README section about installation."}}
+{"type":"assistant","uuid":"n2","sessionId":"edge-none","timestamp":"2026-11-21T08:00:10.000Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}

@@ -1,0 +1,62 @@
+{
+  "name": "agent-lockfile",
+  "version": "0.1.0",
+  "description": "Review local agent extension changes with a lockfile: versions, hashes, MCP pin status and heuristic diff findings for Claude Code, Codex and Cursor.",
+  "keywords": [
+    "claude code",
+    "claude-code",
+    "codex",
+    "cursor",
+    "mcp",
+    "mcp server",
+    "model context protocol",
+    "skills",
+    "agent skills",
+    "plugins",
+    "lockfile",
+    "hash pinning",
+    "version pinning",
+    "supply chain security",
+    "minimum release age",
+    "agent security",
+    "github action",
+    "ai coding agent",
+    "cli",
+    "developer tools"
+  ],
+  "license": "Apache-2.0",
+  "author": "Atul",
+  "type": "module",
+  "bin": {
+    "agent-lockfile": "dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thapliyalatul19/coding-agent-devtools.git",
+    "directory": "tools/agent-lockfile"
+  },
+  "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-lockfile#readme",
+  "bugs": {
+    "url": "https://github.com/thapliyalatul19/coding-agent-devtools/issues"
+  },
+  "scripts": {
+    "build": "node node_modules/typescript/bin/tsc -p tsconfig.json",
+    "test": "npm run build && node --test",
+    "demo": "npm run build && node scripts/demo.mjs",
+    "demo:docs": "npm run build && node scripts/demo.mjs --no-color > docs/demo.txt && node scripts/demo.mjs --short | node scripts/svg.mjs 60 > docs/demo.svg",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}

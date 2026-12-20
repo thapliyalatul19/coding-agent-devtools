@@ -1,0 +1,14 @@
+{
+  "name": "agent-diff-review",
+  "owner": {
+    "name": "Atul"
+  },
+  "plugins": [
+    {
+      "name": "agent-diff-review",
+      "source": "./",
+      "description": "Review terminal-agent file changes using shared Codex Undo snapshots."
+    }
+  ],
+  "description": "Local developer tools by Atul Thapliyal."
+}

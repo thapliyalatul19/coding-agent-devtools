@@ -1,0 +1,173 @@
+{
+  "kind": "plugin-walkthrough",
+  "tool": "context-loss-check",
+  "surface": "Claude Code plugin, manual check only (no automatic save or restore is shown)",
+  "tool_version": "0.1.0",
+  "source_sha": "655c768797cc7a69564ca46132d7e44ccfe173ba",
+  "media_branch": "media-rc2-1219 (tools identical to the source SHA)",
+  "claude_code_version": "2.1.295",
+  "model": "Haiku 5.5 (claude --model haiku)",
+  "node_version": "v26.15.0",
+  "os": "Windows 11 Pro 10.0.26300 x64, primary display 2560x1600 at 150 percent",
+  "time_zone": "TZ=UTC for the terminal and Claude Code; on-screen times are UTC; no usage-limit or time-zone line appears in any frame (contact sheet at 1 frame per 4 s checked)",
+  "recorded": "2026-12-20, region X=320 Y=260 1920x1080 on the primary display (gdigrab, 30 fps), scratch Claude Code home under C:\\demo\\live\\rc2 logged in once by the owner; laptop on mains power",
+  "cut_from": [
+    "0:41-0:47.5",
+    "0:50.8-1:07.4",
+    "1:09.6-1:24.8",
+    "1:26.2-1:48"
+  ],
+  "speedup": [
+    {
+      "source": "0:54-1:06",
+      "factor": 4
+    },
+    {
+      "source": "1:12-1:23",
+      "factor": 4
+    },
+    {
+      "source": "1:27.5-1:38",
+      "factor": 6
+    }
+  ],
+  "crop": [
+    {
+      "source": "0:41-0:47.5",
+      "focus": "terminal text, welcome banner cropped out",
+      "wide": "0,240,1920,840",
+      "vertical": "0,240,1920,840"
+    },
+    {
+      "source": "0:50.8-1:07.4",
+      "focus": "terminal text (full frame)",
+      "wide": "0,0,1920,1080",
+      "vertical": "0,0,1920,1080"
+    },
+    {
+      "source": "1:09.6-1:24.8",
+      "focus": "terminal text (full frame)",
+      "wide": "0,0,1920,1080",
+      "vertical": "0,0,1920,1080"
+    },
+    {
+      "source": "1:26.2-1:48",
+      "focus": "terminal text (full frame)",
+      "wide": "0,0,1920,1080",
+      "vertical": "0,0,1920,1080"
+    }
+  ],
+  "chapters": [
+    {
+      "t": 0.0,
+      "label": "Run the command"
+    },
+    {
+      "t": 6.5,
+      "label": "Privacy notice and chat menu"
+    },
+    {
+      "t": 14.1,
+      "label": "Switch to another chat"
+    },
+    {
+      "t": 21.05,
+      "label": "A chat is chosen"
+    },
+    {
+      "t": 26.2,
+      "label": "Restore draft, preview only"
+    }
+  ],
+  "duration_s": 34.1,
+  "privacy_checks": "Contact sheet (every 4 s) and all stills viewed: paths shown are C:\\demo\\live\\rc2\\... only; no email, user name, org or real project. The welcome banner shows the plan name \"Claude Pro\" (no account identity). Cut version (2026-12-20): contact sheets of wide.mp4 and vertical.mp4 at 1 frame per 2 s and all stills re-viewed; nothing new on screen beyond what the fields above already record; the welcome banner is cropped out of every frame.",
+  "recipe": "RC2-REPORT.md section E9 plugin take; packets\\MEDIA-RC2-LIVE-20261219.md scene C",
+  "driver_commands": [
+    "pwsh capture-kit\\live\\rc2\\ac-run.ps1 -Take C -Max 3 -First 20",
+    "claude plugin marketplace add C:\\demo\\live\\rc2\\coding-agent-devtools; claude plugin install context-loss-check@coding-agent-devtools; claude --model haiku",
+    "/context-loss-check:what-did-compact-drop -> Switch chat -> the synthetic chat 7c1e4b52-... (\"We're migrating the payments module to the new Stripe client\"); /exit"
+  ],
+  "fixture": "Synthetic chats copied from the tool's committed fixture home into the scratch home: 7c1e4b52-... (2 compactions, manual and auto) and 3a9f6d10-... (1 manual compaction). All content invented.",
+  "observed_labels": [
+    "Privacy: this report can contain conversation text and local paths. Review it before sharing.",
+    "Which chat should I check for context loss? 1. Check this chat (Recommended) / 2. Switch chat / 3. Cancel  Stop without writing anything",
+    "Which other chat should I check? (two synthetic chats with compaction counts)",
+    "Restore draft: The preview returned two active user facts. I have not written anything to disk.",
+    "The statuses come from the tool's text matching, which is heuristic.",
+    "I will not overwrite an existing file without your explicit approval, and I will not inject the handoff into this or any other session."
+  ],
+  "stills": {
+    "primary.png": "1:20 of the original take: chat list after Switch chat (full frame)",
+    "secondary.png": "1:04 of the original take: Check this chat / Switch chat / Cancel menu with the privacy notice",
+    "poster.png": "1:46 of the original take: selected-source restore draft (preview only, nothing written), scaled to 1280x720"
+  },
+  "capture_failures_and_retries": [
+    "C-take1 (12-20 morning) discarded with the A takes (time-zone usage line).",
+    "C-take20 is the delivered take, first try after the laptop was plugged in."
+  ],
+  "assets": [
+    {
+      "path": "launch-media/context-loss-check/plugin/driver.log",
+      "sha256": "c3ff3e1260858ce3046ffa31232cc422f665ebc356e1ed10d3e03580ef817b2f",
+      "bytes": 761,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/context-loss-check/plugin/original.mp4",
+      "sha256": "b7109315bf283ebb440ae0f09f3072acc0c6f3e07bfb21a83aa14c17eb52f4d5",
+      "bytes": 3146777,
+      "size": "1920x1080",
+      "duration_s": 122.3
+    },
+    {
+      "path": "launch-media/context-loss-check/plugin/poster.png",
+      "sha256": "c79e274b452ccc2ce9ccc2da9be9eefa2661c84c09c768072fc4b1e29ba52c13",
+      "bytes": 350212,
+      "size": "1280x720",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/context-loss-check/plugin/primary.png",
+      "sha256": "72582793720a838acd743b9017aba3dac784ce12e0ed5c3263ef8fe7ed95d338",
+      "bytes": 362596,
+      "size": "1920x1080",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/context-loss-check/plugin/secondary.png",
+      "sha256": "20f50ea34f4455a970ede39d5fd13817606e1776d56a96c7b5a0da77796ba069",
+      "bytes": 300072,
+      "size": "1920x1080",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/context-loss-check/plugin/transcript.md",
+      "sha256": "abc51b599a25a4fc0325015a963680b1e87de614f6c6b00beb2ae8379fc638eb",
+      "bytes": 2019,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/context-loss-check/plugin/vertical.mp4",
+      "sha256": "0644484eb21dd8334f5b83318a0dc7d62f573529a35151e724c186ba6076256a",
+      "bytes": 655737,
+      "size": "1080x1920",
+      "duration_s": 34.1
+    },
+    {
+      "path": "launch-media/context-loss-check/plugin/walkthrough.gif",
+      "sha256": "28b4f17681fed5c63b21c12aa78aefb7f9a28b5ca540ec4a5f1dc821b322a26e",
+      "bytes": 1434699,
+      "size": "960x540",
+      "duration_s": 34.08
+    },
+    {
+      "path": "launch-media/context-loss-check/plugin/wide.mp4",
+      "sha256": "51f7290f15da5ba96e7ef3a0d6ffe7a42d0432ca24f83845799f429cb40ad78a",
+      "bytes": 744539,
+      "size": "1280x720",
+      "duration_s": 34.1
+    }
+  ]
+}

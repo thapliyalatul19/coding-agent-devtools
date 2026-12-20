@@ -1,0 +1,114 @@
+$ npx permission-rules-debugger@0.1.0 
+Permission Rules Debugger  ~\code\shop-api
+
+Settings files
+  user     5 rules  ~\.claude\settings.json
+  project  4 rules  ~\code\shop-api\.claude\settings.json
+  local    not found  ~\code\shop-api\.claude\settings.local.json
+  mode     default
+
+Observed approval events: unknown; recognised transcript schemas do not establish approval decisions.
+Observed refusal evidence: 4 user rejection; 1 unknown refusal.
+What this rule would allow today: 55 of 81 eligible calls would prompt under your current rules. Today's settings are not assumed to be historical settings.
+Unknown historical context: 0 calls lack a recorded mode; historical settings are unknown for 81 calls.
+Excluded from this replay: 0 auto/bypass calls. Coverage: 0 unknown entries, 1 malformed lines.
+
+Current-rule replay groups (including unknown PowerShell outcomes)
+    14  Bash: npm test  high risk
+        e.g. npm test -- --coverage  |  npm test
+        keep prompting: it runs project or package code, including scripts that can change independently of this rule
+     9  Bash: npm run build + Bash: npm test  high risk
+        e.g. npm run build && npm test
+        one compound invocation; review each constituent: keep prompting: it runs project or package code, including scripts that can change independently of this rule; keep prompting: it runs project or package code, including scripts that can change independently of this rule
+     7  Edit: src/  low risk
+        e.g. src/orders0.ts  |  src/orders1.ts  |  src/orders2.ts
+        rule: Edit(/src/**)  or switch to acceptEdits mode (Shift+Tab) for the session
+     5  Bash: git add + Bash: git commit  review
+        e.g. git add -A && git commit -m "wip"
+        one compound invocation; review each constituent: review first: it changes your repository; hooks may execute code; review first: it changes your repository; hooks may execute code
+     5  mcp__github__list_issues  low risk
+        e.g. mcp__github__list_issues
+        rule: mcp__github__list_issues
+     4  Edit: test/  low risk
+        e.g. test/orders0.test.ts  |  test/orders1.test.ts  |  test/orders2.test.ts
+        rule: Edit(/test/**)  or switch to acceptEdits mode (Shift+Tab) for the session
+     4  WebFetch: docs.stripe.com  low risk
+        e.g. https://docs.stripe.com/api/charges
+        rule: WebFetch(domain:docs.stripe.com)
+     3  Bash: rm  high risk  rejected 3x
+        e.g. rm -rf dist coverage
+        keep prompting: it deletes or overwrites data
+     1  Bash: curl  high risk
+        e.g. curl -s https://api.example.com/health
+        keep prompting: it reaches the network and can send your files anywhere
+     1  Bash: git push  high risk  rejected 1x
+        e.g. git push origin feature/orders
+        keep prompting: it rewrites or publishes git history
+  …2 smaller groups; add --all to see them
+
+Candidate rules that would cover 20 of those 55 replayed approval requests  (review before editing settings)
+  {
+    "permissions": {
+      "allow": [
+        "Edit(/src/**)",
+        "mcp__github__list_issues",
+        "Edit(/test/**)",
+        "WebFetch(domain:docs.stripe.com)"
+      ]
+    }
+  }
+
+Review before allowing
+  mcp__github__create_issue  review first: this MCP tool may change data
+  Read(~/notes/**)  review first: outside the project; add the folder to additionalDirectories if Claude should read there
+
+Better left prompting
+  Bash: npm test  keep prompting: it runs project or package code, including scripts that can change independently of this rule
+  Bash: npm run build + Bash: npm test  one compound invocation; review each constituent: keep prompting: it runs project or package code, including scripts that can change independently of this rule; keep prompting: it runs project or package code, including scripts that can change independently of this rule
+  Bash: git add + Bash: git commit  one compound invocation; review each constituent: review first: it changes your repository; hooks may execute code; review first: it changes your repository; hooks may execute code
+  Bash: rm  keep prompting: it deletes or overwrites data
+  Bash: curl  keep prompting: it reaches the network and can send your files anywhere
+
+Rule check
+  HIGH  Bash(npx:*) "npx anything" downloads and runs any package
+        in project settings ~\code\shop-api\.claude\settings.json
+        fix: allow specific subcommands, e.g. Bash(npx <specific args>)
+  WARN  Write(src/**) never takes effect: Write(path) rules never match; use Edit(path)
+        in user settings ~\.claude\settings.json
+        fix: Edit(src/**)
+  WARN  mcp__github(list_issues) never takes effect: MCP rules with parentheses are skipped; use mcp__server__tool
+        in user settings ~\.claude\settings.json
+        fix: mcp__github__list_issues
+  WARN  Bash(npm run lint) allows a command that runs project or package code, including scripts that can change independently of this rule
+        in project settings ~\code\shop-api\.claude\settings.json
+  WARN  Bash(npm install && npm test) never matches: compound commands are split and each part is checked on its own
+        in project settings ~\code\shop-api\.claude\settings.json
+        fix: allow each part, e.g. Bash(npm install), Bash(npm test)
+  WARN  Bash(npm install && npm test) allows a command that runs project or package code, including scripts that can change independently of this rule
+        in project settings ~\code\shop-api\.claude\settings.json
+  WARN  The risky rule above is in .claude/settings.json, which is usually committed, so it applies to everyone who clones the repo; personal rules belong in .claude/settings.local.json
+  (1 info note hidden; add --all to see it)
+
+Test a rule first (plugin: /permission-rules-debugger:why-prompted test-rule):  npx permission-rules-debugger@0.1.0 test-rule "Bash(npm run *)"
+Explain one call (plugin: /permission-rules-debugger:why-prompted check):   npx permission-rules-debugger@0.1.0 check "npm test && git push"
+Claude Code 2.1.295: 10 reference cases ran live on this version (9 of 9 scored matched); the 151-case matrix has not run live on any version. Treat replay outcomes as predictions.
+Reading transcripts: 0 files, 0 entries
+
+$ npx permission-rules-debugger@0.1.0 check "npm run build && npm test"
+npm run build && npm test
+  Prediction: REQ
+  PROMPTS  2 of 2 parts of this compound command have no allow rule
+    not covered: npm run build, npm test
+
+Claude Code 2.1.295: 10 reference cases ran live on this version (9 of 9 scored matched); the 151-case matrix has not run live on any version. Treat replay outcomes as predictions.
+
+$ npx permission-rules-debugger@0.1.0 test-rule "Bash(npm test *)"
+Bash(npm test *) as an allow rule, against 81 past tool calls (last 14 days):
+  What this rule would allow today: 14 newly covered; 25 already allowed; 2 still blocked by higher rules; 40 still refused or needs approval; 0 unknown.
+  removes 14 prompts, and covers part of 9 compound commands that would still prompt
+    npm test -- --coverage
+    npm test
+  HIGH  allows a command that runs project or package code, including scripts that can change independently of this rule
+Claude Code 2.1.295: 10 reference cases ran live on this version (9 of 9 scored matched); the 151-case matrix has not run live on any version. Treat replay outcomes as predictions.
+Reading transcripts: 0 files, 0 entries
+

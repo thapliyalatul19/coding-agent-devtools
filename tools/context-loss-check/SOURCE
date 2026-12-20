@@ -1,0 +1,4 @@
+Built from the maintainer's development repository at commit 0d2c501d258bf20288cda8e60aa8921543bbe461 (context-loss-check/). That development history is not published.
+Imported unchanged 2026-12-19.
+Not included in this import: internal development notes (none ship in a package).
+Docs edit 2026-12-19: README claims corrected after a run-by-run check; marketplace.json owner and description. No code change.

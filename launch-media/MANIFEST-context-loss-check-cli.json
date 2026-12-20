@@ -1,0 +1,185 @@
+{
+  "kind": "cli-run",
+  "tool": "context-loss-check",
+  "tool_version": "0.1.0",
+  "source_sha": "655c768797cc7a69564ca46132d7e44ccfe173ba",
+  "built_from_worktree": "media worktree at 721f54c (tools identical to the source SHA; per packet)",
+  "node_version": "v26.15.0",
+  "os": "Windows_NT 10.0.26300 (Windows 11 Pro) x64",
+  "client_version": "n/a (CLI run, manual check only; no Claude client, no automatic recovery depicted)",
+  "recorded_utc": "2026-12-20T06:22:43.632Z",
+  "recipe": "RC2-REPORT.md section E9 context-loss-check (terminal scenes only; plugin take is separate)",
+  "assets": [
+    {
+      "path": "launch-media/context-loss-check/wide.mp4",
+      "sha256": "0cea2c74ecf21ba96df88b45f2bf707dad695e2b9c42d505ee7daddaeb5e056a",
+      "bytes": 1575735,
+      "size": "1280x720",
+      "duration_s": 29.73
+    },
+    {
+      "path": "launch-media/context-loss-check/vertical.mp4",
+      "sha256": "07a05e8c957fb56aab2ef37407f31dab94f1edfd464865b2b51fb774e3c08794",
+      "bytes": 4972683,
+      "size": "1080x1920",
+      "duration_s": 29.73
+    },
+    {
+      "path": "launch-media/context-loss-check/walkthrough.gif",
+      "sha256": "0de7218104ef5477001c04e29221a58c0f978d1fd03b8c9604cbdc83b5ef9901",
+      "bytes": 1346329,
+      "size": "960x540",
+      "duration_s": 29.75
+    },
+    {
+      "path": "launch-media/context-loss-check/transcript.md",
+      "sha256": "0ffba634936f75ebe65f5f7dbf5c1bdf3b9323f6fcaef84e35dfb3e643d01fc4",
+      "bytes": 5593,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/context-loss-check/primary.png",
+      "sha256": "7ecaaed9ca53c13835176843e3ca19468bc4217487998f21fb6647c21cc20db7",
+      "bytes": 193233,
+      "size": "1200x1056",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/context-loss-check/secondary.png",
+      "sha256": "3b8d4731ee379b69390dcdd370e361a17c377dcd96ab7f66fb175d261adb9f95",
+      "bytes": 98063,
+      "size": "1200x458",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/context-loss-check/poster.png",
+      "sha256": "195558763bcfaf6032c0dd643562857838d53e2db4fe4b0d801a5a183eccc125",
+      "bytes": 109238,
+      "size": "1280x720",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/context-loss-check/original/cast.json",
+      "sha256": "7da32d1b0f66a464b522f0e5a57b17bc906fbccbd1915235db153c18b70680ec",
+      "bytes": 20475,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/context-loss-check/original/demo-output.txt",
+      "sha256": "b788f0d6895fe644d94eddaa831b28ac363bce9284d6b0f80a63bac902bf7a7e",
+      "bytes": 5287,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/context-loss-check/original/environment.txt",
+      "sha256": "27ac6b502f1099ad006c969cf6764f988cf54659c78ed771a54aa15f6694da15",
+      "bytes": 526,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "banner",
+      "status": "replace-needed (lane): old banner shows the earlier fixture (Possible contradiction (2) for port 4173 / local-overrides.yml); the final workflow shows privacy notice, selected chat and other results"
+    }
+  ],
+  "stills": {
+    "numbering": "steps counted over shown (non-silent) steps",
+    "primary.png": "step 2 (report for the selected chat, privacy notice first), 1200 px wide",
+    "secondary.png": "steps 3 and 5 (selected-source handoff preview, then --out refusal), 1200 px wide",
+    "poster.png": "steps 3 and 5 in a fixed 1280x720 window"
+  },
+  "old_asset_comparison": {
+    "primary.png": "replaced (old shows the earlier fixture and no privacy notice)",
+    "secondary.png": "replaced (same reason)",
+    "poster.png": "replaced (same reason)",
+    "banner.png": "replace-needed (lane)",
+    "icon.png": "not compared (no interface text)"
+  },
+  "fixture": "Committed synthetic fixtures copied unmodified from tools/context-loss-check/fixtures (home/ and edge/) into C:\\demo\\context-loss-check\\fixture; chat 7c1e4b52-9a0d-4f3e-8b21-5d6a0c9e1f42. Other chat = fixture/edge/no-compaction.jsonl (explicit path, as in test/cli.test.mjs; the fixture home holds only one chat). Command/file chat = fixture/edge/command-file-observations.jsonl. Existing handoff = work/handoff.md (\"invented hand-edited handoff\"), recreated by the silent reset step. TZ=UTC; CODEX_HOME=C:\\demo\\codex-home (empty, unused by this tool).",
+  "commands_in_order": [
+    {
+      "n": 1,
+      "shown_on_screen": false,
+      "step": "reset",
+      "command": "node make-sample.mjs",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 2,
+      "shown_on_screen": true,
+      "step": "list chats",
+      "command": "node dist/cli.js list --home fixture/home --cwd /home/dev/shop-api --no-color",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 3,
+      "shown_on_screen": true,
+      "step": "report selected chat",
+      "command": "node dist/cli.js 7c1e4b52-9a0d-4f3e-8b21-5d6a0c9e1f42 --home fixture/home --cwd /home/dev/shop-api --last --no-color",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 4,
+      "shown_on_screen": false,
+      "step": "json report (source id capture)",
+      "command": "node dist/cli.js 7c1e4b52-9a0d-4f3e-8b21-5d6a0c9e1f42 --home fixture/home --cwd /home/dev/shop-api --last --json",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 5,
+      "shown_on_screen": true,
+      "step": "handoff preview, selected source",
+      "command": "node dist/cli.js restore 7c1e4b52-9a0d-4f3e-8b21-5d6a0c9e1f42 --home fixture/home --cwd /home/dev/shop-api --source u035-0000-4000-8000-000000000035 --preview",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 6,
+      "shown_on_screen": true,
+      "step": "switch chat",
+      "command": "node dist/cli.js fixture/edge/no-compaction.jsonl --no-color",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 7,
+      "shown_on_screen": true,
+      "step": "refuse overwrite",
+      "command": "node dist/cli.js restore 7c1e4b52-9a0d-4f3e-8b21-5d6a0c9e1f42 --home fixture/home --cwd /home/dev/shop-api --last --out work/handoff.md",
+      "pty": false,
+      "exit_code": 2
+    },
+    {
+      "n": 8,
+      "shown_on_screen": true,
+      "step": "command and file chat",
+      "command": "node dist/cli.js fixture/edge/command-file-observations.jsonl --no-color",
+      "pty": false,
+      "exit_code": 0
+    }
+  ],
+  "captured_values": {
+    "SRC": "u035-0000-4000-8000-000000000035 (first \"not mentioned\" fact in the JSON report, via kit capture)"
+  },
+  "key_output_lines": [
+    "Privacy: this report can contain conversation text and local paths. Review it before sharing.",
+    "Selected chat: 7c1e4b52-9a0d-4f3e-8b21-5d6a0c9e1f42",
+    "Not mentioned (2)",
+    "context-loss-check: work/handoff.md already exists; choose a new file or pass --force to overwrite it. Nothing changed.",
+    "No compactions in this session, or none matches the selection.",
+    "Kept (2) / command: npm test / file: src/widget.ts"
+  ],
+  "notes": [
+    "The JSON report step is silent (about 280 lines); it is named in environment.txt. The id it yielded is visible in the next command.",
+    "--force overwrite not shown (packet: only after confirmation; manual check only).",
+    "No failures or retries. Refusal step exit 2 is the tool's designed result.",
+    "Recipe says explicit-path report/preview; real recording used session-ID lookup with --home/--cwd like test/cli.test.mjs so privacy and Selected chat lines print."
+  ]
+}

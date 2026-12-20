@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="81" height="26" viewBox="0 0 81 26" role="img" aria-label="CI Runs">
+  <title>CI Runs</title>
+  <clipPath id="edge"><rect width="81" height="26" rx="6"/></clipPath>
+  <g clip-path="url(#edge)"><rect width="81" height="26" fill="#1c3048"/><rect x="33" width="48" height="26" fill="#155aa5"/></g>
+  <g fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+    <text x="16.5" y="18">CI</text><text x="57" y="18">Runs</text>
+  </g>
+</svg>

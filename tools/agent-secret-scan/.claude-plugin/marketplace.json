@@ -1,0 +1,14 @@
+{
+  "name": "agent-secret-scan",
+  "description": "For Claude Code, Codex and Cursor users: scans settings.local.json, transcripts and MCP configs for Claude Code secrets saved in plain text (passwords, API keys, tokens) and redacts them.",
+  "owner": {
+    "name": "Atul Thapliyal"
+  },
+  "plugins": [
+    {
+      "name": "agent-secret-scan",
+      "source": "./",
+      "description": "For Claude Code, Codex and Cursor users: scans settings.local.json, transcripts and MCP configs for Claude Code secrets saved in plain text (passwords, API keys, tokens) and redacts them."
+    }
+  ]
+}

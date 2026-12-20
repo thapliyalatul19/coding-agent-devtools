@@ -1,0 +1,26 @@
+name: 'Agent Lockfile'
+description: 'Check local extension inventory against agent-lock.json using this action checkout.'
+author: 'Atul'
+branding:
+  icon: 'lock'
+  color: 'blue'
+inputs:
+  path:
+    description: 'Project folder that holds agent-lock.json.'
+    required: false
+    default: '.'
+runs:
+  using: 'composite'
+  steps:
+    - id: check
+      shell: bash
+      env:
+        AL_PATH: ${{ inputs.path }}
+        AL_ROOT: ${{ github.action_path }}
+        NO_COLOR: '1'
+      run: |
+        if [ ! -f "$AL_ROOT/dist/cli.js" ]; then
+          echo 'agent-lockfile: action checkout needs a reviewed dist/cli.js build; see README.' >&2
+          exit 2
+        fi
+        node "$AL_ROOT/dist/cli.js" check --cwd "$AL_PATH" --no-color

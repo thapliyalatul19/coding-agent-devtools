@@ -1,0 +1,10 @@
+{
+  "name": "too-many-skills",
+  "version": "0.2.2",
+  "description": "Load only the skills this prompt needs. Shrink the skill list Claude Code loads on every request and route each prompt to the right skill with a local hook. Everything runs on your machine; every change is backed up and undone byte for byte.",
+  "author": {
+    "name": "Atul Thapliyal"
+  },
+  "license": "Apache-2.0",
+  "keywords": ["skills", "router", "context", "tokens", "hooks"]
+}

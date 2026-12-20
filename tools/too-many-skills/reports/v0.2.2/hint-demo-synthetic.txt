@@ -1,0 +1,19 @@
+# v0.2.2 check B: does the hint fire? 10 synthetic skills, all listed by name only (tune --apply all, no --yes), scratch config folder
+# The hook is run by hand the way Claude Code runs it: the prompt as JSON on stdin.
+
+prompt: how do I feed my sourdough starter
+{"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": "Too Many Skills (a local keyword match on your skill list, not a model): this request may match the 'sourdough-baking-coach' skill (its description: 'Use when you need to guide a home baker through sourdough starter feeding, hydration ratios, proofing times and troubleshooting dense loaves. Also use when the user mentions related topic
+
+
+prompt: write a haiku about autumn
+
+
+prompt: /podcast-show-notes my transcript
+
+
+prompt as plain text (not JSON) on stdin:
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+## In a real session (claude -p, stream-json, --include-hook-events, CLAUDE_CONFIG_DIR=<scratch>), prompt 'how do I feed my sourdough starter? Answer in one word.'
+hook_response exit/outcome: success 0
+hint reached the model: True

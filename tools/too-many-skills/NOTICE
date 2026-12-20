@@ -1,0 +1,21 @@
+too-many-skills
+Copyright 2026 Atul Thapliyal
+
+too-many-skills is an open-source project
+created and maintained by Atul Thapliyal.
+
+Licensed under the Apache License, Version 2.0.
+
+----------------------------------------------------------------------
+Third-party material
+
+No third-party file is stored in this repository.
+
+benchmarks/public-40/sources.json lists 40 public skills by repository,
+commit and path, with each one's licence. benchmarks/fetch.ps1 and
+benchmarks/fetch.sh download them at those commits for a local run; the
+downloaded text is not part of this repository.
+
+The optional meaning arm downloads the model minishlab/potion-base-8M
+(MIT licence) from Hugging Face at a pinned commit when the user asks for
+it (`route --embeddings`). The model is not part of this repository.

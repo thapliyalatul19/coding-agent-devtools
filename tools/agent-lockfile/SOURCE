@@ -1,0 +1,4 @@
+Built from the maintainer's development repository at commit 6c3494665885dbe406da1510ea0166584c11d073 (agent-lockfile/). That development history is not published.
+Includes one repair: the real SARIF home URL, and one stderr progress line on slow piped runs.
+Not included in this import: internal development notes (none ship in a package).
+Docs edit 2026-12-19: README claims corrected after a run-by-run check; marketplace.json owner and description. No code change.

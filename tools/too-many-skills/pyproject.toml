@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "too-many-skills"
+version = "0.2.2"
+description = "Load only the skills this prompt needs. Tighten Claude Code skill descriptions, list rarely used skills by name only, and route each prompt to the right skill with a local hook. Measures the saving on your own machine."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Atul Thapliyal" }]
+maintainers = [{ name = "Atul Thapliyal" }]
+dependencies = []
+keywords = ["claude-code", "skills", "agent-skills", "router", "hooks", "bm25", "embeddings", "context-window"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development",
+]
+
+[project.scripts]
+too-many-skills = "too_many_skills.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["too_many_skills"]

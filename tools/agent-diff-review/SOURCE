@@ -1,0 +1,4 @@
+Built from the maintainer's development repository at commit 9a415f7f56ce6f1ef207e54dbb3957b766a2aa3d (agent-diff-review/). That development history is not published.
+Changes since the first build: the README says deleting a new file is not recoverable, and a test checks that the confirm prompt appears.
+Not included in this import: internal development notes (none ship in a package) and docs/demo.txt, which held a machine path.
+Docs edit 2026-12-19: README claims corrected after a run-by-run check; marketplace.json owner and description. No code change.

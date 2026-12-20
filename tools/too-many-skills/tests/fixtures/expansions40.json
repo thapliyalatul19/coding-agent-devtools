@@ -1,0 +1,534 @@
+{
+ "beehive-inspection-log": {
+  "hash": "1ffec16d2f9b6160",
+  "words": "hive hives apiary bees beekeeper honeycomb brood queen frames colony colonies swarm swarm cells varroa mites mite count hive check inspection notes record health honey supers smoker stings disease visit eggs larvae food stores winter prep treatment entry walkthrough",
+  "examples": [
+   "I just checked hive three and saw eggs, can you write it down?",
+   "Record today's beekeeping visit: two frames of brood, no queen spotted.",
+   "Log the varroa count I got from the sticky board on colony two.",
+   "Note that the top super is nearly full and needs more honey space.",
+   "Write up my apiary check including swarm cells in the back hive.",
+   "Keep track of food stores before winter for each of my colonies.",
+   "Make a note that hive five looked aggressive during the smoke check.",
+   "Save the findings from this weekend's bee yard walkthrough."
+  ]
+ },
+ "bell-tower-tuner-notes": {
+  "hash": "9c09685739953e9e",
+  "words": "bell bells ring tower carillon church chime chimes pitch tune tuning cents offset offsets tuner frequency hertz note bellfounder hum strike treble tenor sharp flat measurement reading readings set calibrate harmonic partial bronze clapper steeple peal change ringing music deviation fork",
+  "examples": [
+   "Here are the cent offsets for each bell in the ring, treble to tenor.",
+   "The tenor is 14 cents flat and the fourth is 6 cents sharp.",
+   "Write down my pitch readings from the tower for all eight bells.",
+   "I hit each bell with the tuning fork and got these deviations.",
+   "Record the tuning off the steeple bells before the Sunday peal.",
+   "Tenor reads minus eleven, second bell plus three, please note them.",
+   "Can you save these offsets so we can compare the ring next year?",
+   "The tuner read these numbers off the bells; put them in a table."
+  ]
+ },
+ "canal-lock-scheduler": {
+  "hash": "f61314e8f6601edd",
+  "words": "canal canals lock locks narrowboat narrowboats boat boats barge waterway passage timetable flight pound lockkeeper fill queue queues speed limit bridge bridges mooring moorings arrival top bottom lunch stop navigation boating schedule time estimate uphill downhill ascent descent gates paddles boaters cruise journey route",
+  "examples": [
+   "When will my narrowboat reach the top of the flight if we start at the bottom?",
+   "Build me a passage plan through the twelve locks with a lunch break.",
+   "How long to get up this lock flight in a narrowboat, allowing for queues?",
+   "Estimate arrival times at each bridge and mooring along the canal today.",
+   "Work out the timetable for going down this lock flight from the summit.",
+   "I need to know the fill times and speed limits before we set off.",
+   "Plan our canal trip so we reach the mooring before dark, with a stop.",
+   "Can you schedule our barge through the flight starting from the other end?"
+  ]
+ },
+ "compost-pile-monitor": {
+  "hash": "ee3149fb8e515f03",
+  "words": "compost pile heap heaps temperature moisture heat thermometer turn turning aerate aeration pitchfork greens browns decompose decomposition ready finished rot rotting bin worms organic waste garden soil humus readings degrees damp dry smell sour hot core windrow check mulch",
+  "examples": [
+   "The middle of the heap reads 70 degrees, should I turn it yet?",
+   "Is my compost ready to spread on the beds or still too hot?",
+   "Pile is bone dry on top, what's the moisture like inside?",
+   "Logged 55 degrees today after turning, can you tell me the trend?",
+   "My heap smells sour, do I need to add browns and turn it?",
+   "Has the pile cooled enough to start using as garden mulch?",
+   "Record this reading: 62 degrees core, damp, no smell, three days since turn.",
+   "Tell me whether the windrow needs another turn this week."
+  ]
+ },
+ "crate-release-notes": {
+  "hash": "291a73a3477e84e9",
+  "words": "rust crate crates cargo release notes changelog pull requests PR PRs merged commits version ship publish released draft summary features fixes bugfixes breaking changes entry github repo library package docs announcement crates io contributors markdown tag new version sprint",
+  "examples": [
+   "Ship the crate and write up what's changed since the last tag.",
+   "Draft a changelog entry from the merged PRs on the main branch.",
+   "Put together release notes for the next version of my Rust library.",
+   "Summarise the features and bugfixes we merged since last month.",
+   "I need a changelog for crates.io listing the breaking changes.",
+   "Write the notes for this release, grouping fixes separately from features.",
+   "Can you list everything that got merged into the crate this sprint?",
+   "Produce a markdown release announcement for my new Rust package."
+  ]
+ },
+ "crate-version-bumper": {
+  "hash": "2a623f10e81e62d3",
+  "words": "semver semantic version versions major minor patch bump bumps rust crate cargo toml cargo toml lockfile cargo lock changelog header number increment release tag dependency publish 1 2 3 pre-release breaking change ship API update",
+  "examples": [
+   "What's the next version for this crate after the API change?",
+   "Bump the patch version and update Cargo.lock and the changelog.",
+   "Ship the crate as a minor release, it only added new functions.",
+   "Should this be 2.0 given I removed a public function?",
+   "Increase the version in Cargo.toml and refresh the lockfile.",
+   "Give me the next semver number for this library's update.",
+   "Update the changelog header to the new version before tagging.",
+   "I broke the API, so bump it to the next major release please."
+  ]
+ },
+ "csv-column-mapper": {
+  "hash": "650e11d5d0253019",
+  "words": "csv spreadsheet spreadsheets export exports columns column headers header fields field mapping map maps import template customer data file excel names rename match align schema crosswalk row upload migration transform reformat old system CRM list",
+  "examples": [
+   "Match these export columns to the customer import template for me.",
+   "My spreadsheet headers don't match the import file, can you line them up?",
+   "Which column in this CSV should go into the phone field of the template?",
+   "Rename the export headers so I can upload the customer list.",
+   "Map the old CRM export onto our standard customer import format.",
+   "Here's a spreadsheet from our old system, align it with the template.",
+   "Figure out which columns correspond to name, email and postcode.",
+   "Reformat this export so the customer import will accept it."
+  ]
+ },
+ "ferry-timetable-reader": {
+  "hash": "1a65a167fcd59636",
+  "words": "ferry ferries boat boats crossing crossings timetable timetables sailing sailings departure departures arrival arrivals island mainland port harbour pier terminal connection connections catch missed next last morning evening tide schedule dock route bus train coach flight ticket times",
+  "examples": [
+   "Which ferry should I catch to make the 3pm train connection?",
+   "What time is the last crossing to the island on Sunday?",
+   "Read the timetable and tell me the next sailing from the harbour.",
+   "I'll miss the 9am boat, when's the next one leaving the port?",
+   "Can I make the ferry that arrives at the mainland before the bus leaves?",
+   "Check the crossing times for this weekend's trip to the island.",
+   "Which departure gets me to the pier in time for my flight?",
+   "Give me the ferry options from the terminal with connections to the coach."
+  ]
+ },
+ "glacier-photo-captioner": {
+  "hash": "92bff21affe24319",
+  "words": "glacier glaciers survey surveys photo photos photograph photographs camera EXIF metadata field fieldwork notebook caption captions captioning ice snow moraine crevasse geology glaciology expedition image images picture pictures timestamp location GPS coordinates notes annotate describe label site report",
+  "examples": [
+   "Write captions for these glacier photos using the camera data and my notebook.",
+   "I have survey pictures from the ice field, can you caption them?",
+   "Label the crevasse photos with timestamps and GPS from my notebook.",
+   "Describe each glacier image from today's fieldwork for the report.",
+   "Match my notebook entries to the photos and write captions.",
+   "Caption the moraine shots from the expedition with their locations.",
+   "Add descriptions to the survey photos using the metadata I uploaded.",
+   "Need captions for the snow and ice images from the camera card."
+  ]
+ },
+ "harvest-moon-calendar": {
+  "hash": "ecdd3468b7a73eda",
+  "words": "harvest moon full moon moons equinox equinoxes autumn fall september moonrise moonrises moonset lunar calendar dates date timing evening evenings night sky astronomy almanac phase nearest gap hours minutes rise farmers harvest season lunar month spring tide",
+  "examples": [
+   "When is the full moon closest to the autumn equinox this year?",
+   "How long between moonrises on the harvest moon evenings?",
+   "What date is the harvest moon for the upcoming September equinox?",
+   "Give me the full moon dates nearest each equinox this year.",
+   "Check when the moon rises each evening around the harvest moon.",
+   "I'm planning a farm harvest, when is the autumn full moon?",
+   "Find the gap between moonrises during the harvest moon week.",
+   "Which full moon falls closest to the spring equinox in my calendar?"
+  ]
+ },
+ "invoice-tax-tagger": {
+  "hash": "758fd25145a2152c",
+  "words": "invoice invoices supplier suppliers bill bills receipt line items tax taxes VAT GST sales tax category categorise categorize accounts bookkeeping books expenses tax number VAT number ABN EIN tax ID missing code deductible purchase order vendor amount total ledger rate taxable exempt zero-rated paste attach PDF",
+  "examples": [
+   "Categorise each line of this supplier bill for my books and check VAT numbers.",
+   "Tag the tax on these invoice items and flag any missing tax IDs.",
+   "Here's a pasted invoice, which tax category does each line fall under?",
+   "Check whether the supplier included their VAT number on this bill.",
+   "I attached a PDF invoice, please sort the lines for the accountant.",
+   "Label each item on this receipt as taxable, exempt, or zero-rated.",
+   "Get this vendor bill ready for bookkeeping with tax categories filled in.",
+   "Which lines on this invoice are missing a tax number?"
+  ]
+ },
+ "kiln-firing-scheduler": {
+  "hash": "0be58e9674cce4ae",
+  "words": "kiln kilns firing firings pottery potter ceramics ceramic clay glaze glazes bisque stoneware schedule scheduling firing schedule ramp ramps temperature temperatures cone cones heat soak cool down studio load unload timing hours electric gas shelves ware wares timer program overnight batch",
+  "examples": [
+   "Plan the firing schedule for my bisque load in the electric kiln.",
+   "When should I start the glaze firing so it finishes by Friday?",
+   "Work out the ramp rates for cone 6 with a two hour soak.",
+   "How long will this kiln take to heat up and cool down overnight?",
+   "Schedule my pottery pieces for the next firing in the studio kiln.",
+   "What temperature program should I set for stoneware glaze?",
+   "Tell me when to load and unload the kiln for tomorrow's firing.",
+   "Need a timed firing plan for these clay pieces and glazes."
+  ]
+ },
+ "kite-wind-advisor": {
+  "hash": "8b0f53b7c2b5614c",
+  "words": "kite kites wind speed gust gusts gusty windy too windy fly flying flyable single line stunt kiting breeze blustery calm gale knots mph beach park field weather forecast safe safety conditions okay good day rating wind strength dangerous lift air currents launch crash tug pull string sky",
+  "examples": [
+   "Is it too windy to fly my stunt kite at the beach today?",
+   "Can I fly my single line kite with these gusts?",
+   "Rate the wind for kite flying in the park this afternoon.",
+   "Gusts are around 20 mph, is that safe for my kite?",
+   "My kite keeps crashing, is the wind too strong right now?",
+   "Should I bring my kite to the field if it's gusting?",
+   "How strong is the breeze for kiting this weekend?",
+   "Tell me if conditions are good for stunt kites at the lake."
+  ]
+ },
+ "lantern-oil-budget": {
+  "hash": "a69c992e1e4d23da",
+  "words": "lamp oil lantern lanterns fuel camp camping cabin nights night kerosene paraffin liters litres gallons fill bottle how much oil pack tent trip campsite hurricane lamps lighting storage supply consumption burn rate hours per night refill reserve packing bring enough winter power outage emergency light cottage glamping cabin stay lodge",
+  "examples": [
+   "How much lamp oil do I need for a five night cabin stay?",
+   "I'm bringing three lanterns camping for a week, how much fuel?",
+   "Work out how much kerosene I need for four nights at the lodge.",
+   "Our cabin has two lamps burning six hours a night, how much oil?",
+   "Plan lamp oil for a power outage that could last ten days.",
+   "How many liters of paraffin should I pack for a weekend trip?",
+   "Will one gallon of lamp oil last three nights with two lanterns?",
+   "Calculate fuel for lanterns during a seven night winter camp."
+  ]
+ },
+ "lighthouse-log-parser": {
+  "hash": "664d5819cae61750",
+  "words": "lighthouse keeper keepers logbook log book lamp hours weather entries ship sightings vessel vessels sighted light burning hours shift notes diary records extract summary count tally ledger sailors marine maritime history archive fog rain wind readings daily entries export paste text file transcript totals plain text old records historical station",
+  "examples": [
+   "Here's a keeper's log from 1892, can you total the lamp hours?",
+   "Pull out all the ship sightings from this lighthouse diary.",
+   "Summarize the weather entries in this pasted keeper logbook.",
+   "I have a plain text logbook, how many hours was the light burning?",
+   "Count every vessel sighted in these lighthouse records this year.",
+   "Extract the daily weather notes from this old station journal.",
+   "Give me totals from this keeper's shift notes for March.",
+   "Can you read this logbook and list the ships that passed by?"
+  ]
+ },
+ "meadow-bird-checklist": {
+  "hash": "03b4bfee4e24c514",
+  "words": "bird birds birding birder bird watching meadow field grassland walk list species heard seen songbirds checklist tally sightings birdsong calls chirps warblers finches sparrows hawks ornithology notes log what else might be there expected species nature walk trail woodland observed count identify spotted hearing listed",
+  "examples": [
+   "I heard a skylark and saw two finches on my meadow walk.",
+   "What other birds might I find in a grassy meadow this time of year?",
+   "Here's my list of birds from this morning's field walk.",
+   "I spotted a kestrel and some sparrows, what else could be around?",
+   "Keep a running tally of the species I hear on this trail.",
+   "Add a warbler and a wren to my list from the meadow today.",
+   "Which songbirds are typical in a meadow in spring?",
+   "I counted six species on my walk, can you note them down?"
+  ]
+ },
+ "moth-trap-counter": {
+  "hash": "5d60679f9c17d32a",
+  "words": "moth moths light trap lamp count tally species night nights insect insects entomology survey catch catches sheet bugs moth catching recorder specimens lepidoptera counts per night totals by species mothing trapping data sheet numbers paste readout readings hawkmoth tiger moth collected netted overnight",
+  "examples": [
+   "Here are last night's moth trap counts, can you total them by species?",
+   "I read out 14 hawkmoths and 3 tiger moths from the light trap.",
+   "Tally these insect catches from my lamp trap sheet.",
+   "Can you sum up the moths I caught over three nights?",
+   "I pasted my survey numbers, please break them down by species.",
+   "Count how many of each moth species came to the light last night.",
+   "Log tonight's trap results: 20 mottled beauties and 5 yellow underwings.",
+   "Give me overall totals from my overnight moth survey sheet."
+  ]
+ },
+ "mushroom-spore-printer": {
+  "hash": "2393ca59fe9f03df",
+  "words": "mushroom mushrooms spore print spores spore prints identify identification fungus fungi gills cap cards paper black white dark light foil stored storing store mycology forage foraging wild edible toadstool poisonous lookalike safe test color colour dried drying envelope sealed microscope lamella collect species fungal",
+  "examples": [
+   "How do I make a spore print to identify this wild mushroom?",
+   "I found a mushroom with gills, how do I get its spore color?",
+   "Walk me through placing a cap on paper to take spores.",
+   "How should I store a spore print on card so it lasts?",
+   "I'm foraging and need to tell this toadstool from its lookalikes.",
+   "What's the step by step way to capture spores from a cap?",
+   "Help me identify a fungus using its spore color.",
+   "Can I dry and seal a spore print for later identification?"
+  ]
+ },
+ "orchard-irrigation-planner": {
+  "hash": "53bd0503537ae577",
+  "words": "orchard orchards fruit trees tree watering water irrigation schedule how often how long soil type sandy clay loam tree age young mature weather rainfall drought dry spell hose drip sprinkler plan garden apple pear cherry plum citrus grove deep root moisture hydrate soak frequency gallons minutes seasonal summer",
+  "examples": [
+   "How often should I water my young apple trees in sandy soil?",
+   "How long should I run the sprinkler on my cherry orchard?",
+   "We're in a dry spell, what's the watering plan for mature pear trees?",
+   "Plan a drip irrigation schedule for citrus trees in clay soil.",
+   "My plum trees look thirsty, how much water do they need weekly?",
+   "Adjust the watering for my orchard after this week's rainfall.",
+   "What's a summer watering routine for a small fruit grove?",
+   "Give me a watering schedule based on tree age and soil type."
+  ]
+ },
+ "pottery-glaze-mixer": {
+  "hash": "959d9292e7b059fe",
+  "words": "pottery glaze glazes recipe recipes batch dry weight grams percentages percent ceramics ceramic clay kiln firing mix mixing scale scaling ingredients powder materials potter studio convert weigh balance measure bucket liters litres batch size formula frit silica feldspar whiting kaolin oxide colorant",
+  "examples": [
+   "Scale this glaze recipe to make a 2 kilogram batch.",
+   "Convert these glaze percentages into grams for my bucket.",
+   "I want to mix a clear glaze, how many grams of each ingredient?",
+   "Turn my studio recipe into weights based on dry weight.",
+   "How much frit and silica do I need for a 500 gram batch?",
+   "Help me mix a glaze batch from this percentage formula.",
+   "Scale my pottery recipe up for a larger kiln load.",
+   "What grams of feldspar go into this recipe for three kilos?"
+  ]
+ },
+ "puzzle-box-solver": {
+  "hash": "3745d4017b1f5638",
+  "words": "puzzle box sliding puzzle stuck next move solve solution state tiles sliding tiles brain teaser game hint clue board pieces rotate slide orientation trick maze lock cube hint step by step moves configuration arrangement order stuck on level tricky locked compartment",
+  "examples": [
+   "I'm stuck on this sliding puzzle box, what's my next move?",
+   "The tiles are in this order, how do I solve the puzzle box?",
+   "Give me a hint for the next slide on my box puzzle.",
+   "I've got the pieces arranged like this, what should I try now?",
+   "My puzzle box won't open, which panel should I move first?",
+   "Help me get out of this tricky lock box one step at a time.",
+   "Here's where the tiles are, what's the best slide to make?",
+   "Walk me through solving my wooden sliding box puzzle."
+  ]
+ },
+ "quilt-pattern-calculator": {
+  "hash": "c76396d330f220e3",
+  "words": "quilt quilts quilting pattern patterns fabric yardage yards meters metres cutting list cut pieces squares strips quilt top backing binding batting patchwork sewing bolt width selvage seam allowance blocks block size king queen throw twin lap quilt project needed how much fabric material cotton measure",
+  "examples": [
+   "How much fabric does a queen size quilt need for this pattern?",
+   "Give me a cutting list for a 60 inch lap quilt.",
+   "How many yards of backing do I need for my quilt top?",
+   "I'm making 12 patchwork blocks, how much fabric should I buy?",
+   "Calculate the yardage for a throw quilt with 2 inch strips.",
+   "What's the cut list for these quilt squares at 1/4 inch seams?",
+   "Need to know how much batting and binding for a twin quilt.",
+   "How much cotton do I buy for a 9 block quilt from a bolt?"
+  ]
+ },
+ "river-water-lookup": {
+  "hash": "cebaa68078288fa7",
+  "words": "river gauge gauges water table tide high low times turn water level timetable downloaded schedule flood stage current slack water flow boat launch fishing kayak canoe high water low water hours station data download csv pdf turns time gauge station tidal reading lookup when",
+  "examples": [
+   "When does the water turn at the Riverside gauge tomorrow?",
+   "Look up the high and low times from my downloaded water table.",
+   "What time is slack water at this river gauge on Saturday?",
+   "I'm launching my kayak, when is the next high water?",
+   "Check the timetable for the gauge and tell me the low tide times.",
+   "When does the current change direction at this station?",
+   "Find the high water time from the river table I downloaded.",
+   "Is it low water at the gauge before 10 in the morning?"
+  ]
+ },
+ "rope-knot-selector": {
+  "hash": "fc576f981ed57d56",
+  "words": "rope knot knots tie tie down tie it down lashing hitch bowline clove hitch sheet bend cargo load secure strap boat dock mooring tarp camping rigging sailing lash securing line string cord paracord climbing step by step how to tie which knot best knot recommend anchor fasten bundle",
+  "examples": [
+   "Tie it down: which knot holds a cargo load on a truck bed?",
+   "Which knot should I use to tie my boat to a dock?",
+   "How do I tie a secure knot for a tarp over my camp?",
+   "I need to fasten rope to a post, what knot works best?",
+   "Show me step by step how to tie a bowline.",
+   "What's a good knot for lashing poles together for a shelter?",
+   "Which hitch can I use to secure a line around a tree?",
+   "Recommend a knot for tying down gear that won't slip loose."
+  ]
+ },
+ "seed-catalog-indexer": {
+  "hash": "4ec5c60a4cdf45ed",
+  "words": "seed seeds catalog catalogue supplier crop crops season seasons planting depth sow sowing vegetable flower packet packets variety varieties cultivar germination spacing spring autumn winter summer find search browse compare listing sort filter hardy annual perennial bulbs allotment garden grow which pick choose order list",
+  "examples": [
+   "Which tomato seeds in the supplier catalog can I sow in early spring?",
+   "Find me carrot varieties and how deep to plant them",
+   "Compare the autumn sowing options in this seed list",
+   "Sort the catalogue by planting depth so I can see shallow sowers",
+   "I need hardy annuals for a late summer sowing, what's in the list?",
+   "Filter seed packets by crop and season for my allotment",
+   "Show every bean variety and its recommended planting depth",
+   "Which seeds from this supplier do well if sown in winter?"
+  ]
+ },
+ "sourdough-hydration-calc": {
+  "hash": "5f403d701b738531",
+  "words": "sourdough bread loaf dough hydration water flour starter levain salt percent baker's percentage bakers grams gram weight kitchen scale rye whole wheat spelt seeds fruit inclusions recipe scaling scale up batch ratio leaven mix mixing feeding ferment proofing wet bread-making measurements conversion barm mother",
+  "examples": [
+   "How much water do I need for 75 percent hydration with 500 grams flour?",
+   "Scale my sourdough recipe up to make three loaves",
+   "What's the right amount of starter for a rye and wheat loaf?",
+   "Convert my bread recipe into baker's percentages for the kitchen scale",
+   "Adding sunflower seeds to my dough, how should I adjust the water?",
+   "How much salt goes in a loaf with 900 grams of flour?",
+   "My dough feels too wet, what hydration should I aim for?",
+   "Work out gram weights for each ingredient in a whole grain loaf"
+  ]
+ },
+ "stained-glass-cutlist": {
+  "hash": "388c8ace48790eba",
+  "words": "stained glass panel pattern cut cutting list pieces piece count colour color glass sheets cutter foil came lead cames solder soldering template design window suncatcher mosaic shard counts sheet per colour how many layout inventory supplies bill of materials cartoon outline score break grinding craft workshop hobby",
+  "examples": [
+   "I have a window pattern, how many pieces of each colour glass do I need?",
+   "Make a cutting list from my suncatcher design so I can buy sheets",
+   "How many red and blue pieces are in this panel pattern?",
+   "Turn my lead came drawing into a list of glass pieces to cut",
+   "Which colours of glass sheet do I need to order for this design?",
+   "I'm starting a stained glass window, list every piece I have to score and break",
+   "Count the pieces per colour in my cartoon so I know what to buy",
+   "Give me a parts list for this glass panel before I start cutting"
+  ]
+ },
+ "sundial-offset-calc": {
+  "hash": "603df12cae160721",
+  "words": "sundial clock time watch solar time offset correction equation of time longitude local mean time noon gnomon dial sun shadow difference minutes daylight saving DST timezone meridian reading garden hour line latitude date compare adjustment fix mismatch sunrise sunset apparent solar noon calibrate calibration",
+  "examples": [
+   "My garden sundial reads 12:10 when my watch says noon, what's the correction?",
+   "How many minutes do I add to the sundial for today's date in Edinburgh?",
+   "Why does the shadow clock disagree with my watch in winter?",
+   "Work out the time difference between the sun dial and my wristwatch",
+   "What's the equation of time adjustment for my longitude this week?",
+   "I need to set my sundial to local clock time, what offset should I use?",
+   "Compare solar noon with clock noon for my town on this date",
+   "Calibrate the garden dial against my watch for today"
+  ]
+ },
+ "supplier-price-mapper": {
+  "hash": "559294a7d1f0fcc2",
+  "words": "spreadsheet export csv columns column headers headings map mapping price list template supplier pricing import match fields field rename excel sheet data cleanup product code sku cost unit price wholesale trade catalogue format conversion reformat standard file align load workbook xlsx vendor restructure layout",
+  "examples": [
+   "My supplier sent an Excel export with odd column names, can you line them up with our price template?",
+   "Match these CSV headers to the standard price sheet fields",
+   "The vendor's file doesn't match our import format, map the columns",
+   "Which of these spreadsheet columns is the unit price and which is the SKU?",
+   "Reformat this wholesale export so it fits our pricing template",
+   "Align the columns of the new supplier list with our standard layout",
+   "Rename the headings in this export to our template field names",
+   "I need to get this vendor spreadsheet into our price import format"
+  ]
+ },
+ "tapestry-thread-matcher": {
+  "hash": "b032d2eae753ee71",
+  "words": "tapestry thread threads colour color match matching nearest stock number shade yarn wool skein floss embroidery weaving weave needlepoint palette hue dye lot code swatch sample closest catalogue reference brand numbers cross stitch weft warp fibre fiber tones tint describe pick exact close lookup",
+  "examples": [
+   "I need a thread number for a dusty teal colour in my tapestry",
+   "What's the closest stock number to this rusty orange wool?",
+   "Match this swatch to the nearest thread in the palette",
+   "My weaving needs a deep plum shade, which stock number is it?",
+   "Find the thread code for a soft sage green from my sample",
+   "Which tapestry wool matches a pale ochre I described?",
+   "Look up a stock number for this blue I'm trying to weave",
+   "Give me the nearest thread for a mustard yellow in my pattern"
+  ]
+ },
+ "telescope-session-planner": {
+  "hash": "d07093ecceafb121",
+  "words": "telescope stargazing night sky observing session planets clusters nebulae targets altitude rise set times magnitude eyepiece aperture latitude date astronomy star tonight viewing order visible up moon planet star cluster deep sky DSO evening schedule observing list plan scope Messier binocular dark sky astrophotography",
+  "examples": [
+   "What should I look at through my telescope tonight, in what order?",
+   "Plan an evening of stargazing with my 8 inch scope from Manchester",
+   "Which planets and nebulae are up this evening for observing?",
+   "Give me a viewing list with rise and set times for my telescope",
+   "What eyepiece should I use for each target on my observing night?",
+   "I want to see deep sky objects tonight, what's high in the sky?",
+   "Order my targets by altitude for a session at the eyepiece",
+   "Plan my night of viewing, I have a 130mm refractor"
+  ]
+ },
+ "tide-table-lookup": {
+  "hash": "53b0abef006a6153",
+  "words": "tide tides high tide low tide harbour harbor marina port tidal times turn table sea water pier boat sailing mooring boating nautical timetable downloaded tables stream ebb flood slack high water low water timing hours minutes coast shore launch dinghy yacht fishing beach sea level lookup schedule",
+  "examples": [
+   "When does the tide turn at Dover harbour this afternoon?",
+   "What time is high water at the marina on Saturday?",
+   "Check the tide table for low water at the port tomorrow",
+   "I want to launch my dinghy, when is the next high tide?",
+   "Look up when the tide turns at the harbour on this date",
+   "Is it low tide at the pier around 6pm today?",
+   "Find the high and low times for the harbour this week",
+   "When's slack water at the harbour mouth for the crossing?"
+  ]
+ },
+ "vineyard-frost-alert": {
+  "hash": "164405119c9e2c5d",
+  "words": "vineyard frost frosty cold damage bud buds grapevine grapes vines spring night freeze freezing low temperature forecast wind cloud cover risk rating protection overnight chill vine block bud burst budbreak warning alert damage threshold cold snap heaters candles sprinkler irrigation viticulture wine grower late ice degrees sub zero hours danger",
+  "examples": [
+   "Is a frost coming tonight that could hurt my vines?",
+   "Will the overnight low near freezing damage my grapevine buds?",
+   "Check the frost risk for my vineyard block with the forecast low",
+   "Should I light the heaters in the vines tonight?",
+   "The forecast is 1 degree, what's the danger to the budburst?",
+   "I'm worried about a late frost in my grape rows, how bad is it?",
+   "Give me a risk rating for cold damage at bud height tonight",
+   "What hours are the coldest for my vines after tonight's cloud clears?"
+  ]
+ },
+ "barn-roof-estimator": {
+  "hash": "f9c307356aed7258",
+  "words": "barn roof shingles shingle count bundles rafters rafter spacing pitch footprint roofing materials roof tiles sheeting felt nails timber building estimate quantity gable slope length width area square footage order bags material list truss purlins covering sheet metal corrugated",
+  "examples": [
+   "How many bundles of shingles does my barn roof need?",
+   "Estimate roofing material for a 12 by 20 metre barn with a steep pitch",
+   "What rafter spacing should I use for my shed roof?",
+   "I need to order shingles for a barn, how many bundles?",
+   "Work out the roof area from the footprint and pitch of my barn",
+   "How many sheets of corrugated metal for a barn roof this size?",
+   "Count the rafters and shingles I need for a gable barn",
+   "What's the roofing material list for an old barn re-roof?"
+  ]
+ },
+ "cider-press-logger": {
+  "hash": "d00f07e5cc833638",
+  "words": "cider apples apple pressing press fruit juice yield sugar reading brix gravity log record logbook run fruit weight kilograms pounds litres gallons percentage specific must orchard harvest mash pulp press cloth batch brewing fermentation tracking numbers sugar content",
+  "examples": [
+   "I pressed 80 kilos of apples today, can you log the juice yield?",
+   "Record this press run with fruit weight and sugar reading",
+   "What's my juice yield percentage from this cider batch?",
+   "Log the brix for today's pressing so I can track it",
+   "I got 40 litres from the apples, add it to the cider log",
+   "Show me yield figures for all my press runs this autumn",
+   "Note the gravity reading and weights from the orchard pressing",
+   "Keep a record of the fruit I crushed and juice I got"
+  ]
+ },
+ "fence-line-surveyor": {
+  "hash": "a25dd8440a9dc4eb",
+  "words": "fence fencing fence line boundary post posts corner coordinates survey surveying layout spacing gate panel wire property line boundary markers hedge wall paddock field plot measure distance metres feet length stakes staking out rails pickets chain link wooden gatepost pegs setting out materials list how many",
+  "examples": [
+   "Where should the fence posts go between these corner coordinates?",
+   "How many fence posts do I need for a 120 metre boundary?",
+   "Lay out post positions for my paddock fence from these corners",
+   "I need a materials count for fencing along my property line",
+   "Mark out the fence line from the GPS corners I measured",
+   "Work out post spacing and total posts for the field boundary",
+   "Give me post locations along the boundary for a new fence",
+   "How many panels and posts for a fence around my garden plot?"
+  ]
+ },
+ "greenhouse-vent-controller": {
+  "hash": "228e2515959b2a8f",
+  "words": "greenhouse vents window opening ventilation roof side vent open close shut temperature humidity hot stuffy airflow fresh air thermostat automatic auto timing threshold setpoint degrees percent moisture condensation mold cooling heat overheating crops plants seedlings fans louvers actuator rules schedule daytime night when sunrise sunset rain wind hoop house high tunnel grow",
+  "examples": [
+   "When should I open the roof vents in my greenhouse on a hot day?",
+   "Set up rules so the side vents close when humidity goes above 85 percent.",
+   "My plants are overheating, what temperature should trigger the vents to open?",
+   "Write automatic vent timing for my hoop house based on inside temperature.",
+   "What humidity level should make the vents open to stop mold forming?",
+   "I need a schedule for opening and shutting the vent windows at sunrise and sunset.",
+   "Tell me the thresholds for cooling and closing the louvers when it rains.",
+   "Can you help me decide when to crack the vents for fresh air in my tunnel?"
+  ]
+ },
+ "well-pump-diagnoser": {
+  "hash": "30df8a01d7ba6e8d",
+  "words": "well pump water supply pressure low short cycling cycles on off turns humming buzzing clicking noise rattling pressure switch tank bladder gallons per minute flow drop sputtering spitting air leak dry level motor submersible jet breaker capacitor relay check valve pipe farm irrigation livestock troubleshoot fix problem trouble repair symptoms",
+  "examples": [
+   "My well pump keeps turning on and off every few minutes, what's wrong?",
+   "Water pressure dropped at the farm tap and the pump is humming but not pushing water.",
+   "Why does my submersible pump click and then shut off right after starting?",
+   "The pressure tank seems to be losing air and the pump runs constantly now.",
+   "Help me figure out why the well is sputtering and spitting air from the faucets.",
+   "Our irrigation water flow dropped this week, could the pump be failing?",
+   "The pump breaker keeps tripping every time the motor starts up at the barn.",
+   "Diagnose a loud rattling noise coming from my jet pump in the pump house."
+  ]
+ }
+}

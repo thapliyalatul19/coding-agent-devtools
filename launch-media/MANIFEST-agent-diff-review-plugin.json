@@ -1,0 +1,173 @@
+{
+  "kind": "plugin-walkthrough",
+  "tool": "agent-diff-review",
+  "surface": "Claude Code plugin (no editor anywhere in this take)",
+  "tool_version": "0.1.0",
+  "source_sha": "655c768797cc7a69564ca46132d7e44ccfe173ba",
+  "media_branch": "media-rc2-1219 (tools identical to the source SHA)",
+  "claude_code_version": "2.1.295",
+  "model": "Haiku 5.5 (claude --model haiku)",
+  "node_version": "v26.15.0",
+  "os": "Windows 11 Pro 10.0.26300 x64, primary display 2560x1600 at 150 percent",
+  "time_zone": "TZ=UTC for the terminal and Claude Code; on-screen times are UTC; no usage-limit or time-zone line appears in any frame (contact sheet at 1 frame per 4 s checked)",
+  "recorded": "2026-12-20, region X=320 Y=260 1920x1080 on the primary display (gdigrab, 30 fps), scratch Claude Code home under C:\\demo\\live\\rc2 logged in once by the owner; laptop on mains power",
+  "cut_from": [
+    "0:41.5-0:47",
+    "0:58.5-1:12.5",
+    "1:24.5-1:31.5",
+    "1:42-1:58.5"
+  ],
+  "speedup": [
+    {
+      "source": "1:00-1:09",
+      "factor": 4
+    },
+    {
+      "source": "1:45.5-1:51",
+      "factor": 3
+    }
+  ],
+  "crop": [
+    {
+      "source": "0:41.5-0:47",
+      "focus": "terminal text, welcome banner cropped out",
+      "wide": "0,240,1920,840",
+      "vertical": "0,240,1920,840"
+    },
+    {
+      "source": "0:58.5-1:12.5",
+      "focus": "terminal text, welcome banner cropped out",
+      "wide": "0,240,1920,840",
+      "vertical": "0,240,1920,840"
+    },
+    {
+      "source": "1:24.5-1:31.5",
+      "focus": "terminal text (full frame)",
+      "wide": "0,0,1920,1080",
+      "vertical": "0,0,1920,1080"
+    },
+    {
+      "source": "1:42-1:58.5",
+      "focus": "terminal text (full frame)",
+      "wide": "0,0,1920,1080",
+      "vertical": "0,0,1920,1080"
+    }
+  ],
+  "chapters": [
+    {
+      "t": 0.0,
+      "label": "Run the review command"
+    },
+    {
+      "t": 5.5,
+      "label": "No baseline yet"
+    },
+    {
+      "t": 10.4,
+      "label": "Start baseline chosen"
+    },
+    {
+      "t": 12.75,
+      "label": "Change a file"
+    },
+    {
+      "t": 19.75,
+      "label": "Review again"
+    },
+    {
+      "t": 25.1,
+      "label": "What changed since the baseline"
+    }
+  ],
+  "duration_s": 32.6,
+  "privacy_checks": "Contact sheet (every 4 s) and all stills viewed: paths shown are C:\\demo\\live\\rc2\\... only; no email, user name, org or real project. The welcome banner shows the plan name \"Claude Pro\" (no account identity). Cut version (2026-12-20): contact sheets of wide.mp4 and vertical.mp4 at 1 frame per 2 s and all stills re-viewed; nothing new on screen beyond what the fields above already record; the welcome banner is cropped out of every frame.",
+  "recipe": "RC2-REPORT.md section E2 plugin take; packets\\MEDIA-RC2-LIVE-20261219.md scene A",
+  "driver_commands": [
+    "pwsh capture-kit\\live\\rc2\\ac-run.ps1 -Take A -Max 6 -First 30 -RequireMenu (ac-take.ps1 types into a scratch terminal titled rc2-a while ffmpeg records the region)",
+    "claude plugin marketplace add C:\\demo\\live\\rc2\\coding-agent-devtools; claude plugin install agent-diff-review@coding-agent-devtools; claude --model haiku",
+    "/agent-diff-review:review-changes (no baseline) -> Start baseline; prompt: In notes.txt change the rate from 10 percent to 12 percent.; /agent-diff-review:review-changes (baseline exists); /exit"
+  ],
+  "observed_labels": [
+    "No review baseline exists for C:\\demo\\live\\rc2\\notes-a-take30 yet. Start one now? ... nothing in the project or its git repo is written.",
+    "1. Start baseline (Recommended) / 2. Cancel  Write nothing. Leave the project and the store untouched.",
+    "The project had no review baseline, so I started one ... saved as baseline #1 (2 files)",
+    "The existing baseline is #1 (saved 18:55:44, \"started by hand\") ... I reused it. Nothing was written.",
+    "unified diff of notes.txt: -Rate: 10 percent / +Rate: 12 percent",
+    "The diff shows what changed, not who changed it. (Claude then points to the editor panel for hunk Keep/Undo; the plugin itself has no Keep/Undo controls.)"
+  ],
+  "stills": {
+    "primary.png": "1:08 of the original take: Start baseline / Cancel menu (banner cropped out)",
+    "secondary.png": "1:31 of the original take: Claude edits notes.txt (10 -> 12 percent)",
+    "poster.png": "1:55 of the original take: second review-changes run showing the text comparison, scaled to 1280x720"
+  },
+  "capture_failures_and_retries": [
+    "Takes A-take1..A-take12 (12-20 morning): paused because the weekly usage-limit line showed a time zone; discarded.",
+    "Takes A-take20..A-take25 (11:40-11:50): the Windows low-battery dialog took focus at 3 percent battery; the driver aborted so no keystroke went elsewhere. Discarded.",
+    "A-take30 is the delivered take, first try after the laptop was plugged in."
+  ],
+  "assets": [
+    {
+      "path": "launch-media/agent-diff-review/plugin/driver.log",
+      "sha256": "8b319c7c9720fca39fba95bf716dc9e9b2cf5631b41ebeb911508aa48ce34868",
+      "bytes": 820,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-diff-review/plugin/original.mp4",
+      "sha256": "ea9ba0b8c2c922311aac621c5f2225ad0120cf81ff46e4a64ec01d9c78de72db",
+      "bytes": 3874563,
+      "size": "1920x1080",
+      "duration_s": 127.47
+    },
+    {
+      "path": "launch-media/agent-diff-review/plugin/poster.png",
+      "sha256": "15de372b15bda770b67f5d677b572e5d389de898ac7b18339dff7e7b1f8e52fa",
+      "bytes": 253897,
+      "size": "1280x720",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-diff-review/plugin/primary.png",
+      "sha256": "100000015a365ba5138b20316cc7ee7278173a971e33b6599b5a1280c963a3aa",
+      "bytes": 289845,
+      "size": "1920x1080",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-diff-review/plugin/secondary.png",
+      "sha256": "f498cd660ee595d703c0d33cbb635f5d2e268fcb2007c1644d7ab324f8fa2a84",
+      "bytes": 523266,
+      "size": "1920x1080",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-diff-review/plugin/transcript.md",
+      "sha256": "734a029ff31fef2f55cb4cfe664787021c17b47e9575922686b61efa2e5c8436",
+      "bytes": 1993,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-diff-review/plugin/vertical.mp4",
+      "sha256": "4767cdce4f2253b9f6508f43fb277476136a69eea559e781a2c22f7e58e234be",
+      "bytes": 1013523,
+      "size": "1080x1920",
+      "duration_s": 32.6
+    },
+    {
+      "path": "launch-media/agent-diff-review/plugin/walkthrough.gif",
+      "sha256": "b0b4e281c47e0c8ba42931345be7234980ab791459d89fb5be7c5ab07dc0353b",
+      "bytes": 2116501,
+      "size": "960x540",
+      "duration_s": 32.58
+    },
+    {
+      "path": "launch-media/agent-diff-review/plugin/wide.mp4",
+      "sha256": "de196d22af49084248c6c77c7691804bba4bab78d9af4cdd00f867c1adf8ae3d",
+      "bytes": 1184992,
+      "size": "1280x720",
+      "duration_s": 32.6
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+name: Hook Tester for Claude Code and Codex
+description: "Extra registry-fetching action: run your Claude Code and Codex hooks against sample events and fail the job when a guard does not block what it should."
+author: Atul Thapliyal
+branding:
+  icon: shield
+  color: orange
+
+inputs:
+  spec:
+    description: Path to the spec file, relative to working-directory.
+    required: false
+    default: hooks.test.json
+  working-directory:
+    description: Project folder that holds .claude/ (and .codex/).
+    required: false
+    default: .
+  junit:
+    description: Write JUnit XML to this path (relative to working-directory). Empty for none.
+    required: false
+    default: ''
+  version:
+    description: Version to fetch from the npm registry for this standalone action; this is separate from the bundled plugin route.
+    required: false
+    default: latest
+  node-version:
+    description: Node.js version to set up. Empty to use the runner's Node.
+    required: false
+    default: '22'
+
+runs:
+  using: composite
+  steps:
+    - if: ${{ inputs.node-version != '' }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+    - name: Test hooks
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        AHT_SPEC: ${{ inputs.spec }}
+        AHT_JUNIT: ${{ inputs.junit }}
+        AHT_VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        if ! [[ "$AHT_VERSION" =~ ^[0-9A-Za-z.+-]+$ ]]; then
+          echo "::error::invalid version input" >&2
+          exit 2
+        fi
+        args=(test "$AHT_SPEC" --no-color)
+        if [ -n "$AHT_JUNIT" ]; then args+=(--junit "$AHT_JUNIT"); fi
+        npx -y "agent-hooks-test@${AHT_VERSION}" "${args[@]}"

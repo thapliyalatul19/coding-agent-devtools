@@ -1,0 +1,4 @@
+Built from the maintainer's development repository at commit e0d78ff056a0942ac4928b760939a0ea29c9fb87 (agent-secret-scan/). That development history is not published.
+Includes a Windows rename retry; --project-only limits the scope, with a file count and progress on stderr; --estimate and a scope menu in the command; the real SARIF URL; redact backups are skipped. Plus a test-only change made in this repository: the rename-retry success case waits for real between tries; proof = Windows CI.
+Not included in this import: internal development notes (none ship in a package).
+Docs edit 2026-12-19: README claims corrected after a run-by-run check; marketplace.json owner and description. No code change.

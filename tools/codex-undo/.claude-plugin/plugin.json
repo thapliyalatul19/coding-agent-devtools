@@ -1,0 +1,24 @@
+{
+  "name": "codex-undo",
+  "displayName": "Undo for Codex and Claude Code",
+  "version": "0.1.0",
+  "description": "Codex undo for Codex CLI and Claude Code users: local snapshots for supported hook events, including shell-command file effects while the hook is active, with one-command restore.",
+  "author": {
+    "name": "Atul"
+  },
+  "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/codex-undo#readme",
+  "repository": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/codex-undo",
+  "license": "Apache-2.0",
+  "keywords": [
+    "claude code",
+    "codex",
+    "undo",
+    "rewind",
+    "checkpoints",
+    "snapshot",
+    "rollback",
+    "hooks",
+    "agent safety",
+    "developer tools"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "name": "permission-rules-debugger",
+  "version": "0.1.0",
+  "description": "Inspect Claude Code permissions in settings.json: replay tool calls against current allow and deny rules, show matching rules, and lint the configuration.",
+  "keywords": [
+    "claude code",
+    "claude-code",
+    "permissions",
+    "permission prompts",
+    "settings.json",
+    "allow rules",
+    "deny rules",
+    "allowedTools",
+    "bash permissions",
+    "auto approve",
+    "acceptEdits",
+    "ai coding agent",
+    "agent security",
+    "cli",
+    "developer tools",
+    "allow and deny rules",
+    "permission rules debugger"
+  ],
+  "license": "Apache-2.0",
+  "author": "Atul",
+  "type": "module",
+  "bin": {
+    "permission-rules-debugger": "dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thapliyalatul19/coding-agent-devtools.git",
+    "directory": "tools/permission-rules-debugger"
+  },
+  "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/permission-rules-debugger#readme",
+  "bugs": {
+    "url": "https://github.com/thapliyalatul19/coding-agent-devtools/issues"
+  },
+  "scripts": {
+    "build": "node node_modules/typescript/bin/tsc -p tsconfig.json",
+    "test": "npm run build && node --test",
+    "demo": "npm run build && node scripts/demo.mjs",
+    "demo:docs": "npm run build && node scripts/demo.mjs --no-color > docs/demo.txt && node scripts/demo.mjs --short | node scripts/svg.mjs 74 > docs/demo.svg",
+    "prepublishOnly": "npm test",
+    "conformance": "npm run build && node dist/cli.js conformance"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}

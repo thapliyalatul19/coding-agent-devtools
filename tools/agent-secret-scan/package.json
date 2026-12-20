@@ -1,0 +1,62 @@
+{
+  "name": "agent-secret-scan",
+  "version": "0.1.0",
+  "description": "For Claude Code, Codex and Cursor users: scans settings.local.json, transcripts and MCP configs for Claude Code secrets saved in plain text (passwords, API keys, tokens) and redacts them.",
+  "keywords": [
+    "claude code",
+    "claude-code",
+    "codex",
+    "cursor",
+    "mcp",
+    "secrets",
+    "secret scanning",
+    "secret scanner",
+    "settings.local.json",
+    "api keys",
+    "password",
+    "credentials",
+    "leak detection",
+    "redact",
+    "sarif",
+    "github action",
+    "ai coding agent",
+    "agent security",
+    "devsecops",
+    "cli"
+  ],
+  "license": "Apache-2.0",
+  "author": "Atul",
+  "type": "module",
+  "bin": {
+    "agent-secret-scan": "dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thapliyalatul19/coding-agent-devtools.git",
+    "directory": "tools/agent-secret-scan"
+  },
+  "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-secret-scan#readme",
+  "bugs": {
+    "url": "https://github.com/thapliyalatul19/coding-agent-devtools/issues"
+  },
+  "scripts": {
+    "build": "node node_modules/typescript/bin/tsc -p tsconfig.json",
+    "test": "npm run build && node --test",
+    "demo": "npm run build && node scripts/demo.mjs",
+    "demo:docs": "npm run build && node scripts/demo.mjs --no-color > docs/demo.txt && node scripts/demo.mjs --short | node scripts/svg.mjs 60 > docs/demo.svg",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}

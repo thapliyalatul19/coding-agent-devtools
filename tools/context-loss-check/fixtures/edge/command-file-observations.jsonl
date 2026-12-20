@@ -1,0 +1,5 @@
+{"type":"assistant","uuid":"observed-command","sessionId":"invented-observations","message":{"role":"assistant","content":[{"type":"tool_use","id":"invented-call","name":"Bash","input":{"command":"npm test"}}]}}
+{"type":"user","uuid":"observed-result","sessionId":"invented-observations","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"invented-call","is_error":false,"content":"passed"}]}}
+{"type":"assistant","uuid":"observed-file","sessionId":"invented-observations","message":{"role":"assistant","content":"Edited src/widget.ts."}}
+{"type":"system","subtype":"compact_boundary","uuid":"observed-boundary","sessionId":"invented-observations","compactMetadata":{"trigger":"manual","preTokens":1000}}
+{"type":"user","uuid":"observed-summary","sessionId":"invented-observations","isCompactSummary":true,"message":{"role":"user","content":"npm test\nEdited src/widget.ts."}}

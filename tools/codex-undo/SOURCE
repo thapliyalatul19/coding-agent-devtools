@@ -1,0 +1,4 @@
+Built from the maintainer's development repository at commit e5f4640aad75e6299e572445e8c94bbfc7acbf50 (codex-undo/). That development history is not published.
+Includes one repair: it recognises its own hook in a marketplace version folder. Plus a test-only macOS fix made in this repository: the renamed-checkout test resolves its temp folder; proof = macOS CI.
+Not included in this import: internal development notes (none ship in a package).
+Docs edit 2026-12-19: README claims corrected after a run-by-run check; marketplace.json owner and description. No code change.

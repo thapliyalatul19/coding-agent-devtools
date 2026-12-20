@@ -1,0 +1,136 @@
+{
+  "kind": "cli-run",
+  "tool": "agent-lockfile",
+  "tool_version": "0.1.0",
+  "source_sha": "655c768797cc7a69564ca46132d7e44ccfe173ba",
+  "built_from_worktree": "media worktree build of tools/agent-lockfile/dist, copied (real folder, no junction) to the neutral run root C:\\demo\\agent-lockfile\\dist; tool code identical to source SHA per packet",
+  "node_version": "v26.15.0",
+  "os": "Windows_NT 10.0.26300 (Windows 11 Pro) x64",
+  "client_version": "n/a (CLI run, no Claude or Codex client involved)",
+  "time_zone": "TZ=UTC set in spec env; no offset or zone name appears in any output",
+  "recorded_utc": "2026-12-20T14:49:22Z",
+  "recipe": "RC2-REPORT.md section E6 agent-lockfile",
+  "assets": [
+    {
+      "path": "launch-media/agent-lockfile/wide.mp4",
+      "sha256": "2d0876e8ae453c607f3e4dc6365c63ff70ec12a739c15e731ab345e6b7776176",
+      "bytes": 2440719,
+      "size": "1280x720",
+      "duration_s": 39.27
+    },
+    {
+      "path": "launch-media/agent-lockfile/vertical.mp4",
+      "sha256": "c5dae3b92a6e090d30f641250828a24b7c5826d80ac34e682b15135f30618cf6",
+      "bytes": 6685477,
+      "size": "1080x1920",
+      "duration_s": 39.27
+    },
+    {
+      "path": "launch-media/agent-lockfile/walkthrough.gif",
+      "sha256": "cdeb9717eb4a031a3155e59721a568991dc19076a2d75dccaa77f5663764fe89",
+      "bytes": 2177791,
+      "size": "960x540",
+      "duration_s": 39.25
+    },
+    {
+      "path": "launch-media/agent-lockfile/transcript.md",
+      "sha256": "30c78a1bceab728686dfed8aa88ce35c0fa8a410ced79701cb3987e5122c01f8",
+      "bytes": 6575,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-lockfile/primary.png",
+      "sha256": "fd6d38cfe4343bfa37d29c2f6119825e864adbcff115b91a6e5acfcad0ef9a35",
+      "bytes": 177975,
+      "size": "1200x987",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-lockfile/secondary.png",
+      "sha256": "ed6b193db486108829c43e7267a4e9c8b55c4e040cacfb45e46bad89edc57e24",
+      "bytes": 130943,
+      "size": "1200x895",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-lockfile/poster.png",
+      "sha256": "055a581bdf405d0dc75a29fbcd51f2ad2362cc9813917051bd00f64505a9249d",
+      "bytes": 80825,
+      "size": "1280x720",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-lockfile/original/cast.json",
+      "sha256": "3287aa1fd92de1680fb585060db401e8a2082a0dfeb51157fd4d3740615aa05c",
+      "bytes": 21716,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-lockfile/original/demo-output.txt",
+      "sha256": "057d726b3571532c7818ef9669dca19b9274b4f9c28a7f4d96fea1be5ecd6666",
+      "bytes": 6288,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-lockfile/original/environment.txt",
+      "sha256": "09577fe4e053a196ffb01bdff7d12852d41ff767b44635c60b7fa9043f870d0c",
+      "bytes": 595,
+      "size": null,
+      "duration_s": null
+    }
+  ],
+  "fixture": "tool fixture-src.mjs (unedited copy of scripts/fixture.mjs, only temp-folder line pointed at C:/demo/agent-lockfile/fx); invented 16-item project/home (Claude Code 10, Codex 3, Cursor 3); mutate.mjs applies the tool mutateFixture()",
+  "commands_in_order": [
+    "(silent) node make-sample.mjs",
+    "node dist/cli.js review --no-color --cwd fx/home/work/app --home fx/home --cache-dir fx/cache",
+    "node check.mjs",
+    "node dist/cli.js lock --no-color --cwd fx/home/work/app --home fx/home --cache-dir fx/cache",
+    "node mutate.mjs",
+    "(silent) node dist/cli.js diff --json ... (captures ID)",
+    "node dist/cli.js review --no-color --cwd fx/home/work/app --home fx/home --cache-dir fx/cache",
+    "node dist/cli.js accept claude:skill:project:release-notes --no-color --cwd fx/home/work/app --home fx/home --cache-dir fx/cache",
+    "node dist/cli.js review --no-color --cwd fx/home/work/app --home fx/home --cache-dir fx/cache",
+    "node dist/cli.js lock --no-snapshot --no-color --cwd fx/home/work/app --home fx/home --cache-dir fx/cache",
+    "node dist/cli.js lock --no-snapshot --no-color --cwd fx/home/work/app --home fx/home --cache-dir fx/cache",
+    "(silent) node mutate.mjs",
+    "(silent) diff --json (captures ID2)",
+    "node dist/cli.js accept claude:skill:project:release-notes --no-snapshot --no-color --cwd fx/home/work/app --home fx/home --cache-dir fx/cache"
+  ],
+  "exit_codes": "all 14 steps exit 0",
+  "key_output_lines": [
+    "agent-lockfile list \u00b7 project . \u00b7 no lockfile at agent-lock.json",
+    "16 items, 3 unpinned MCP servers. Run `agent-lockfile lock` to write agent-lock.json.",
+    "Save reviewed list? This would write agent-lock.json. Cancel leaves it absent. Use the plugin choices or explicitly run agent-lockfile lock.",
+    "agent-lock.json: absent (Cancel wrote nothing)",
+    "Wrote agent-lock.json with 16 items.",
+    "Saved 8 text copies to C:/demo/agent-lockfile/fx/cache so `diff` can show changed lines (--no-snapshot to skip).",
+    "accepted claude:skill:project:release-notes (changed)",
+    "Commit agent-lock.json after reviewing this update.",
+    "Saved 2 text copies to C:/demo/agent-lockfile/fx/cache; keep this local cache private, outside commits.",
+    "No new text copies saved (--no-snapshot). Cache location: C:/demo/agent-lockfile/fx/cache. Diff can compare hashes but cannot show new saved lines."
+  ],
+  "sol_evidence_coverage": {
+    "inventory": "CLI shows (step 1, 16 items by agent)",
+    "save_reviewed_list": "CLI prints the Save reviewed list? question only; the choice itself (Save/Cancel buttons) is plugin-only. Cancel is evidenced by check.mjs reporting no lock; explicit save by the lock command",
+    "single_pending_change": "CLI shows three pending changes (1 changed skill, 1 new MCP, 1 removed agent) in one review; a single-change view is not produced by the CLI",
+    "per_item_acceptance": "CLI shows accept <id> for one item and the review afterwards lists the other two still pending",
+    "cache_guidance": "CLI shows Commit... and cache-private lines, and the --no-snapshot variant",
+    "plugin_only": "Accept this item / Keep pending / Done buttons and the Save/Cancel choice UI are plugin-only and are not shown"
+  },
+  "old_assets": {
+    "primary.png": "replaced (old: check+diff on 6-locked colour fixture; final: 16-item inventory)",
+    "secondary.png": "replaced (old fixture/commands differ)",
+    "poster.png": "replaced (old fixture/commands differ)",
+    "banner.png": "replace-needed (lane): old banner shows `diff --cwd project --home home --color` on a 6-locked fixture, final run differs; no new banner drawn",
+    "wide/vertical/walkthrough": "replaced",
+    "compared": "old listing set for agent-lockfile (primary and banner viewed; poster/secondary from the same old run) and the old capture-kit sample output (6 locked, no Save reviewed list text)"
+  },
+  "failures_and_retries": [
+    "first poster attempt (step 1, height 720) clipped by 270px: replaced by steps 6,7; spec edited to drop the links junction and dist copied instead (lane rule: no junction in C:\\demo\\agent-lockfile)",
+    "earlier worker stopped before recording: its spec reused, no prior output kept"
+  ],
+  "notes": "Colour not forced (--no-color), so stills are monochrome. Length 39.3 s because inventory and diff scroll."
+}

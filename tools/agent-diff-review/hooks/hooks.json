@@ -1,0 +1,28 @@
+{
+  "description": "Capture supported turn baselines into the shared Codex Undo store using the bundled CLI. Capture depends on the hook firing.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/dist/cli.js\" hook --agent claude-code",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/dist/cli.js\" hook --agent claude-code",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

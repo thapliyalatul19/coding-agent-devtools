@@ -1,0 +1,294 @@
+{
+  "name": "agent-diff-review",
+  "displayName": "Diff Review for Claude Code and Codex",
+  "version": "0.1.0",
+  "publisher": "thapliyalatul19",
+  "description": "Review terminal-agent file changes in VS Code with per-file and per-hunk Keep or Undo, using Codex Undo snapshots.",
+  "keywords": [
+    "claude code",
+    "claude-code",
+    "codex",
+    "codex cli",
+    "openai codex",
+    "cursor",
+    "diff",
+    "diff review",
+    "code review",
+    "keep",
+    "undo",
+    "accept reject",
+    "agent changes",
+    "ai coding agent",
+    "hooks",
+    "vscode extension",
+    "developer tools"
+  ],
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "license": "Apache-2.0",
+  "author": "Atul Thapliyal",
+  "bin": {
+    "agent-diff-review": "dist/cli.js"
+  },
+  "main": "./dist/extension.cjs",
+  "files": [
+    "dist/",
+    "media/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22",
+    "vscode": "^1.106.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentDiffReview.refresh",
+        "title": "Refresh",
+        "category": "Agent Diff Review",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "agentDiffReview.startBaseline",
+        "title": "Start Review Baseline Now",
+        "category": "Agent Diff Review",
+        "icon": "$(record)"
+      },
+      {
+        "command": "agentDiffReview.pickBaseline",
+        "title": "Review Changes Since...",
+        "category": "Agent Diff Review",
+        "icon": "$(history)"
+      },
+      {
+        "command": "agentDiffReview.openDiff",
+        "title": "Open Diff",
+        "category": "Agent Diff Review",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "agentDiffReview.keepFile",
+        "title": "Keep File",
+        "category": "Agent Diff Review",
+        "icon": "$(check)"
+      },
+      {
+        "command": "agentDiffReview.undoFile",
+        "title": "Undo File",
+        "category": "Agent Diff Review",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "agentDiffReview.keepAll",
+        "title": "Keep All",
+        "category": "Agent Diff Review",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "agentDiffReview.undoAll",
+        "title": "Undo All",
+        "category": "Agent Diff Review",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "agentDiffReview.keepHunk",
+        "title": "Keep Change",
+        "category": "Agent Diff Review"
+      },
+      {
+        "command": "agentDiffReview.undoHunk",
+        "title": "Undo Change",
+        "category": "Agent Diff Review"
+      },
+      {
+        "command": "agentDiffReview.resetKept",
+        "title": "Forget Kept Changes (Review Again)",
+        "category": "Agent Diff Review"
+      },
+      {
+        "command": "agentDiffReview.setupHooks",
+        "title": "Set Up Claude Code and Codex Hooks",
+        "category": "Agent Diff Review"
+      },
+      {
+        "command": "agentDiffReview.openRequiredSetting",
+        "title": "Open Hunk Keep/Undo Setting",
+        "category": "Agent Diff Review"
+      }
+    ],
+    "views": {
+      "scm": [
+        {
+          "id": "agentDiffReview.changes",
+          "name": "Agent Changes",
+          "contextualTitle": "Agent Diff Review"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "agentDiffReview.keepAll",
+          "when": "view == agentDiffReview.changes && agentDiffReview.hasChanges",
+          "group": "navigation@2"
+        },
+        {
+          "command": "agentDiffReview.undoAll",
+          "when": "view == agentDiffReview.changes && agentDiffReview.hasChanges",
+          "group": "navigation@3"
+        },
+        {
+          "command": "agentDiffReview.pickBaseline",
+          "when": "view == agentDiffReview.changes",
+          "group": "navigation@4"
+        },
+        {
+          "command": "agentDiffReview.startBaseline",
+          "when": "view == agentDiffReview.changes",
+          "group": "navigation@5"
+        },
+        {
+          "command": "agentDiffReview.refresh",
+          "when": "view == agentDiffReview.changes",
+          "group": "navigation@6"
+        },
+        {
+          "command": "agentDiffReview.resetKept",
+          "when": "view == agentDiffReview.changes",
+          "group": "more@1"
+        },
+        {
+          "command": "agentDiffReview.setupHooks",
+          "when": "view == agentDiffReview.changes",
+          "group": "more@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "agentDiffReview.keepFile",
+          "when": "view == agentDiffReview.changes && viewItem =~ /^agentChange\\./",
+          "group": "inline@1"
+        },
+        {
+          "command": "agentDiffReview.undoFile",
+          "when": "view == agentDiffReview.changes && viewItem =~ /^agentChange\\./",
+          "group": "inline@2"
+        },
+        {
+          "command": "agentDiffReview.openDiff",
+          "when": "view == agentDiffReview.changes && viewItem =~ /^agentChange\\./",
+          "group": "1_open"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "agentDiffReview.keepFile",
+          "when": "agentDiffReview.activeIsChanged",
+          "group": "navigation@1"
+        },
+        {
+          "command": "agentDiffReview.undoFile",
+          "when": "agentDiffReview.activeIsChanged",
+          "group": "navigation@2"
+        }
+      ],
+      "editor/context": [],
+      "commandPalette": [
+        {
+          "command": "agentDiffReview.keepHunk",
+          "when": "false"
+        },
+        {
+          "command": "agentDiffReview.undoHunk",
+          "when": "false"
+        },
+        {
+          "command": "agentDiffReview.openDiff",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Agent Diff Review",
+      "properties": {
+        "agentDiffReview.baselineMode": {
+          "type": "string",
+          "enum": [
+            "unreviewed",
+            "latestPrompt",
+            "sessionStart",
+            "latestManual",
+            "oldest"
+          ],
+          "enumDescriptions": [
+            "Everything changed since you last kept or undid every change: changes from several prompts add up until you review them (default).",
+            "Changes since the start of the latest prompt only.",
+            "Changes since the first prompt of the latest agent session.",
+            "Changes since the latest baseline you started by hand.",
+            "Changes since the oldest baseline still kept."
+          ],
+          "default": "unreviewed",
+          "description": "Which saved baseline the Agent Changes view compares against. 'Review Changes Since...' picks one by hand."
+        },
+        "agentDiffReview.maxFileSizeMB": {
+          "type": "number",
+          "default": 2,
+          "minimum": 0.1,
+          "description": "Files bigger than this are listed as changed but not diffed. The hook uses AGENT_DIFF_REVIEW_MAX_FILE_MB (default 2)."
+        },
+        "agentDiffReview.autoRefresh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Refresh the Agent Changes view when files change or a hook saves a new baseline."
+        },
+        "agentDiffReview.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Keep and Undo above each changed hunk."
+        },
+        "agentDiffReview.saveAfterUndo": {
+          "type": "boolean",
+          "default": true,
+          "description": "Save the file after an Undo so the agent sees the restored text. Ctrl+Z still works."
+        },
+        "agentDiffReview.storePath": {
+          "type": "string",
+          "default": "",
+          "description": "Codex Undo store root. Empty uses CODEX_UNDO_HOME or ~/.codex-undo. Legacy Diff Review stores are not migrated automatically."
+        }
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thapliyalatul19/coding-agent-devtools.git",
+    "directory": "tools/agent-diff-review"
+  },
+  "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-diff-review#readme",
+  "bugs": {
+    "url": "https://github.com/thapliyalatul19/coding-agent-devtools/issues"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test",
+    "demo": "npm run build && node scripts/demo.mjs",
+    "demo:docs": "npm run build && node scripts/demo.mjs --no-color > docs/demo.txt",
+    "prepublishOnly": "npm test",
+    "vscode:prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "1.106.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  },
+  "type": "module",
+  "icon": "media/icon.png"
+}

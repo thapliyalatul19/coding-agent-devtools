@@ -1,0 +1,215 @@
+{
+  "kind": "editor-walkthrough",
+  "tool": "agent-diff-review",
+  "surface": "VS Code extension (kept separate from the Claude Code plugin take)",
+  "tool_version": "0.1.0 (rc2 VSIX, sha256 9d24b5de36b5b22870de4d0159838c48f0442dcd6bebc9ccc1b41a68eb0e9fa9, verified before install)",
+  "source_sha": "655c768797cc7a69564ca46132d7e44ccfe173ba",
+  "media_branch": "media worktree (tools identical to the source SHA; only the launch-media folders differ)",
+  "vscode_version": "1.149.1 (portable copy, x64), commit b26542a094470aaf60ce086474e7ff20588b3d0f",
+  "claude_code_version": "n/a (editor take, no Claude Code client)",
+  "model": "n/a (no model involved; the 'agent' edits are scripted file writes on disk)",
+  "node_version": "v26.15.0",
+  "os": "Windows 11 Pro 10.0.26300 x64, primary display 2560x1600 at 150 percent",
+  "time_zone": "TZ=UTC set for the VS Code process and its children; no clock or zone text is visible in the frames",
+  "recorded": "2026-12-20, region X=320 Y=260 1920x1080 physical pixels on the primary display (gdigrab, 30 fps, no mouse pointer; a yellow dot drawn by the driver marks where each click lands)",
+  "cut_from": [
+    "0:02-0:12.75",
+    "1:44-2:02",
+    "2:09.5-2:19"
+  ],
+  "speedup": [
+    {
+      "source": "0:02-0:05",
+      "factor": 2
+    },
+    {
+      "source": "0:12.1-0:12.75",
+      "factor": 0.5,
+      "note": "half speed so the new list row can be read"
+    },
+    {
+      "source": "1:47-1:53.5",
+      "factor": 3
+    },
+    {
+      "source": "2:12-2:17",
+      "factor": 3
+    }
+  ],
+  "crop": [
+    {
+      "source": "0:02-0:12.75",
+      "focus": "Agent Changes list",
+      "wide": "40,45,640,360",
+      "vertical": "60,45,560,996"
+    },
+    {
+      "source": "1:44-2:02",
+      "focus": "side-by-side comparison",
+      "wide": "560,112,1080,608",
+      "vertical": "560,112,1080,608"
+    },
+    {
+      "source": "2:09.5-2:19",
+      "focus": "side-by-side comparison with the warning",
+      "wide": "560,112,1080,608",
+      "vertical": "560,112,1080,608"
+    }
+  ],
+  "chapters": [
+    {
+      "t": 0.0,
+      "label": "Start a baseline"
+    },
+    {
+      "t": 8.6,
+      "label": "The agent edits a file"
+    },
+    {
+      "t": 9.9,
+      "label": "Two separate changes to review"
+    },
+    {
+      "t": 16.0,
+      "label": "Keep the first change"
+    },
+    {
+      "t": 21.5,
+      "label": "Undo the second change"
+    },
+    {
+      "t": 25.0,
+      "label": "Undo File on a new file asks first"
+    }
+  ],
+  "duration_s": 29.77,
+  "recipe": "RC2-REPORT.md section E2 editor take; packets\\MEDIA-RC2-LIVE-20261219.md scene B",
+  "driver_commands": [
+    "pwsh capture-kit\\live\\rc2\\b-record.ps1 -Out take1  (launches the scratch VS Code with b-launch.ps1, runs b-take.js over CDP port 9361 while ffmpeg records the region)",
+    "b-launch.ps1: verifies the VSIX sha256; EMPTY user-data-dir, extensions-dir and home under C:\\demo\\live\\rc2\\ed; ELECTRON_RUN_AS_NODE and every VSCODE_/CLAUDE/ANTHROPIC variable removed; installs the VSIX with code.cmd --install-extension; window placed with SetWindowPos (per-monitor DPI aware) slightly larger than the region so no window border is recorded",
+    "b-take.js: real clicks and key events sent to the window over the Chrome DevTools protocol (no OS focus, no other window touched); file edits made on disk with node fs"
+  ],
+  "settings_used": "storePath = C:\\demo\\live\\rc2\\ed\\store, Default Dark Modern, minimap off, font 14, custom dialog style (so the modal warnings render in the window), git.enabled false, chat/AI features off. diffEditor.codeLens was NOT preset: it is switched on during the take through the extension's Open required setting row and the Settings checkbox.",
+  "observed_labels": [
+    "Agent Changes / No baseline yet. Click to start one, or inst...",
+    "Review baseline #1 saved (1 files). Changes from now on show in Agent Changes.",
+    "Hunk Keep/Undo needs diffEditor.codeLens. Open setting.",
+    "Keep File (inline check icon), Undo File (inline undo icon), Keep All / Undo All (list toolbar)",
+    "hunk links: Keep | Undo | agent change +1 -1",
+    "Undo creating summary.txt? The file will be deleted. This tool cannot bring a deleted new file back.  [Cancel] [Delete File] [Cancel]",
+    "Undo all 1 agent changes?  Every changed file goes back to the baseline. Files created since the baseline will be deleted: ... This tool cannot bring a deleted new file back.  [Cancel] [Undo All] [Cancel]",
+    "VS Code adds its own second Cancel button to every modal; the extension's Cancel is the first button and the default"
+  ],
+  "stills": {
+    "primary.png": "0:12.4 of the original take: Agent Changes list showing example.txt M +2 -1 (zoomed on the list)",
+    "secondary.png": "1:50 of the original take: two separated changes with Keep | Undo links in the side-by-side comparison (zoomed)",
+    "secondary-after.png": "2:01 of the original take: after Keep on the first change and Undo on the second, both sides read alike (zoomed)",
+    "poster.png": "1:50 of the original take (two separated changes with Keep | Undo links), cropped to the comparison and scaled to 1280x720",
+    "extra-*.png": "required-setting row, Undo File warning, Undo All warning (not requested; kept for the page)"
+  },
+  "deviations_from_recipe": [
+    "The edits made 'by the agent' are file writes on disk from the driver, not a live agent; the editor never sees who made them (the tool does not claim to).",
+    "First comparison: the extension opens an available comparison when the view becomes visible. The driver leaves the Source Control view (Explorer icon) and returns to it, as a user would after the first edit; opening the view with changes already present behaves the same way.",
+    "Settings opens as an overlay in this VS Code build; the checkbox was checked with a real click and the driver verified the value was written to the scratch settings file before closing it.",
+    "The 'Changes' (Git) section of Source Control is collapsed during setup and git is disabled in the scratch profile so the invented folder shows no Git text.",
+    "A yellow dot follows the pointer because CDP clicks have no OS pointer; the dot is drawn inside the page by the driver and is part of the recording."
+  ],
+  "capture_failures_and_retries": [
+    "Dry runs (not recorded) found four driver problems before the take: the first comparison did not open when the Source Control view was re-shown through the command palette (fixed: activity bar clicks); the setting checkbox was undone by typing the palette text while the Settings overlay still had focus (the space key toggled it: fixed with Escape first); the hunk links stayed hidden until the comparison was reopened after the setting; the Undo All toolbar icon only exists while the list header is hovered (fixed: hover first).",
+    "Recorded take 1 is the delivered take; no recorded retakes were needed for B."
+  ],
+  "privacy_checks": "Frames of the raw video checked at the start, middle and end plus all stills: no account, email, real folder, user name or time-zone text. Window title is 'notes-app - Visual Studio Code'. Paths shown are C:\\demo\\live\\rc2\\notes-app\\... only. Cut version (2026-12-20): contact sheets of wide.mp4 and vertical.mp4 at 1 frame per 2 s and all stills re-viewed; nothing new on screen beyond what the fields above already record.",
+  "assets": [
+    {
+      "path": "launch-media/agent-diff-review/editor/driver.log",
+      "sha256": "5c27f17325b35f216f4b926d3097ab57773cbcd2360699a20b8b4b5ba2ad60b9",
+      "bytes": 2167,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-diff-review/editor/extra-required-setting.png",
+      "sha256": "1609064383e43d83764ee59cfe2bb8a566e0430ee74ea4e2aa6e6d69665e921b",
+      "bytes": 106013,
+      "size": "1938x1094",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-diff-review/editor/extra-undo-all-warning.png",
+      "sha256": "1d6cc717d05304728ffbc4d0632f078736e857c0b610dff16f16c1876aeee0e7",
+      "bytes": 125132,
+      "size": "1938x1094",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-diff-review/editor/extra-undo-file-warning.png",
+      "sha256": "3f5c70873b36399b86f4754630f5d876d50f6bc51eb93c7f4644ecb946ab3e38",
+      "bytes": 105895,
+      "size": "1938x1094",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-diff-review/editor/original.mp4",
+      "sha256": "280ac06c8dfcad0c6baeabceaa4d80815235cd08f9f3f2ee9b52164b6a05cb2a",
+      "bytes": 2822928,
+      "size": "1920x1080",
+      "duration_s": 159.73
+    },
+    {
+      "path": "launch-media/agent-diff-review/editor/poster.png",
+      "sha256": "3f5bb8dfa08d1e85aafcd4b887302f08d487da3ba349091d7cf4d92991235830",
+      "bytes": 393249,
+      "size": "1280x720",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-diff-review/editor/primary.png",
+      "sha256": "d2eef65410a5c87ed4ccea2bac68e9cc4502a99eb517c80e240a6fec42393fed",
+      "bytes": 357727,
+      "size": "1920x1080",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-diff-review/editor/secondary-after.png",
+      "sha256": "e71fdcf2ca4edd20d33a470301b2d7f0871400b21ba1c7d9ac6000abe346f61e",
+      "bytes": 605790,
+      "size": "1920x1080",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-diff-review/editor/secondary.png",
+      "sha256": "939c0518538a462d495717b2154dac66f1b48722760ea6151e2abb1882e5dc37",
+      "bytes": 753225,
+      "size": "1920x1080",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-diff-review/editor/transcript.md",
+      "sha256": "8de9ff245498f0d51866c191f3af06e729913043b2878bf53b8fde5223e976d3",
+      "bytes": 2377,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-diff-review/editor/vertical.mp4",
+      "sha256": "88798c419800c0629bef1312265f821ea5d5f262f9e1f8edde8dcef2921a7e08",
+      "bytes": 476358,
+      "size": "1080x1920",
+      "duration_s": 29.77
+    },
+    {
+      "path": "launch-media/agent-diff-review/editor/walkthrough.gif",
+      "sha256": "9b61decf8097985ea51edbf8d30c913f4d3ac54c575a906e204ad475afafaef0",
+      "bytes": 1991215,
+      "size": "960x540",
+      "duration_s": 29.75
+    },
+    {
+      "path": "launch-media/agent-diff-review/editor/wide.mp4",
+      "sha256": "638f47eab7531a84acce5aaba5d41eae719044dad9cefc843ff980833ee53c69",
+      "bytes": 592118,
+      "size": "1280x720",
+      "duration_s": 29.77
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "kind": "cli-run",
+  "tool": "too-many-skills",
+  "tool_version": "0.2.2",
+  "source_sha": "655c768797cc7a69564ca46132d7e44ccfe173ba",
+  "built_from_worktree": "media worktree at 721f54c (tools identical to the source SHA; 0 non-Markdown files differ, per packet)",
+  "node_version": "v26.15.0",
+  "os": "Windows_NT 10.0.26300 (Windows 11 Pro) x64",
+  "client_version": "n/a (CLI run, no Claude client involved; Python tool)",
+  "time_zone": "TZ=UTC set in spec env",
+  "recorded_utc": "2026-12-20T06:23:16.847Z",
+  "recipe": "RC2-REPORT.md section E4 too-many-skills",
+  "assets": [
+    {
+      "path": "launch-media/too-many-skills/wide.mp4",
+      "sha256": "fd55a7c630ab35b84c7d8a60cab57976683f8aa6eb16a63a599b17c63e5b1d6a",
+      "bytes": 3291911,
+      "size": "1280x720",
+      "duration_s": 54.87
+    },
+    {
+      "path": "launch-media/too-many-skills/vertical.mp4",
+      "sha256": "a64fc55bd6f4daa906289ab50b7a98924ab7f7319e8bd8964a752ef357d5d116",
+      "bytes": 9450272,
+      "size": "1080x1920",
+      "duration_s": 54.87
+    },
+    {
+      "path": "launch-media/too-many-skills/walkthrough.gif",
+      "sha256": "b766eb75cd6d394f11ecaceabe0e5ef5cb60696182273a27335722d49adea396",
+      "bytes": 3084543,
+      "size": "960x540",
+      "duration_s": 54.83
+    },
+    {
+      "path": "launch-media/too-many-skills/transcript.md",
+      "sha256": "01316386417bf2e85a225b8e8c012cf4ab47fc38e64b96d3991548a2ba7c3803",
+      "bytes": 16110,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/too-many-skills/primary.png",
+      "sha256": "5910d3462a157f9c4fdf19921677f4fab4faa21a8c58263e7ff7ea91bb030e7a",
+      "bytes": 196108,
+      "size": "1200x1056",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/too-many-skills/primary-report.png",
+      "sha256": "4b1b008b435abd436f8c89a39672dccc4b708ac704db0cdcafc5e106e393a56b",
+      "bytes": 162428,
+      "size": "1200x665",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/too-many-skills/secondary.png",
+      "sha256": "84c149d553206befdf95d92da6b6711f8bd0fd245f8f874fb83879df1b442ac7",
+      "bytes": 71191,
+      "size": "1200x412",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/too-many-skills/poster.png",
+      "sha256": "1179de82252ee851ff58184897a7aa097421eb5ff9c34a1887363f9868460d87",
+      "bytes": 179451,
+      "size": "1280x720",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/too-many-skills/original/cast.json",
+      "sha256": "5db2299da1a21b0c73bf029841172a11902c384cb6b99253c3fd4f0d9e9af71d",
+      "bytes": 20940,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/too-many-skills/original/demo-output.txt",
+      "sha256": "7b2af32f75d30e5f86c9ccbc4fed75719cd0306d751e780bc48a7f39cc03d2d4",
+      "bytes": 15384,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/too-many-skills/original/environment.txt",
+      "sha256": "22dc13f754372782f4a276a67b25b99d9e99c7b0d356da55cca2d370443a2ea7",
+      "bytes": 737,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "banner",
+      "status": "not produced - lane decides"
+    }
+  ],
+  "stills": {
+    "primary.png": "step 2 report before the choices",
+    "primary-report.png": "report view (separate still named by Sol)",
+    "secondary.png": "undo/later-edit protection",
+    "poster.png": "step 2 report in a fixed 1280x720 window"
+  },
+  "fixture": "Invented fixture in C:\\demo\\too-many-skills: 40 invented skills in config (2 with unreadable descriptions, 7 long), empty history, project folder. Built by unseen reset step (make-sample.mjs). TZ=UTC; CLAUDE_CONFIG_DIR under C:\\demo.",
+  "commands_in_order": [
+    {
+      "n": 1,
+      "step": "reset",
+      "command": "node make-sample.mjs",
+      "pty": false,
+      "shown_on_screen": false,
+      "exit_code": 0
+    },
+    {
+      "n": 2,
+      "step": "report preview",
+      "command": "python too-many-skills/too-many-skills.py --config-dir config --project project tune --preview",
+      "pty": false,
+      "shown_on_screen": true,
+      "exit_code": 0
+    },
+    {
+      "n": 3,
+      "step": "menu: D Done",
+      "command": "python too-many-skills/too-many-skills.py --config-dir config --project project",
+      "pty": true,
+      "shown_on_screen": true,
+      "exit_code": 0
+    },
+    {
+      "n": 4,
+      "step": "menu: repair 1, then U Undo",
+      "command": "python too-many-skills/too-many-skills.py --config-dir config --project project",
+      "pty": true,
+      "shown_on_screen": true,
+      "exit_code": 0
+    },
+    {
+      "n": 5,
+      "step": "menu: repair 1, then D Done",
+      "command": "python too-many-skills/too-many-skills.py --config-dir config --project project",
+      "pty": true,
+      "shown_on_screen": true,
+      "exit_code": 0
+    },
+    {
+      "n": 6,
+      "step": "menu: S Save the report",
+      "command": "python too-many-skills/too-many-skills.py --config-dir config --project project",
+      "pty": true,
+      "shown_on_screen": true,
+      "exit_code": 0
+    },
+    {
+      "n": 7,
+      "step": "later hand edit",
+      "command": "node later-edit.mjs",
+      "pty": false,
+      "shown_on_screen": true,
+      "exit_code": 0
+    },
+    {
+      "n": 8,
+      "step": "check before undo",
+      "command": "node check.mjs",
+      "pty": false,
+      "shown_on_screen": true,
+      "exit_code": 0
+    },
+    {
+      "n": 9,
+      "step": "undo --last, answer Cancel",
+      "command": "python too-many-skills/too-many-skills.py --config-dir config --project project undo --last",
+      "pty": true,
+      "shown_on_screen": true,
+      "exit_code": 1
+    },
+    {
+      "n": 10,
+      "step": "check after cancel",
+      "command": "node check.mjs",
+      "pty": false,
+      "shown_on_screen": true,
+      "exit_code": 0
+    },
+    {
+      "n": 11,
+      "step": "undo --last --keep-changed",
+      "command": "python too-many-skills/too-many-skills.py --config-dir config --project project undo --last --keep-changed",
+      "pty": false,
+      "shown_on_screen": true,
+      "exit_code": 0
+    },
+    {
+      "n": 12,
+      "step": "check after keep-changed",
+      "command": "node check.mjs",
+      "pty": false,
+      "shown_on_screen": true,
+      "exit_code": 0
+    }
+  ],
+  "key_observed_output": [
+    "tune --preview: Skills found: 40; Broken skills: 2; safe+medium apply would save about 1528 tokens; Report preview - nothing applied; no model calls",
+    "menu: report shown before choices \"Choose repair 1-2, Undo U, Done D or Save S\"",
+    "repair 1 then U: Undone: restored 2 file(s) ... matches its saved hash",
+    "repair 1 then D: Done - keep the result",
+    "S: Nothing was changed. Report: ...report.html",
+    "later hand edit, undo --last: Cancel keeps everything; Cancelled; no files changed",
+    "undo --last --keep-changed: Keeping later edits; Restored 1 file(s); later hand edit present: yes"
+  ],
+  "notes": [
+    "undo --last answered Cancel exits 1: real behaviour, kept.",
+    "Recording is ~54.9 s because the scene list needs the separate repair/undo/save/later-edit runs."
+  ],
+  "failures_and_retries": [
+    "Earlier worker recorded and rendered once; this worker did not re-record. Retries of the earlier worker not recorded."
+  ],
+  "old_asset_comparison": {
+    "wide.mp4/vertical.mp4/walkthrough.gif": "replaced (old menu had choices 1-4 with 3 Just show the report, 34 skills)",
+    "primary.png": "replaced",
+    "primary-report.png": "replaced (old 34 skills, dry-run table)",
+    "secondary.png": "replaced",
+    "poster.png": "replaced",
+    "banner.png": "replace-needed (lane): old banner/CHANNELS text uses old choice 3 and \"4 Undo\"; final menu is repair 1-2, U, D, S",
+    "icon.png": "not compared (no interface text)"
+  }
+}

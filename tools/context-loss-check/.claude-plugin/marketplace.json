@@ -1,0 +1,16 @@
+{
+  "name": "context-loss-check",
+  "owner": {
+    "name": "Atul"
+  },
+  "plugins": [
+    {
+      "name": "context-loss-check",
+      "source": "./",
+      "description": "Compare Claude Code /compact summaries with facts extracted from session transcripts and show what is not mentioned."
+    }
+  ],
+  "metadata": {
+    "description": "Compare Claude Code /compact summaries with facts extracted from session transcripts and show what is not mentioned."
+  }
+}

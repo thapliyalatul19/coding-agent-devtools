@@ -1,0 +1,60 @@
+{
+  "name": "codex-undo",
+  "version": "0.1.0",
+  "description": "Codex undo for Codex CLI and Claude Code users: local snapshots for supported hook events, including shell-command file effects while the hook is active, with one-command restore.",
+  "keywords": [
+    "codex",
+    "codex cli",
+    "codex undo",
+    "openai codex",
+    "claude code",
+    "claude-code",
+    "undo",
+    "rewind",
+    "checkpoint",
+    "checkpoints",
+    "snapshot",
+    "rollback",
+    "restore",
+    "hooks",
+    "ai coding agent",
+    "agent safety",
+    "cli",
+    "developer tools"
+  ],
+  "license": "Apache-2.0",
+  "author": "Atul",
+  "type": "module",
+  "bin": {
+    "codex-undo": "dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thapliyalatul19/coding-agent-devtools.git",
+    "directory": "tools/codex-undo"
+  },
+  "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/codex-undo#readme",
+  "bugs": {
+    "url": "https://github.com/thapliyalatul19/coding-agent-devtools/issues"
+  },
+  "scripts": {
+    "build": "node node_modules/typescript/bin/tsc -p tsconfig.json",
+    "test": "npm run build && node --test",
+    "demo": "npm run build && node scripts/demo.mjs",
+    "demo:docs": "npm run build && node scripts/demo.mjs --no-color > docs/demo.txt && node scripts/demo.mjs --short | node scripts/svg.mjs 80 > docs/demo.svg",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3"
+  }
+}

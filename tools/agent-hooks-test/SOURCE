@@ -1,0 +1,4 @@
+Built from the maintainer's development repository at commit 15bf3b3892474eaab69c91c7b8fddc0482cfb480 (agent-hooks-test/). That development history is not published.
+Includes a fix for duplicate home rows, plus one test-only change made in this repository: the cwd test compares resolved paths because macOS temp folders are symlinks. That test change has had no separate review.
+Not included in this import: internal development notes (none ship in a package).
+Docs edit 2026-12-19: README claims corrected after a run-by-run check; marketplace.json owner and description. No code change.

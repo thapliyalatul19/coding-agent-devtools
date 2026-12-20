@@ -1,0 +1,156 @@
+{
+ "skills_indexed": 39,
+ "prompts_used": 157,
+ "excluded_not_invocable": [
+  "P-049",
+  "P-050",
+  "P-051"
+ ],
+ "tune": {
+  "n_skill": 117,
+  "n_none": 30,
+  "top1": 105,
+  "top2": 110,
+  "top2_rate": 0.9401709401709402,
+  "false_push": 1,
+  "false_push_rate": 0.03333333333333333
+ },
+ "floor": {
+  "fused": true,
+  "floor": {
+   "fused": 0.58,
+   "fused_second": 0.6,
+   "question": 0.8,
+   "tie": 0.03
+  },
+  "source": "shipped default"
+ },
+ "arms": "bm25+emb",
+ "expansions": true,
+ "held": {
+  "n_skill": 77,
+  "n_none": 30,
+  "top1": 72,
+  "top2": 74,
+  "top2_rate": 0.961038961038961,
+  "false_push": 2,
+  "false_push_rate": 0.06666666666666667,
+  "misses": [
+   {
+    "id": "P-018",
+    "expected": [
+     "discernment-nudge"
+    ],
+    "got": [],
+    "best": [
+     "diagnosing-superpowers",
+     "ponytail-help"
+    ]
+   },
+   {
+    "id": "P-019",
+    "expected": [
+     "doc-coauthoring"
+    ],
+    "got": [
+     "executing-plans",
+     "writing-plans"
+    ],
+    "best": [
+     "executing-plans",
+     "writing-plans"
+    ]
+   },
+   {
+    "id": "P-102",
+    "expected": [
+     "systematic-debugging"
+    ],
+    "got": [
+     "rea-ci-tests-audit",
+     "test-driven-development"
+    ],
+    "best": [
+     "rea-ci-tests-audit",
+     "test-driven-development"
+    ]
+   }
+  ],
+  "false_pushes": [
+   {
+    "id": "P-156",
+    "got": [
+     "rea-artifact-format",
+     "reverse-engineer-anything"
+    ]
+   },
+   {
+    "id": "X-097",
+    "got": [
+     "rea-artifact-format",
+     "reverse-engineer-anything"
+    ]
+   }
+  ]
+ },
+ "held_first_split": {
+  "n_skill": 39,
+  "n_none": 20,
+  "top1": 36,
+  "top2": 36,
+  "top2_rate": 0.9230769230769231,
+  "false_push": 1,
+  "false_push_rate": 0.05,
+  "misses": [
+   {
+    "id": "P-018",
+    "expected": [
+     "discernment-nudge"
+    ],
+    "got": [],
+    "best": [
+     "diagnosing-superpowers",
+     "ponytail-help"
+    ]
+   },
+   {
+    "id": "P-019",
+    "expected": [
+     "doc-coauthoring"
+    ],
+    "got": [
+     "executing-plans",
+     "writing-plans"
+    ],
+    "best": [
+     "executing-plans",
+     "writing-plans"
+    ]
+   },
+   {
+    "id": "P-102",
+    "expected": [
+     "systematic-debugging"
+    ],
+    "got": [
+     "rea-ci-tests-audit",
+     "test-driven-development"
+    ],
+    "best": [
+     "rea-ci-tests-audit",
+     "test-driven-development"
+    ]
+   }
+  ]
+ },
+ "held_extra_split": {
+  "n_skill": 38,
+  "n_none": 10,
+  "top1": 36,
+  "top2": 38,
+  "top2_rate": 1.0,
+  "false_push": 1,
+  "false_push_rate": 0.1,
+  "misses": []
+ }
+}

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.f32 binary
+*.safetensors binary
+tests/fixtures/estate40/user/telescope-session-planner/SKILL.md -text

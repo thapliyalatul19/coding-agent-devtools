@@ -1,0 +1,192 @@
+{
+  "kind": "cli-run",
+  "tool": "agent-hooks-test",
+  "tool_version": "0.1.0",
+  "source_sha": "655c768797cc7a69564ca46132d7e44ccfe173ba",
+  "built_from_worktree": "media worktree at 721f54c (tools identical to the source SHA; 0 non-Markdown files differ, per packet)",
+  "node_version": "v26.15.0",
+  "os": "Windows_NT 10.0.26300 (Windows 11 Pro) x64",
+  "client_version": "n/a (CLI run, no Claude or Codex client involved)",
+  "recorded_utc": "2026-12-20T06:22:46.315Z",
+  "recipe": "RC2-REPORT.md section E5 agent-hooks-test",
+  "assets": [
+    {
+      "path": "launch-media/agent-hooks-test/wide.mp4",
+      "sha256": "99b64f78d86affaf3eae35a2cb91105bd439a0046000c51d07bb9efe2ca1ff91",
+      "bytes": 1472377,
+      "size": "1280x720",
+      "duration_s": 27.73
+    },
+    {
+      "path": "launch-media/agent-hooks-test/vertical.mp4",
+      "sha256": "fe3dd1a92cf4eb83cf1a995c98c8131089fbf9e465b50307c7ed5e19c01b8375",
+      "bytes": 2443206,
+      "size": "1080x1920",
+      "duration_s": 27.73
+    },
+    {
+      "path": "launch-media/agent-hooks-test/walkthrough.gif",
+      "sha256": "8dbfd19ff7de32daf8f7ddd35865e65becf415e38219da078831d2b680f1e263",
+      "bytes": 1345052,
+      "size": "960x540",
+      "duration_s": 27.75
+    },
+    {
+      "path": "launch-media/agent-hooks-test/transcript.md",
+      "sha256": "0c4986f726fbf25687bab73830aa275b22f1ddd927676175859d0be09fd4ddaa",
+      "bytes": 2429,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-hooks-test/primary.png",
+      "sha256": "be09dee557b5a8de1887a26c987f0f9f80953ee712b2b821dc0a7089eaa39d22",
+      "bytes": 51068,
+      "size": "1200x343",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-hooks-test/secondary.png",
+      "sha256": "2f45ac4d68bcaec35e00edeec87eab3ce3107c3c4bb3b0675f4db7402633068c",
+      "bytes": 42179,
+      "size": "1200x320",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-hooks-test/poster.png",
+      "sha256": "b9d6a681ee46ef67c9bbf9a3823368afa596cba498af268618e3eab06e11aabe",
+      "bytes": 59907,
+      "size": "1280x720",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-hooks-test/original/cast.json",
+      "sha256": "4e8349b53122c8915c00a524829ed4d2ef2674a528285cc0c2977b1dfe69f950",
+      "bytes": 5861,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-hooks-test/original/demo-output.txt",
+      "sha256": "a43e382076e28375196aa0e4255ef6111d462fb4e1f36d6045eddf1c32adec22",
+      "bytes": 2352,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/agent-hooks-test/original/environment.txt",
+      "sha256": "4cd12884259e78606f2d91a53e3da3c67d12d99a7395a755508b5e017d9d1245",
+      "bytes": 316,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "banner",
+      "status": "not produced - lane decides"
+    }
+  ],
+  "stills": {
+    "numbering": "steps counted over the shown (non-silent) steps",
+    "primary.png": "step 2 (match, lowercase bash mismatch + Bash suggestion), 1200 px wide",
+    "secondary.png": "steps 6-7 (test: full script announcement before execution, then marker present), 1200 px wide",
+    "poster.png": "step 2 (match) in a fixed 1280x720 window"
+  },
+  "fixture": "Invented fixture in neutral folder C:\\demo\\agent-hooks-test: settings.json with one PreToolUse hook, matcher \"bash\" (lowercase), command node \"C:\\demo\\agent-hooks-test\\harmless.mjs\"; harmless.mjs only writes marker.txt (\"invented marker\"); hooks.test.json with one test (PreToolUse Bash expect fires); empty home folder. Built by an unseen reset step (make-sample.mjs). TZ=UTC. Explicit --cwd . --home home --file settings.json --managed-dir none on every tool call.",
+  "commands_in_order": [
+    {
+      "n": 1,
+      "step": "reset",
+      "command": "node make-sample.mjs",
+      "pty": false,
+      "shown_on_screen": false,
+      "exit_code": 0
+    },
+    {
+      "n": 2,
+      "step": "check",
+      "command": "node dist/cli.js check --cwd . --home home --file settings.json --managed-dir none --no-color",
+      "pty": false,
+      "shown_on_screen": true,
+      "exit_code": 1
+    },
+    {
+      "n": 3,
+      "step": "match (lowercase bash)",
+      "command": "node dist/cli.js match PreToolUse Bash --why --cwd . --home home --file settings.json --managed-dir none --no-color",
+      "pty": false,
+      "shown_on_screen": true,
+      "exit_code": 0
+    },
+    {
+      "n": 4,
+      "step": "run dry run",
+      "command": "node dist/cli.js run --event PreToolUse --tool Bash --dry-run --cwd . --home home --file settings.json --managed-dir none --no-color",
+      "pty": false,
+      "shown_on_screen": true,
+      "exit_code": 0
+    },
+    {
+      "n": 5,
+      "step": "marker absent",
+      "command": "node check.mjs absent",
+      "pty": false,
+      "shown_on_screen": true,
+      "exit_code": 0
+    },
+    {
+      "n": 6,
+      "step": "fix matcher",
+      "command": "node fix-hooks.mjs",
+      "pty": false,
+      "shown_on_screen": true,
+      "exit_code": 0
+    },
+    {
+      "n": 7,
+      "step": "test (explicit execution)",
+      "command": "node dist/cli.js test --cwd . --home home --file settings.json --managed-dir none --no-color",
+      "pty": false,
+      "shown_on_screen": true,
+      "exit_code": 0
+    },
+    {
+      "n": 8,
+      "step": "marker present",
+      "command": "node check.mjs present",
+      "pty": false,
+      "shown_on_screen": true,
+      "exit_code": 0
+    }
+  ],
+  "key_observed_output": [
+    "check: Lint: 1 error ... ERROR matcher-case  #1 PreToolUse \"bash\" ... fix: write \"Bash\"",
+    "check/match: Read-only: no hook script was run.",
+    "match: PreToolUse Bash: 0 of 1 PreToolUse hook would fire",
+    "match: Suggested spelling: \"bash\" -> \"Bash\" (not saved).",
+    "match: Preview with that spelling: would fire. No script executed.",
+    "run --dry-run: Nothing was run (--dry-run).",
+    "check.mjs absent: marker.txt absent: no hook script has run",
+    "test: Script paths / commands selected (run with your user permissions, even with sample input): then the full node \"C:\\demo\\agent-hooks-test\\harmless.mjs\" line, then PASS PreToolUse Bash (none, 1 hook)",
+    "check.mjs present: marker.txt present: the harmless script ran"
+  ],
+  "notes": [
+    "The recipe lists the dry run before restoring Bash; with lowercase \"bash\" the real dry run prints \"no hook fires\" - kept as printed.",
+    "check exits 1 because lint reports the matcher-case error; real behaviour, kept.",
+    "Recipe step \"Bash restore\" is the fix-hooks.mjs step (matcher \"bash\" -> \"Bash\", shown on screen).",
+    "The kit junction C:\\demo\\agent-hooks-test pointed at the old capture-kit\\samples\\agent-hooks-test; it was removed (link only, target intact) so this run root is a real folder."
+  ],
+  "failures_and_retries": [
+    "Attempt 1: --cwd project made --file settings.json resolve inside project, so settings were not found (0 hooks, test FAIL). Fixture changed to --cwd . with hooks.test.json in the run root; re-recorded.",
+    "Attempt 2: stale fixture script in the run root (install-fixture.mjs not re-run); test reported no spec. Re-ran install-fixture and re-recorded. The delivered set is the third recording."
+  ],
+  "old_asset_comparison": {
+    "wide.mp4": "replaced",
+    "vertical.mp4": "replaced",
+    "walkthrough.gif": "replaced",
+    "primary.png": "replaced (old shows a two-hook force-push match without the Suggested spelling lines)",
+    "secondary.png": "replaced",
+    "poster.png": "replaced",
+    "banner.png": "replace-needed (lane): old banner embeds the old match output and says \"Change bash to Bash and run both tests again.\"; final interface prints a Suggested spelling line",
+    "icon.png": "not compared (no interface text)"
+  }
+}

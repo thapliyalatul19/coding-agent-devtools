@@ -1,0 +1,51 @@
+name: 'Agent Secret Scan'
+description: 'Fail the check when committed Claude Code, Codex, Cursor or MCP config files hold passwords, API keys or tokens.'
+author: 'Atul'
+branding:
+  icon: 'shield'
+  color: 'red'
+inputs:
+  path:
+    description: 'Folder to scan. Agent config files are found in all sub-folders (node_modules and .git are skipped).'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Fail when a finding is at or above this confidence: high, medium, low or none.'
+    required: false
+    default: 'medium'
+  git-history:
+    description: 'Also scan every commit of .claude/, .mcp.json, .cursor/, .codex/ and .vscode/mcp.json. Needs actions/checkout with fetch-depth: 0.'
+    required: false
+    default: 'false'
+  sarif-file:
+    description: 'Where to write SARIF results (upload them with github/codeql-action/upload-sarif). Empty to skip.'
+    required: false
+    default: 'agent-secret-scan.sarif'
+  version:
+    description: 'agent-secret-scan version to run from npm.'
+    required: false
+    default: 'latest'
+outputs:
+  sarif-file:
+    description: 'Path of the SARIF file, if one was written.'
+    value: ${{ steps.scan.outputs.sarif-file }}
+runs:
+  using: 'composite'
+  steps:
+    - id: scan
+      shell: bash
+      env:
+        ASS_PATH: ${{ inputs.path }}
+        ASS_FAIL_ON: ${{ inputs.fail-on }}
+        ASS_GIT_HISTORY: ${{ inputs.git-history }}
+        ASS_SARIF: ${{ inputs.sarif-file }}
+        ASS_VERSION: ${{ inputs.version }}
+        NO_COLOR: '1'
+      run: |
+        args=(--no-home --recursive --cwd "$ASS_PATH" --fail-on "$ASS_FAIL_ON")
+        if [ "$ASS_GIT_HISTORY" = "true" ]; then args+=(--git-history); fi
+        if [ -n "$ASS_SARIF" ]; then
+          args+=(--sarif-file "$ASS_SARIF")
+          echo "sarif-file=$ASS_SARIF" >> "$GITHUB_OUTPUT"
+        fi
+        npx -y "agent-secret-scan@${ASS_VERSION}" "${args[@]}"

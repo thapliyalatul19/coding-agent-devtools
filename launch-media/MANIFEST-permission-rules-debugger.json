@@ -1,0 +1,170 @@
+{
+  "kind": "cli-run",
+  "tool": "permission-rules-debugger",
+  "tool_version": "0.1.0",
+  "source_sha": "655c768797cc7a69564ca46132d7e44ccfe173ba",
+  "built_from_worktree": "media worktree at 721f54c (tool code identical to the source SHA)",
+  "node_version": "v26.15.0",
+  "os": "Windows_NT 10.0.26300 (Windows 11 Pro) x64",
+  "client_version": "n/a (CLI run, no Claude client involved; the tool itself states \"Claude Code 2.1.295: 10 reference cases ran live\")",
+  "time_zone": "TZ=UTC set in spec env",
+  "recorded_utc": "2026-12-20T14:49:47.918Z",
+  "recipe": "RC2-REPORT.md section E8 permission-rules-debugger",
+  "assets": [
+    {
+      "path": "launch-media/permission-rules-debugger/wide.mp4",
+      "sha256": "5574626a9772d7b13c653e57efc1eda06778b544b48a6e56bf4819d442a63021",
+      "bytes": 1075442,
+      "size": "1280x720",
+      "duration_s": 27.07
+    },
+    {
+      "path": "launch-media/permission-rules-debugger/vertical.mp4",
+      "sha256": "997a54b4eb42f6bb0ee20aca5ef1686654f640bda11a7079069aeefda57cce5d",
+      "bytes": 3084523,
+      "size": "1080x1920",
+      "duration_s": 27.07
+    },
+    {
+      "path": "launch-media/permission-rules-debugger/walkthrough.gif",
+      "sha256": "b605148bff5da8dba6f2f893b6fb252033a82bb8eec61a2676a8e69000c6ce76",
+      "bytes": 1077700,
+      "size": "960x540",
+      "duration_s": 27.08
+    },
+    {
+      "path": "launch-media/permission-rules-debugger/transcript.md",
+      "sha256": "36fbab3583f7b95891febb9f5c888ce639d0f13fe6176b7bc78e2f1e66c9ccde",
+      "bytes": 6053,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/permission-rules-debugger/primary.png",
+      "sha256": "87bd89b1c6d7d52aa1e6fecb1ccba9ff7ade36a183000d26f6e735326162a143",
+      "bytes": 149379,
+      "size": "1200x734",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/permission-rules-debugger/secondary.png",
+      "sha256": "dfc400aba0fc232e248523a61edd8a3e74e0eedec3d517c9f735fe40162a2eff",
+      "bytes": 73273,
+      "size": "1200x366",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/permission-rules-debugger/poster.png",
+      "sha256": "13865ad0fa46503064df61b5109ff34dac6ff427a33e2960ec422691644b941f",
+      "bytes": 82971,
+      "size": "1280x720",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/permission-rules-debugger/original/cast.json",
+      "sha256": "f2ae10f485a00c51b3726522e9e477b0993290e3a59572e71859a44350f45073",
+      "bytes": 14165,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/permission-rules-debugger/original/demo-output.txt",
+      "sha256": "a242057afe869ad125fe760cf1573781aa9b123f1966c1b88e15aa0bfa859218",
+      "bytes": 5676,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/permission-rules-debugger/original/environment.txt",
+      "sha256": "e6d91cc67868df3499825072df4431c7c9bd7c679ecfdf8ad737e79d773dd76d",
+      "bytes": 479,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "banner",
+      "status": "not produced - lane decides; old banner compared: unchanged-verified for its interface text (check output wording identical in the final run) but it shows the old check workflow, not recent/inspect/test-rule; lane may choose to replace"
+    }
+  ],
+  "stills": {
+    "numbering": "steps counted over shown (non-silent) steps",
+    "primary.png": "step 2 (inspect of the previously rejected call: rule, rejected/observed/unknown lists), 1200 px wide",
+    "secondary.png": "step 4 (test-rule: What this rule would allow today), 1200 px wide",
+    "poster.png": "step 4 in a fixed 1280x720 window (step 2 does not fit 720 px without clipping)"
+  },
+  "old_assets": {
+    "primary.png": "replaced (old shows check workflow)",
+    "secondary.png": "replaced",
+    "poster.png": "replaced",
+    "banner.png": "unchanged-verified (interface text of check output matches the final run; old workflow only)",
+    "wide.mp4/vertical.mp4/walkthrough.gif": "replaced"
+  },
+  "fixture": "Invented 81-call transcript built by the tool's own scripts/fixture.mjs buildFixture at C:/demo/permission-rules-debugger/fx (neutral absolute root hard-coded in make-sample.mjs, because node resolves the C:\\demo junction to the real folder and transcripts are keyed by absolute project path). Home = fx/home, project = fx/home/code/shop-api. Replay only: nothing executed, no rule saved.",
+  "commands_in_order": [
+    {
+      "n": 1,
+      "shown_on_screen": false,
+      "step": "reset",
+      "command": "node make-sample.mjs",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 2,
+      "shown_on_screen": false,
+      "step": "find project-rule call",
+      "command": "node dist/cli.js recent --limit 40 --cwd C:/demo/permission-rules-debugger/fx/home/code/shop-api --home C:/demo/permission-rules-debugger/fx/home --no-color",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 3,
+      "shown_on_screen": true,
+      "step": "recent",
+      "command": "node dist/cli.js recent --cwd C:/demo/permission-rules-debugger/fx/home/code/shop-api --home C:/demo/permission-rules-debugger/fx/home --no-color",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 4,
+      "shown_on_screen": true,
+      "step": "inspect rejected call",
+      "command": "node dist/cli.js inspect toolu_0080 --cwd C:/demo/permission-rules-debugger/fx/home/code/shop-api --home C:/demo/permission-rules-debugger/fx/home --no-color",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 5,
+      "shown_on_screen": true,
+      "step": "inspect project ask rule",
+      "command": "node dist/cli.js inspect toolu_0049 --cwd C:/demo/permission-rules-debugger/fx/home/code/shop-api --home C:/demo/permission-rules-debugger/fx/home --no-color",
+      "pty": false,
+      "exit_code": 0
+    },
+    {
+      "n": 6,
+      "shown_on_screen": true,
+      "step": "test-rule",
+      "command": "node dist/cli.js test-rule \"Bash(npm test *)\" --cwd C:/demo/permission-rules-debugger/fx/home/code/shop-api --home C:/demo/permission-rules-debugger/fx/home --no-color",
+      "pty": false,
+      "exit_code": 0
+    }
+  ],
+  "key_output_lines": [
+    "Reading transcripts: 0 files, 0 entries (real output, kept; the selection still lists 81 calls)",
+    "toolu_0080: git push --force origin main [previously rejected/denied]",
+    "toolu_0079: git status [past approval unknown unless recorded]",
+    "DENIED  \"git push --force origin main\" matched deny rule",
+    "rule: Bash(git push --force *) (deny, user settings)",
+    "ASKS (ask rule)  \"git push origin feature/orders\" matched ask rule; rule: Bash(git push *) (ask, project settings)",
+    "observed approval: (empty)",
+    "unknown past decision: git status: today ALLOW ...",
+    "What this rule would allow today: 14 newly covered; 25 already allowed; 2 still blocked by higher rules; 40 still refused or needs approval; 0 unknown.",
+    "No command executed and no permission changed."
+  ],
+  "failures_and_retries": [
+    "Earlier worker run (stopped): relative --cwd/--home gave a 3-line recent output. Cause: make-sample.mjs derived its root from import.meta.url, which node resolves through the C:\\demo junction to the real capture-kit folder, so transcripts were keyed to a path with the real folder name; the old C:\\demo\\permission-rules-debugger junction also pointed at the older samples folder. Fix: junction re-pointed at samples/rc2/permission-rules-debugger, make-sample.mjs hard-codes the neutral root, spec uses absolute C:/demo paths. Debug leftovers deleted (dbg-out, mkdbg.js, t.js, t2.js, dbg.json).",
+    "Poster: step 2 clipped 70 px at 1280x720 (kit warning), re-shot from step 4."
+  ],
+  "evidence_scope": "Replay labels are predictions from today's rules over synthetic history; none is shown as historical approval. The video shows a recent selection, the current rule (inspect), a previously rejected call (DENY and REQ examples) and unknown history."
+}

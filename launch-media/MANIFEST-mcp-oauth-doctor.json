@@ -1,0 +1,170 @@
+{
+  "kind": "cli-run",
+  "tool": "mcp-oauth-doctor",
+  "tool_version": "0.1.0",
+  "source_sha": "655c768797cc7a69564ca46132d7e44ccfe173ba",
+  "built_from_worktree": "Re-recorded 2026-12-20 by the lead; dist provenance not independently re-established.",
+  "node_version": "v26.15.0",
+  "os": "Windows_NT 10.0.26300 (Windows 11 Pro) x64",
+  "client_version": "n/a (CLI run, no Claude or Codex client involved)",
+  "time_zone": "TZ=UTC",
+  "recorded_utc": "2026-12-20T15:49:46.420Z",
+  "recipe": "RC2-REPORT.md section E7",
+  "assets": [
+    {
+      "path": "launch-media/mcp-oauth-doctor/poster.png",
+      "sha256": "bf377b4c071e351a7f3f5243192e26bc6d0084a7e83ccba8b22d67abb45e6ddf",
+      "bytes": 67288,
+      "size": "1280x720",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/mcp-oauth-doctor/primary.png",
+      "sha256": "9bc3949caf4838790da3cc17fe122f31ca1a0f4bede144b4e4240a1339b26b29",
+      "bytes": 58357,
+      "size": "1200x366",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/mcp-oauth-doctor/secondary.png",
+      "sha256": "d6ce4298f8da86f0dab0dcf7edabb814974e582b557cde1f33e3d0d009b524d8",
+      "bytes": 36260,
+      "size": "1200x251",
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/mcp-oauth-doctor/transcript.md",
+      "sha256": "00fff4c79240f0a747d79617a18ffdcede522830d52c684d1284c309ad741b19",
+      "bytes": 12105,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/mcp-oauth-doctor/vertical.mp4",
+      "sha256": "60eb3a221e00d31bbd5f7218f9bd56ec96f0d9763348d2d915972da0ac655991",
+      "bytes": 3105636,
+      "size": "1080x1920",
+      "duration_s": 20
+    },
+    {
+      "path": "launch-media/mcp-oauth-doctor/walkthrough.gif",
+      "sha256": "488634f4621fb05d5d0fb2c2b18048d5518f0c8951ada0268475870c009a9b9b",
+      "bytes": 1078918,
+      "size": "960x540",
+      "duration_s": 20
+    },
+    {
+      "path": "launch-media/mcp-oauth-doctor/wide.mp4",
+      "sha256": "1cc6c1011eed4b6a7fffe254732f45e3ab1ae9cca87f3700797e9e0215a5133f",
+      "bytes": 1072445,
+      "size": "1280x720",
+      "duration_s": 20
+    },
+    {
+      "path": "launch-media/mcp-oauth-doctor/original/cast.json",
+      "sha256": "1d6e78183894c4162e0f1aac8ac92df92c363cab6fd31f04263a57182adcdf1d",
+      "bytes": 13088,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/mcp-oauth-doctor/original/demo-output.txt",
+      "sha256": "76d4ba2b3aa9ce8ffb2c1abeca14afcd5a686ae58b88b017d05cb805569a32fd",
+      "bytes": 11270,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "launch-media/mcp-oauth-doctor/original/environment.txt",
+      "sha256": "3dd467ae18c309ec4bdac5f0db2059cb855bc19bc03a8551fdec4f4205ee81a9",
+      "bytes": 350,
+      "size": null,
+      "duration_s": null
+    },
+    {
+      "path": "banner",
+      "status": "replace-needed (lane)"
+    }
+  ],
+  "stills": {
+    "poster.png": "step 2 (share report: failing steps 2 and 3, both issuer/resource paths), 1280x720",
+    "numbering": "shown steps (1-4)",
+    "primary.png": "step 2, 1200x366",
+    "secondary.png": "step 3, 1200x251"
+  },
+  "fixture": "Invented loopback startFake fixture at C:\\demo\\mcp-oauth-doctor; wrong resource path and non-root issuer slash mismatch; credential refusal counting server. No sign-in. Step 4 runs the tool's own demo (scripts/demo.mjs) against its own bundled fixture on 127.0.0.1:8787.",
+  "commands_in_order": [
+    {
+      "step": "sanitized failure and issuer paths",
+      "n": 1,
+      "command": "node scene.mjs report",
+      "exit_code": 0,
+      "shown_on_screen": true,
+      "pty": false
+    },
+    {
+      "step": "share report",
+      "n": 2,
+      "command": "node scene.mjs share",
+      "exit_code": 0,
+      "shown_on_screen": true,
+      "pty": false
+    },
+    {
+      "step": "credential fragment refused",
+      "n": 3,
+      "command": "node scene.mjs refusal",
+      "exit_code": 0,
+      "shown_on_screen": true,
+      "pty": false
+    },
+    {
+      "step": "tool demo: separate discovery controls (npx notation available from launch day)",
+      "n": 4,
+      "command": "node scripts/demo.mjs --no-color",
+      "exit_code": 0,
+      "shown_on_screen": true,
+      "pty": false
+    }
+  ],
+  "observed_exit_codes": {
+    "report_cli": 1,
+    "report_helper": 0,
+    "share_cli": 1,
+    "share_helper": 0,
+    "refusal_cli": 3,
+    "refusal_helper": 0,
+    "supplied_demo": 0,
+    "render": 0
+  },
+  "key_observed_output_lines": {
+    "resource": "Paths to compare: /wrong-path versus /mcp",
+    "share": "Paths to compare: /tenant1/ versus /tenant1",
+    "refusal": "Counting fixture: 0 requests made.",
+    "demo": "Result: 14 pass, 0 warn, 0 fail, 6 info, 2 skipped"
+  },
+  "deviations_from_recipe": [
+    "Video shows all four steps (1,2,3,4); poster is step 2.",
+    "Render command (from capture-kit): node video.mjs out-rc2/mcp-oauth-doctor/original/cast.json out-rc2/mcp-oauth-doctor/video --steps 1,2,3,4 --total 20 (natural length 13.3 s, extended to 20 s so the long demo output stays readable; final hold 9.7 s)",
+    "Stills: node shot.mjs <same cast> <out> --width 1200 --steps 2 (primary), --width 1200 --steps 3 (secondary), --width 1280 --height 720 --steps 2 (poster).",
+    "Total is 20 s, below the ~27 s aim, to avoid a long frozen hold; step 4 output scrolls through several screens.",
+    "The Node warning \"NO_COLOR env is ignored due to FORCE_COLOR\" no longer appears (scene.mjs deletes FORCE_COLOR); demo-output.txt has 0 occurrences."
+  ],
+  "capture_failures_and_retries": [
+    "Earlier Codex render (from the old recording): sandbox read stall, renderer TimeoutError after 30000 ms (exit 1), first ffprobe attempts ENOENT, guard block; a render-attempt.json containing internal machine paths was read and deleted; retry succeeded without kit changes.",
+    "Old recording: on-screen Node colour warning \"NO_COLOR env is ignored due to FORCE_COLOR\", and step 4 (scripts/demo.mjs) failed with \"Demo expected exit 1, got 0\". Node colour warning removed and re-recorded; demo fixed (8ff436f) and re-recorded. All four steps exit 0 in the new recording.",
+    "This render (Claude, in-harness): first render at the natural 13.3 s, rerendered with --total 20; all final probes exit 0."
+  ],
+  "old_assets_in_preserved_launch_draft_tree": {
+    "poster.png": "replaced",
+    "icon.png": "unchanged-verified (key symbol, no interface text)",
+    "banner.png": "replace-needed (lane): old embedded full-report excerpt; new sanitized share is the primary scene",
+    "hero-source.png": "replaced",
+    "feature-secondary.png": "replaced",
+    "primary.png": "replaced",
+    "feature-primary.png": "replaced",
+    "secondary.png": "replaced",
+    "note": "Carried over from the earlier Codex comparison; not re-inspected in this render-only pass."
+  },
+  "source_sha_note": "CLI at 655c768; scripts/demo.mjs at 8ff436f (product commit rc2-1219, demo script only, CLI unchanged) because the demo had a stale expectation of exit 1 for a root-slash issuer and now passes."
+}

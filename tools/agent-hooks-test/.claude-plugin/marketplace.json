@@ -1,0 +1,14 @@
+{
+  "name": "agent-hooks-test",
+  "description": "Check why Claude Code and Codex hooks do not fire, then run them against synthetic sample events.",
+  "owner": {
+    "name": "Atul Thapliyal"
+  },
+  "plugins": [
+    {
+      "name": "agent-hooks-test",
+      "source": "./",
+      "description": "Check why Claude Code and Codex hooks do not fire, then run them against synthetic sample events."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "context-loss-check",
+  "version": "0.1.0",
+  "description": "Compare Claude Code /compact summaries with facts extracted from session transcripts and show what is not mentioned.",
+  "keywords": [
+    "claude code",
+    "claude-code",
+    "compaction",
+    "/compact",
+    "auto-compact",
+    "context window",
+    "context loss",
+    "memory",
+    "transcript",
+    "jsonl",
+    "session",
+    "claude.md",
+    "ai coding agent",
+    "cli",
+    "developer tools"
+  ],
+  "license": "Apache-2.0",
+  "author": "Atul",
+  "type": "module",
+  "bin": {
+    "context-loss-check": "dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thapliyalatul19/coding-agent-devtools.git",
+    "directory": "tools/context-loss-check"
+  },
+  "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/context-loss-check#readme",
+  "bugs": {
+    "url": "https://github.com/thapliyalatul19/coding-agent-devtools/issues"
+  },
+  "scripts": {
+    "build": "node node_modules/typescript/bin/tsc -p tsconfig.json",
+    "test": "npm run build && node --test",
+    "demo": "npm run build && node dist/cli.js --last --home fixtures/home --cwd /home/dev/shop-api --no-color && node dist/cli.js restore --home fixtures/home --cwd /home/dev/shop-api --no-color",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "agent-secret-scan",
+  "displayName": "Secret Scan for Claude Code, Codex and Cursor",
+  "version": "0.1.0",
+  "description": "For Claude Code, Codex and Cursor users: scans settings.local.json, transcripts and MCP configs for Claude Code secrets saved in plain text (passwords, API keys, tokens) and redacts them.",
+  "author": {
+    "name": "Atul"
+  },
+  "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-secret-scan#readme",
+  "repository": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-secret-scan",
+  "license": "Apache-2.0",
+  "keywords": [
+    "claude code",
+    "secrets",
+    "secret scanning",
+    "settings.local.json",
+    "api keys",
+    "passwords",
+    "codex",
+    "cursor",
+    "mcp",
+    "security"
+  ]
+}

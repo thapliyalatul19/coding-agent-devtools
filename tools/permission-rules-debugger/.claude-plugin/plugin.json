@@ -1,0 +1,24 @@
+{
+  "name": "permission-rules-debugger",
+  "displayName": "Permission Rules Debugger",
+  "version": "0.1.0",
+  "description": "Inspect Claude Code permissions in settings.json: replay tool calls against current allow and deny rules, show matching rules, and lint the configuration.",
+  "author": {
+    "name": "Atul"
+  },
+  "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/permission-rules-debugger#readme",
+  "repository": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/permission-rules-debugger",
+  "license": "Apache-2.0",
+  "keywords": [
+    "claude code",
+    "permissions",
+    "permission prompts",
+    "settings.json",
+    "allow rules",
+    "deny rules",
+    "bash permissions",
+    "acceptEdits",
+    "agent security",
+    "developer tools"
+  ]
+}

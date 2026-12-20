@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="540" viewBox="0 0 1240 540"><rect width="100%" height="100%" rx="12" fill="#111827"/><g fill="#e5e7eb" font-family="Consolas,monospace" font-size="14"><text x="24" y="50">context-loss-check 0.1.0  session 7c1e4b52-9a0d-4f3e-8b21-5d6a0c9e1f42</text>
+<text x="24" y="75">file: fixtures\home\.claude\projects\-home-dev-shop-api\7c1e4b52-9a0d-4f3e-8b21-5d6a0c9e1f42.jsonl</text>
+<text x="24" y="100">1 unreadable line(s) skipped</text>
+<text x="24" y="125">2 subagent line(s) ignored</text>
+<text x="24" y="150">Compaction 2 of 2 · auto · 167,400 tokens before · summary 65 words · transcript-fallback</text>
+<text x="24" y="175">Possible contradiction (0)</text>
+<text x="24" y="200">Not mentioned (2)</text>
+<text x="24" y="225">  instruction: Also bump the stripe SDK to 17.4.0 and mention issue #212 in the commit message.</text>
+<text x="24" y="250">    source: u035-0000-4000-8000-000000000035, line 38, user, active</text>
+<text x="24" y="275">    summary: Next: finish the webhook changes and bump the Stripe SDK.</text>
+<text x="24" y="300">  decision: Let&#x27;s go with 30s as the max delay.</text>
+<text x="24" y="325">    source: u035-0000-4000-8000-000000000035, line 38, user, active</text>
+<text x="24" y="350">Partly kept (2)</text>
+<text x="24" y="375">  instruction: Make sure retries use exponential backoff capped at 5 attempts.</text>
+<text x="24" y="400">    source: u019-0000-4000-8000-000000000019, line 20, user, active</text>
+<text x="24" y="425">    summary: Added retry logic with exponential backoff to the webhook handler in src/webhooks/stripe.ts, reusing the existing withRetr…</text>
+<text x="24" y="450">  instruction: Read the secret from STRIPE_WEBHOOK_SECRET, never hardcode it.</text>
+<text x="24" y="475">    source: u019-0000-4000-8000-000000000019, line 20, user, active</text></g></svg>

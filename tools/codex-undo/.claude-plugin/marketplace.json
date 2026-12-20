@@ -1,0 +1,14 @@
+{
+  "name": "codex-undo",
+  "description": "Codex undo for Codex CLI and Claude Code users: local snapshots for supported hook events, including shell-command file effects while the hook is active, with one-command restore.",
+  "owner": {
+    "name": "Atul Thapliyal"
+  },
+  "plugins": [
+    {
+      "name": "codex-undo",
+      "source": "./",
+      "description": "Codex undo for Codex CLI and Claude Code users: local snapshots for supported hook events, including shell-command file effects while the hook is active, with one-command restore."
+    }
+  ]
+}

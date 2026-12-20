@@ -1,0 +1,16 @@
+too-many-skills: reading your skills and session history...
+Skills found: 34
+Tokens your skills' list costs per request (estimate from text length): about 2682
+Broken skills (Claude Code cannot read their description): 2
+Never used in the last 30 days: unknown (no usage history found)
+Tokens a safe + medium apply would save per request (estimate): about 1528
+Broken skills fixed (description quoted, backed up): 2.
+No model consent (add --yes): keyword-only router, no model calls, no download.
+Router installed: 33 skills indexed, arms: keywords.
+Your skills' list tokens per request (measured by /context, built-in skills not counted): at most 3450 -> at most 1510
+Skills listed by name only: 7
+Broken skills fixed: 2
+Router: on
+Report: <scratch>/fx/cfg\too-many-skills\reports\tune-20261219T070119Z\report.html
+Done. Start a new Claude Code session to use it.
+To put everything back: python too-many-skills.py undo

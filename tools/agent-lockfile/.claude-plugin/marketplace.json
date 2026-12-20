@@ -1,0 +1,14 @@
+{
+  "name": "agent-lockfile",
+  "description": "Review local agent extension changes with a lockfile: versions, hashes, MCP pin status and heuristic diff findings for Claude Code, Codex and Cursor.",
+  "owner": {
+    "name": "Atul Thapliyal"
+  },
+  "plugins": [
+    {
+      "name": "agent-lockfile",
+      "source": "./",
+      "description": "Review local agent extension changes with a lockfile: versions, hashes, MCP pin status and heuristic diff findings for Claude Code, Codex and Cursor."
+    }
+  ]
+}

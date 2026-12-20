@@ -1,0 +1,28 @@
+{
+  "description": "Undo for Claude Code: snapshot the project before each Bash, Edit, Write, MultiEdit, NotebookEdit or PowerShell call, and mark the start of each turn. The hook never blocks a tool and prints nothing.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/dist/cli.js\" hook --agent claude-code",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/dist/cli.js\" hook --agent claude-code",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

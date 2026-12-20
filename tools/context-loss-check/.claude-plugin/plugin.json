@@ -1,0 +1,28 @@
+{
+  "name": "context-loss-check",
+  "displayName": "Context Loss Check",
+  "version": "0.1.0",
+  "description": "Compare Claude Code /compact summaries with facts extracted from session transcripts and show what is not mentioned.",
+  "author": {
+    "name": "Atul"
+  },
+  "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/context-loss-check#readme",
+  "repository": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/context-loss-check",
+  "license": "Apache-2.0",
+  "keywords": [
+    "claude code",
+    "compaction",
+    "/compact",
+    "auto-compact",
+    "context window",
+    "context loss",
+    "memory",
+    "transcript",
+    "jsonl",
+    "session",
+    "claude.md",
+    "ai coding agent",
+    "cli",
+    "developer tools"
+  ]
+}
