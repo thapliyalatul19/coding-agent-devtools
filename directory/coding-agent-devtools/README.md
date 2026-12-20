@@ -31,4 +31,13 @@ https://github.com/thapliyalatul19/coding-agent-devtools#install
 This plugin is text only. It collects nothing, sends nothing and has no server. The tools it drives
 run on your computer; what each one reads and writes is listed in the Privacy section of that tool's page.
 
+- **Reads:** local agent settings, hook and MCP configuration files, session transcripts and project files,
+  depending on the skill. Transcripts and project files can hold personal text.
+- **Stores, on your computer only:** Undo and Diff Review keep file snapshots in a local store; Secret Scan
+  keeps backup copies of files it redacts; Agent Lockfile writes a lockfile and local text snapshots.
+- **Sends off your computer:** one skill. MCP OAuth Doctor sends unauthenticated requests to the MCP server
+  address you give it and to the sign-in metadata addresses that server names. It sends no credentials.
+  No other skill opens a network connection.
+- **Kept by the author:** nothing. There is no service and no telemetry.
+
 License: Apache-2.0. Source and issues: https://github.com/thapliyalatul19/coding-agent-devtools
