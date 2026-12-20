@@ -3,13 +3,7 @@
 
 # Context Loss Check
 
-**See what the summary forgot.** If Claude Code drops a constraint while summarizing a long chat, you correct the same mistake twice.
-
-[Install in Claude Code](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/context-loss-check/README.md#install) · [npm](https://www.npmjs.com/package/context-loss-check) · [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/context-loss-check/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/context-loss-check) · [Demo](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/context-loss-check/README.md#demo) · [Features](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/context-loss-check/README.md#how-are-verdicts-decided) · [Getting started](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/context-loss-check/README.md#what-can-i-run-locally) · [Privacy](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/context-loss-check/README.md#privacy) · [Known limits](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/context-loss-check/README.md#known-limits)
-
-[![Claude Code plugin 0.1.0](https://img.shields.io/badge/Claude%20Code%20plugin-0.1.0-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/context-loss-check/README.md#install) [![npm](https://img.shields.io/npm/v/context-loss-check?label=npm)](https://www.npmjs.com/package/context-loss-check) ![Node 22+](https://img.shields.io/badge/Node-22%2B-339933) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
-
-Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
+**Privacy:** Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
 
 **Which decisions disappeared from my Claude Code compaction summary?**
 

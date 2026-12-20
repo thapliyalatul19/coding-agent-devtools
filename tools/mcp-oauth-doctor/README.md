@@ -2,15 +2,20 @@
 [![MCP OAuth Doctor: Find where MCP sign-in breaks.](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch/mcp-oauth-doctor/banner.png)](#install)
 
 # Find where MCP sign-in breaks.
+
 **MCP OAuth Doctor** — Find the failing step in MCP OAuth discovery before you try to sign in.
 
-**Where did MCP OAuth discovery fail before sign-in?** An MCP connection fails before sign-in, and you reset credentials for what was a server configuration problem.
+### Where did MCP OAuth discovery fail before sign-in?
 
-[Install in Claude Code](#install) · [npm](https://www.npmjs.com/package/mcp-oauth-doctor) · [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/mcp-oauth-doctor/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/mcp-oauth-doctor) · [Demo](#demo) · [Features](#what-does-it-check) · [Getting started](#what-do-the-results-mean) · [Privacy](#privacy) · [Known limits](#known-limits)
+An MCP connection fails before sign-in, and you reset credentials for what was a server configuration problem.
+
+**Install:** [Claude Code](#install) · [npm](https://www.npmjs.com/package/mcp-oauth-doctor)
+
+**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/mcp-oauth-doctor/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/mcp-oauth-doctor) · [Demo](#demo) · [Features](#what-does-it-check) · [Getting started](#what-do-the-results-mean) · [Privacy](#privacy) · [Known limits](#known-limits)
 
 [![Claude Code plugin 0.1.0](https://img.shields.io/badge/Claude%20Code%20plugin-0.1.0-D97757)](#install) [![npm](https://img.shields.io/npm/v/mcp-oauth-doctor?label=npm)](https://www.npmjs.com/package/mcp-oauth-doctor) ![Node 22+](https://img.shields.io/badge/Node-22%2B-339933) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
 
-Contacts only the server you name · Does not sign in or read saved credentials · No telemetry · Nothing sent to us · Open source
+**Privacy:** Contacts only the server you name · Does not sign in or read saved credentials · No telemetry · Nothing sent to us · Open source
 
 > The tool sends unauthenticated requests to the server and discovery endpoints. It does not sign in.
 

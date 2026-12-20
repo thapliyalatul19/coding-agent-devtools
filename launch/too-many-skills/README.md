@@ -3,13 +3,7 @@
 
 # Too Many Skills
 
-**Find the skills Claude Code can’t read.** When Claude Code cannot read a skill description, you rewrite prompts that were never the problem.
-
-[Install in Claude Code](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/too-many-skills/README.md#install) · [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/too-many-skills/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/too-many-skills) · [Demo](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/too-many-skills/README.md#demo) · [Features](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/too-many-skills/README.md#what-each-choice-changes) · [Getting started](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/too-many-skills/README.md#use-it-one-command-then-answer-a-menu) · [Privacy](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/too-many-skills/README.md#privacy) · [Known limits](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/too-many-skills/README.md#known-limits)
-
-[![Claude Code plugin 0.2.2](https://img.shields.io/badge/Claude%20Code%20plugin-0.2.2-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/too-many-skills/README.md#install) ![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
-
-No telemetry · Nothing sent to us · The model download and Claude calls are optional and asked first · Open source
+**Privacy:** No telemetry · Nothing sent to us · The model download and Claude calls are optional and asked first · Open source
 
 **Which skill descriptions can’t Claude Code read?**
 

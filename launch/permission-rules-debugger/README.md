@@ -3,13 +3,7 @@
 
 # Permission Rules Debugger
 
-**See which permission rule decided.** Claude Code asked, blocked or allowed a command, and you can’t tell which rule did it.
-
-[Install in Claude Code](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/permission-rules-debugger/README.md#install) · [npm](https://www.npmjs.com/package/permission-rules-debugger) · [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/permission-rules-debugger/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/permission-rules-debugger) · [Demo](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/permission-rules-debugger/README.md#demo) · [Features](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/permission-rules-debugger/README.md#what-do-the-results-mean) · [Getting started](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/permission-rules-debugger/README.md#what-can-i-run) · [Privacy](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/permission-rules-debugger/README.md#privacy) · [Known limits](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/permission-rules-debugger/README.md#known-limits)
-
-[![Claude Code plugin 0.1.0](https://img.shields.io/badge/Claude%20Code%20plugin-0.1.0-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/permission-rules-debugger/README.md#install) [![npm](https://img.shields.io/npm/v/permission-rules-debugger?label=npm)](https://www.npmjs.com/package/permission-rules-debugger) ![Node 22+](https://img.shields.io/badge/Node-22%2B-339933) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
-
-Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
+**Privacy:** Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
 
 **Why would Claude Code ask for permission under my current rules?**
 

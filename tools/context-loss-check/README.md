@@ -2,15 +2,20 @@
 [![Context Loss Check: See what the summary forgot.](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch/context-loss-check/banner.png)](#install)
 
 # See what the summary forgot.
+
 **Context Loss Check** — Compare a Claude Code summary with the original chat and preview missing instructions to paste back.
 
-**Which decisions disappeared from my Claude Code compaction summary?** If Claude Code drops a constraint while summarizing a long chat, you correct the same mistake twice.
+### Which decisions disappeared from my Claude Code compaction summary?
 
-[Install in Claude Code](#install) · [npm](https://www.npmjs.com/package/context-loss-check) · [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/context-loss-check/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/context-loss-check) · [Demo](#demo) · [Features](#how-are-verdicts-decided) · [Getting started](#what-can-i-run-locally) · [Privacy](#privacy) · [Known limits](#known-limits)
+If Claude Code drops a constraint while summarizing a long chat, you correct the same mistake twice.
+
+**Install:** [Claude Code](#install) · [npm](https://www.npmjs.com/package/context-loss-check)
+
+**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/context-loss-check/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/context-loss-check) · [Demo](#demo) · [Features](#how-are-verdicts-decided) · [Getting started](#what-can-i-run-locally) · [Privacy](#privacy) · [Known limits](#known-limits)
 
 [![Claude Code plugin 0.1.0](https://img.shields.io/badge/Claude%20Code%20plugin-0.1.0-D97757)](#install) [![npm](https://img.shields.io/npm/v/context-loss-check?label=npm)](https://www.npmjs.com/package/context-loss-check) ![Node 22+](https://img.shields.io/badge/Node-22%2B-339933) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
 
-Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
+**Privacy:** Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
 
 > The check is manual. It does not restore context automatically. Check the source messages and paste back only the instructions that still apply.
 

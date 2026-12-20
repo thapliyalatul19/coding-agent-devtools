@@ -2,15 +2,20 @@
 [![Agent Lockfile: See what changed in your agent’s setup.](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch/agent-lockfile/banner.png)](#install)
 
 # See what changed in your agent’s setup.
+
 **Agent Lockfile** — Compare plugins, skills and MCP servers with your last reviewed configuration.
 
-**Which plugins, skills and MCP servers changed since my last review?** A skill can pick up a new script without a version change. Reviewing versions alone misses it.
+### Which plugins, skills and MCP servers changed since my last review?
 
-[Install in Claude Code](#install) · [npm](https://www.npmjs.com/package/agent-lockfile) · [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/agent-lockfile/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-lockfile) · [Demo](#demo) · [Features](#what-does-the-policy-check) · [Getting started](#how-do-i-record-and-review-an-update) · [Privacy](#privacy) · [Known limits](#known-limits)
+A skill can pick up a new script without a version change. Reviewing versions alone misses it.
+
+**Install:** [Claude Code](#install) · [npm](https://www.npmjs.com/package/agent-lockfile)
+
+**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/agent-lockfile/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-lockfile) · [Demo](#demo) · [Features](#what-does-the-policy-check) · [Getting started](#how-do-i-record-and-review-an-update) · [Privacy](#privacy) · [Known limits](#known-limits)
 
 [![Claude Code plugin 0.1.0](https://img.shields.io/badge/Claude%20Code%20plugin-0.1.0-D97757)](#install) [![npm](https://img.shields.io/npm/v/agent-lockfile?label=npm)](https://www.npmjs.com/package/agent-lockfile) ![Node 22+](https://img.shields.io/badge/Node-22%2B-339933) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
 
-Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
+**Privacy:** Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
 
 > Review the diff before accepting an update. A matching lockfile alone cannot establish that a plugin or server is trustworthy.
 

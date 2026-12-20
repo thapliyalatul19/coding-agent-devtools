@@ -3,13 +3,7 @@
 
 # Codex Undo
 
-**Undo what the agent just did.** Codex changed several files before your next commit. Which edits do you reverse?
-
-[Install in Claude Code](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/codex-undo/README.md#install) · [npm](https://www.npmjs.com/package/codex-undo) · [Use it with Codex](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/codex-undo/README.md#use-it-with-codex) · [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/codex-undo/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/codex-undo) · [Demo](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/codex-undo/README.md#demo) · [Features](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/codex-undo/README.md#what-can-i-run) · [Getting started](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/codex-undo/README.md#use-it-with-codex) · [Privacy](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/codex-undo/README.md#privacy) · [Known limits](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/codex-undo/README.md#known-limits)
-
-[![Claude Code plugin 0.1.0](https://img.shields.io/badge/Claude%20Code%20plugin-0.1.0-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/codex-undo/README.md#install) [![npm](https://img.shields.io/npm/v/codex-undo?label=npm)](https://www.npmjs.com/package/codex-undo) ![Node 22+](https://img.shields.io/badge/Node-22%2B-339933) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
-
-Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
+**Privacy:** Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
 
 **How do I preview and undo Codex file changes?**
 

@@ -2,15 +2,20 @@
 [![Agent Diff Review: Keep one edit. Undo the other.](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch/agent-diff-review/banner.png)](#install)
 
 # Keep one edit. Undo the other.
+
 **Agent Diff Review** — Review changes in VS Code and keep or undo individual edits, or inspect the diff in Claude Code.
 
-**How do I keep one edit and undo another in VS Code?** When an agent edits a file you’re working on, rolling back the whole file erases your own changes.
+### How do I keep one edit and undo another in VS Code?
 
-[Install in Claude Code](#install) · [npm](https://www.npmjs.com/package/agent-diff-review) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=thapliyalatul19.agent-diff-review) · [Cursor (Open VSX)](https://open-vsx.org/extension/thapliyalatul19/agent-diff-review) · [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/agent-diff-review/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-diff-review) · [Demo](#demo) · [Features](#how-do-i-keep-or-undo-terminal-agent-edits-in-vs-code) · [Getting started](#how-do-i-start) · [Privacy](#privacy) · [Known limits](#known-limits)
+When an agent edits a file you’re working on, rolling back the whole file erases your own changes.
+
+**Install:** [Claude Code](#install) · [npm](https://www.npmjs.com/package/agent-diff-review) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=thapliyalatul19.agent-diff-review) · [Cursor (Open VSX)](https://open-vsx.org/extension/thapliyalatul19/agent-diff-review)
+
+**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/agent-diff-review/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-diff-review) · [Demo](#demo) · [Features](#how-do-i-keep-or-undo-terminal-agent-edits-in-vs-code) · [Getting started](#how-do-i-start) · [Privacy](#privacy) · [Known limits](#known-limits)
 
 [![Claude Code plugin 0.1.0](https://img.shields.io/badge/Claude%20Code%20plugin-0.1.0-D97757)](#install) [![npm](https://img.shields.io/npm/v/agent-diff-review?label=npm)](https://www.npmjs.com/package/agent-diff-review) [![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/thapliyalatul19.agent-diff-review?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=thapliyalatul19.agent-diff-review) [![Open VSX](https://img.shields.io/open-vsx/v/thapliyalatul19/agent-diff-review?label=Open%20VSX)](https://open-vsx.org/extension/thapliyalatul19/agent-diff-review) ![Node 22+](https://img.shields.io/badge/Node-22%2B-339933) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
 
-Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
+**Privacy:** Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
 
 > Keep and Undo are VS Code controls. Enable **Diff Editor: Code Lens** to see them above each change. The Claude Code plugin shows the diff in chat.
 

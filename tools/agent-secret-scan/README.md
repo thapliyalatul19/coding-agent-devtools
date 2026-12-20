@@ -2,15 +2,20 @@
 [![Agent Secret Scan: Catch secrets before they leak.](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch/agent-secret-scan/banner.png)](#install)
 
 # Catch secrets before they leak.
+
 **Agent Secret Scan** — Find API keys, passwords and tokens saved in your coding agent's files, and preview fixes before you commit or share them.
 
-**Did Claude Code or Codex save my password or API key?** Your coding agent saves the commands you approve. Some contain passwords and API keys.
+### Did Claude Code or Codex save my password or API key?
 
-[Install in Claude Code](#install) · [npm](https://www.npmjs.com/package/agent-secret-scan) · [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/agent-secret-scan/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-secret-scan) · [Demo](#demo) · [Features](#what-it-detects) · [Getting started](#quick-start) · [Privacy](#privacy) · [Known limits](#known-limits)
+Your coding agent saves the commands you approve. Some contain passwords and API keys.
+
+**Install:** [Claude Code](#install) · [npm](https://www.npmjs.com/package/agent-secret-scan)
+
+**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/agent-secret-scan/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-secret-scan) · [Demo](#demo) · [Features](#what-it-detects) · [Getting started](#quick-start) · [Privacy](#privacy) · [Known limits](#known-limits)
 
 [![Claude Code plugin 0.1.0](https://img.shields.io/badge/Claude%20Code%20plugin-0.1.0-D97757)](#install) [![npm](https://img.shields.io/npm/v/agent-secret-scan?label=npm)](https://www.npmjs.com/package/agent-secret-scan) ![Node 22+](https://img.shields.io/badge/Node-22%2B-339933) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
 
-Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
+**Privacy:** Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
 
 > Local cleanup cannot revoke a key. If a real credential was exposed, revoke and replace it with the provider. Recovery copies can still contain the original.
 

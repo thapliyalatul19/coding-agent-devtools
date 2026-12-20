@@ -2,15 +2,20 @@
 [![Agent Hooks Test: Why didn’t my hook fire?](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch/agent-hooks-test/banner.png)](#install)
 
 # Why didn’t my hook fire?
+
 **Agent Hooks Test** — See why a hook missed an event and test its matcher without running the script.
 
-**Why didn’t my Claude Code hook fire?** One wrong letter in a hook matcher leaves commands unchecked, and nothing tells you.
+### Why didn’t my Claude Code hook fire?
 
-[Install in Claude Code](#install) · [npm](https://www.npmjs.com/package/agent-hooks-test) · [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/agent-hooks-test/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-hooks-test) · [Demo](#demo) · [Features](#what-it-checks) · [Getting started](#quick-start) · [Privacy](#privacy) · [Known limits](#known-limits)
+One wrong letter in a hook matcher leaves commands unchecked, and nothing tells you.
+
+**Install:** [Claude Code](#install) · [npm](https://www.npmjs.com/package/agent-hooks-test)
+
+**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/agent-hooks-test/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-hooks-test) · [Demo](#demo) · [Features](#what-it-checks) · [Getting started](#quick-start) · [Privacy](#privacy) · [Known limits](#known-limits)
 
 [![Claude Code plugin 0.1.0](https://img.shields.io/badge/Claude%20Code%20plugin-0.1.0-D97757)](#install) [![npm](https://img.shields.io/npm/v/agent-hooks-test?label=npm)](https://www.npmjs.com/package/agent-hooks-test) ![Node 22+](https://img.shields.io/badge/Node-22%2B-339933) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
 
-Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
+**Privacy:** Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
 
 > A matcher check predicts which hooks apply. Only run a hook script after reviewing what it will execute.
 

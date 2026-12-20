@@ -2,15 +2,20 @@
 [![Codex Undo: Undo what the agent just did.](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch/codex-undo/banner.png)](#install)
 
 # Undo what the agent just did.
+
 **Codex Undo** — Preview which project files would change before restoring a local snapshot.
 
-**How do I preview and undo Codex file changes?** Codex changed several files before your next commit. Which edits do you reverse?
+### How do I preview and undo Codex file changes?
 
-[Install in Claude Code](#install) · [npm](https://www.npmjs.com/package/codex-undo) · [Use it with Codex](#use-it-with-codex) · [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/codex-undo/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/codex-undo) · [Demo](#demo) · [Features](#what-can-i-run) · [Getting started](#use-it-with-codex) · [Privacy](#privacy) · [Known limits](#known-limits)
+Codex changed several files before your next commit. Which edits do you reverse?
+
+**Install:** [Claude Code](#install) · [npm](https://www.npmjs.com/package/codex-undo) · [Use it with Codex](#use-it-with-codex)
+
+**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/codex-undo/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/codex-undo) · [Demo](#demo) · [Features](#what-can-i-run) · [Getting started](#use-it-with-codex) · [Privacy](#privacy) · [Known limits](#known-limits)
 
 [![Claude Code plugin 0.1.0](https://img.shields.io/badge/Claude%20Code%20plugin-0.1.0-D97757)](#install) [![npm](https://img.shields.io/npm/v/codex-undo?label=npm)](https://www.npmjs.com/package/codex-undo) ![Node 22+](https://img.shields.io/badge/Node-22%2B-339933) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
 
-Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
+**Privacy:** Runs on your machine · No account · No telemetry · Nothing uploaded · Open source
 
 > Undo can overwrite your own later edits. Review the file list and copy anything you want to keep before confirming.
 
