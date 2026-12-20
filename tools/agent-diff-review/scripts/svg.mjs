@@ -17,7 +17,6 @@ process.stdin.on('end', () => {
   o.push(`<rect width="${W}" height="${H}" rx="8" fill="#1e1e1e"/>`);
   // Title bar
   o.push(`<rect width="${W}" height="${top}" rx="8" fill="#323233"/><rect y="20" width="${W}" height="14" fill="#323233"/>`);
-  o.push(`<circle cx="18" cy="17" r="6" fill="#ff5f56"/><circle cx="38" cy="17" r="6" fill="#ffbd2e"/><circle cx="58" cy="17" r="6" fill="#27c93f"/>`);
   text(W / 2, 22, 'shop-app — Visual Studio Code', `fill="#cccccc" font-family="${sans}" font-size="12" text-anchor="middle"`);
   // Mock-up label
   o.push(`<rect x="${W - 238}" y="7" width="226" height="20" rx="10" fill="#b34700"/>`);

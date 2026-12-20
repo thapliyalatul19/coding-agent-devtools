@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-label="Mock-up of the Agent Changes view and a diff with Keep and Undo" xmlns:c2pa="http://c2pa.org/manifest">
 <rect width="1120" height="560" rx="8" fill="#1e1e1e"/>
 <rect width="1120" height="34" rx="8" fill="#323233"/><rect y="20" width="1120" height="14" fill="#323233"/>
-<circle cx="18" cy="17" r="6" fill="#ff5f56"/><circle cx="38" cy="17" r="6" fill="#ffbd2e"/><circle cx="58" cy="17" r="6" fill="#27c93f"/>
 <text x="560" y="22" fill="#cccccc" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">shop-app — Visual Studio Code</text>
 <rect x="882" y="7" width="226" height="20" rx="10" fill="#b34700"/>
 <text x="995" y="21" fill="#ffffff" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">MOCK-UP, not a screenshot</text>

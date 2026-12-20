@@ -14,7 +14,6 @@ process.stdin.on('end', () => {
   const out = [];
   out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="agent-hooks-test terminal demo">`);
   out.push(`<rect width="${width}" height="${height}" rx="8" fill="#16181d"/>`);
-  out.push(`<circle cx="18" cy="16" r="6" fill="#ff5f56"/><circle cx="38" cy="16" r="6" fill="#ffbd2e"/><circle cx="58" cy="16" r="6" fill="#27c93f"/>`);
   out.push(`<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" xml:space="preserve">`);
   lines.forEach((line, i) => {
     const y = top + i * lineH;
