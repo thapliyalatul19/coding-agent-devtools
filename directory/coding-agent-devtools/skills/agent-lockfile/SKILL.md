@@ -1,6 +1,6 @@
 ---
 name: agent-lockfile
-description: Review which Claude Code, Codex or Cursor skills, plugins and MCP servers changed since the last review. Use when the user asks what changed in their agent setup, whether an updated skill or MCP server is safe to accept, or wants a lockfile of agent extensions with versions and hashes.
+description: "Review which Claude Code, Codex or Cursor skills, plugins and MCP servers changed since the last review. Use when the user asks what changed in their agent setup, whether an updated skill or MCP server is safe to accept, or wants a lockfile of agent extensions with versions and hashes."
 ---
 
 # Agent Lockfile

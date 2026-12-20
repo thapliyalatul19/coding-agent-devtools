@@ -1,6 +1,6 @@
 ---
 name: codex-undo
-description: Undo the file changes from the last agent turn, shell-command changes included, from local snapshots and after the user confirms. Use when the user asks to undo, roll back or restore what Codex or Claude Code just changed, or to list or compare snapshots.
+description: "Undo the file changes from the last agent turn, shell-command changes included, from local snapshots and after the user confirms. Use when the user asks to undo, roll back or restore what Codex or Claude Code just changed, or to list or compare snapshots."
 ---
 
 # Undo

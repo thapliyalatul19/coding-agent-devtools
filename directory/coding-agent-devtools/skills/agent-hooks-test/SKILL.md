@@ -1,6 +1,6 @@
 ---
 name: agent-hooks-test
-description: Find out why a Claude Code or Codex hook does not fire: list every hook, lint them and, only if asked, run them against sample events. Use when the user says a hook is not running, never triggers, or wants to test a hook before relying on it.
+description: "Find out why a Claude Code or Codex hook does not fire: list every hook, lint them and, only if asked, run them against sample events. Use when the user says a hook is not running, never triggers, or wants to test a hook before relying on it."
 ---
 
 # Hook Tester

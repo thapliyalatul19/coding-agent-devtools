@@ -1,6 +1,6 @@
 ---
 name: agent-diff-review
-description: Show what a terminal agent changed since a baseline snapshot so the user can keep or undo each file. Use when the user asks to review the changes an agent made, wants a per-file comparison, or wants to start a baseline before a risky task.
+description: "Show what a terminal agent changed since a baseline snapshot so the user can keep or undo each file. Use when the user asks to review the changes an agent made, wants a per-file comparison, or wants to start a baseline before a risky task."
 ---
 
 # Diff Review

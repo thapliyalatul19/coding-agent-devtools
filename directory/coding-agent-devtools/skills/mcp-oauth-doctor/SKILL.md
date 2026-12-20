@@ -1,6 +1,6 @@
 ---
 name: mcp-oauth-doctor
-description: Diagnose why an MCP server sign-in fails by checking its public OAuth discovery and metadata, without signing in. Use when the user cannot connect or authorize a remote MCP server, sees an OAuth error, or is building an MCP server and wants its auth setup checked.
+description: "Diagnose why an MCP server sign-in fails by checking its public OAuth discovery and metadata, without signing in. Use when the user cannot connect or authorize a remote MCP server, sees an OAuth error, or is building an MCP server and wants its auth setup checked."
 ---
 
 # MCP OAuth Doctor

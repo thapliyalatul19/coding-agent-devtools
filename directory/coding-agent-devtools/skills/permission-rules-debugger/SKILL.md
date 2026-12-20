@@ -1,6 +1,6 @@
 ---
 name: permission-rules-debugger
-description: Explain why Claude Code asked for permission or refused a tool call by replaying it against the current allow and deny rules in settings.json. Use when the user asks why they were prompted, why a rule did not match, or wants their permission rules linted.
+description: "Explain why Claude Code asked for permission or refused a tool call by replaying it against the current allow and deny rules in settings.json. Use when the user asks why they were prompted, why a rule did not match, or wants their permission rules linted."
 ---
 
 # Permission Rules Debugger

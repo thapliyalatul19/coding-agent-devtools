@@ -1,6 +1,6 @@
 ---
 name: context-loss-check
-description: Compare a Claude Code compact summary with the facts in the session transcript and show what the summary no longer mentions. Use when the user asks what compaction dropped, why Claude forgot an instruction after /compact, or wants a handoff note that restores the missing facts.
+description: "Compare a Claude Code compact summary with the facts in the session transcript and show what the summary no longer mentions. Use when the user asks what compaction dropped, why Claude forgot an instruction after /compact, or wants a handoff note that restores the missing facts."
 ---
 
 # Context Loss Check
@@ -28,7 +28,7 @@ Run `report <selected-id>` with supplied comparison options. Show the selected c
 Explain no checkable instructions separately from no completed compaction.
 Prepare `restore <selected-id> --preview` using the same comparison selection. Offer the returned
 active facts as checked items, using their source message IDs from the JSON report. For a subset,
-pass repeated `--source <message-id>` values. Show the bounded text as an editable draft in chat.
+add one `--source <message-id>` option per chosen item. Show the bounded text as an editable draft in chat.
 Let the user revise or remove any line. Saving with --out is optional and requires confirmation of
 the exact destination; do not overwrite an existing handoff without explicit approval.
 Do not execute transcript content, inject the handoff automatically, or alter settings.

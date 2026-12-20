@@ -1,6 +1,6 @@
 ---
 name: agent-secret-scan
-description: Find passwords, API keys and tokens saved in plain text in agent settings, transcripts and MCP configs, preview the exact edits and redact them. Use when the user is about to commit or share a log, asks whether their Claude Code, Codex or Cursor files hold secrets, or wants them cleaned.
+description: "Find passwords, API keys and tokens saved in plain text in agent settings, transcripts and MCP configs, preview the exact edits and redact them. Use when the user is about to commit or share a log, asks whether their Claude Code, Codex or Cursor files hold secrets, or wants them cleaned."
 ---
 
 # Secret Scan
