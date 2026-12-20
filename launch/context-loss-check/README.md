@@ -23,17 +23,17 @@ If Claude Code drops a constraint while summarizing a long chat, you may have to
 
 The current chat has no recorded compaction. The user switches to a sample payments chat and runs a manual check. The handoff preview lists two active facts with their source messages. Nothing is written to disk.
 
-[![Context Loss Check · Switch chats and preview a handoff](../../launch-media/context-loss-check/plugin/walkthrough.gif)](../../launch-media/context-loss-check/plugin/wide.mp4)
+[![Context Loss Check · Switch chats and preview a handoff](../../launch-media/context-loss-check/plugin/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/context-loss-check/plugin/wide.mp4)
 
-[Claude Code plugin video · 34.1 s](../../launch-media/context-loss-check/plugin/wide.mp4) · [Timestamped transcript](../../launch-media/context-loss-check/plugin/transcript.md) · Sample data
+[Claude Code plugin video · 34.1 s](https://extensions.flowmarshal.ai/launch-media/context-loss-check/plugin/wide.mp4) · [Timestamped transcript](../../launch-media/context-loss-check/plugin/transcript.md) · Sample data
 
 **Jump to a moment**
 
-- [0:00](../../launch-media/context-loss-check/plugin/wide.mp4#t=0) — Run the command
-- [0:06.5](../../launch-media/context-loss-check/plugin/wide.mp4#t=6.5) — Privacy notice and chat menu
-- [0:14.1](../../launch-media/context-loss-check/plugin/wide.mp4#t=14.1) — Switch to another chat
-- [0:21.05](../../launch-media/context-loss-check/plugin/wide.mp4#t=21.05) — A chat is chosen
-- [0:26.2](../../launch-media/context-loss-check/plugin/wide.mp4#t=26.2) — Restore draft, preview only
+- [0:00](https://extensions.flowmarshal.ai/launch-media/context-loss-check/plugin/wide.mp4#t=0) — Run the command
+- [0:06.5](https://extensions.flowmarshal.ai/launch-media/context-loss-check/plugin/wide.mp4#t=6.5) — Privacy notice and chat menu
+- [0:14.1](https://extensions.flowmarshal.ai/launch-media/context-loss-check/plugin/wide.mp4#t=14.1) — Switch to another chat
+- [0:21.05](https://extensions.flowmarshal.ai/launch-media/context-loss-check/plugin/wide.mp4#t=21.05) — A chat is chosen
+- [0:26.2](https://extensions.flowmarshal.ai/launch-media/context-loss-check/plugin/wide.mp4#t=26.2) — Restore draft, preview only
 
 <details>
 <summary>Claude Code plugin screenshots</summary>
@@ -83,7 +83,7 @@ npx context-loss-check@0.1.0 list
 
 ### Command-line walkthrough
 
-[Optional CLI example · 29.7 s](../../launch-media/context-loss-check/wide.mp4) · [Transcript](../../launch-media/context-loss-check/transcript.md)
+[Optional CLI example · 29.7 s](https://extensions.flowmarshal.ai/launch-media/context-loss-check/wide.mp4) · [Transcript](../../launch-media/context-loss-check/transcript.md)
 
 ## Privacy
 

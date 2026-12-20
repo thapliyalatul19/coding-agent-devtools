@@ -23,9 +23,9 @@ When your team updates an agent, a skill can pick up a new script without a vers
 
 The inventory lists 16 items and three unpinned MCP servers. A later review flags a new server and changes to the release-notes skill. The example accepts the skill separately. A second run with --no-snapshot saves no new text copies.
 
-[![Agent Lockfile · Review a changed release-notes skill](../../launch-media/agent-lockfile/walkthrough.gif)](../../launch-media/agent-lockfile/wide.mp4)
+[![Agent Lockfile · Review a changed release-notes skill](../../launch-media/agent-lockfile/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/agent-lockfile/wide.mp4)
 
-[Command-line video · 39.3 s](../../launch-media/agent-lockfile/wide.mp4) · [Timestamped transcript](../../launch-media/agent-lockfile/transcript.md) · Sample data
+[Command-line video · 39.3 s](https://extensions.flowmarshal.ai/launch-media/agent-lockfile/wide.mp4) · [Timestamped transcript](../../launch-media/agent-lockfile/transcript.md) · Sample data
 
 <details>
 <summary>Command-line screenshots</summary>

@@ -52,9 +52,9 @@ Details, options and first run: [Install from the pack](#install-from-the-pack).
 
 The dry run shows which file would be removed and which would be restored. After undoing the changes, the user brings the edits back with Redo.
 
-[![Preview what happens to a later hand edit · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/codex-undo/walkthrough.gif)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/codex-undo/wide.mp4)
+[![Preview what happens to a later hand edit · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/codex-undo/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/codex-undo/wide.mp4)
 
-*Command line · Sample data* · [Watch 41.3 s](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/codex-undo/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/codex-undo/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/codex-undo/poster.png) · [Vertical video](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/codex-undo/vertical.mp4)
+*Command line · Sample data* · [Watch 41.3 s](https://extensions.flowmarshal.ai/launch-media/codex-undo/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/codex-undo/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/codex-undo/poster.png) · [Vertical video](https://extensions.flowmarshal.ai/launch-media/codex-undo/vertical.mp4)
 
 <details>
 <summary>View 2 screenshots at full size</summary>

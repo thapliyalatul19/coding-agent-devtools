@@ -25,18 +25,18 @@ Two edits appear in example.txt. Keep leaves the widget count at six. Undo resto
 
 **VS Code setup** Turn on Diff Editor: Code Lens (`diffEditor.codeLens`) for Keep and Undo above each change in the side-by-side view.
 
-[![Keep the quantity change and undo the page number](../../launch-media/agent-diff-review/editor/walkthrough.gif)](../../launch-media/agent-diff-review/editor/wide.mp4)
+[![Keep the quantity change and undo the page number](../../launch-media/agent-diff-review/editor/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/editor/wide.mp4)
 
-[VS Code video · 29.8 s](../../launch-media/agent-diff-review/editor/wide.mp4) · [Transcript](../../launch-media/agent-diff-review/editor/transcript.md) · Sample data
+[VS Code video · 29.8 s](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/editor/wide.mp4) · [Transcript](../../launch-media/agent-diff-review/editor/transcript.md) · Sample data
 
 **Jump to a moment**
 
-- [0:00](../../launch-media/agent-diff-review/editor/wide.mp4#t=0) — Start a baseline
-- [0:08.6](../../launch-media/agent-diff-review/editor/wide.mp4#t=8.6) — The agent edits a file
-- [0:09.9](../../launch-media/agent-diff-review/editor/wide.mp4#t=9.9) — Two separate changes to review
-- [0:16](../../launch-media/agent-diff-review/editor/wide.mp4#t=16) — Keep the first change
-- [0:21.5](../../launch-media/agent-diff-review/editor/wide.mp4#t=21.5) — Undo the second change
-- [0:25](../../launch-media/agent-diff-review/editor/wide.mp4#t=25) — Undo File on a new file asks first
+- [0:00](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/editor/wide.mp4#t=0) — Start a baseline
+- [0:08.6](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/editor/wide.mp4#t=8.6) — The agent edits a file
+- [0:09.9](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/editor/wide.mp4#t=9.9) — Two separate changes to review
+- [0:16](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/editor/wide.mp4#t=16) — Keep the first change
+- [0:21.5](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/editor/wide.mp4#t=21.5) — Undo the second change
+- [0:25](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/editor/wide.mp4#t=25) — Undo File on a new file asks first
 
 [Agent Changes list](../../launch-media/agent-diff-review/editor/primary.png) · [Per-change controls](../../launch-media/agent-diff-review/editor/secondary.png)
 
@@ -95,18 +95,18 @@ npx agent-diff-review@0.1.0 status
 
 The plugin saves a baseline for two files. Claude changes the rate in notes.txt from 10 percent to 12 percent. The next review reuses baseline 1 and shows one line removed and one added. The diff cannot identify the author.
 
-[![Agent Diff Review · A one-line change in notes.txt](../../launch-media/agent-diff-review/plugin/walkthrough.gif)](../../launch-media/agent-diff-review/plugin/wide.mp4)
+[![Agent Diff Review · A one-line change in notes.txt](../../launch-media/agent-diff-review/plugin/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/plugin/wide.mp4)
 
-[Claude Code plugin video · 32.6 s](../../launch-media/agent-diff-review/plugin/wide.mp4) · [Timestamped transcript](../../launch-media/agent-diff-review/plugin/transcript.md) · Sample data
+[Claude Code plugin video · 32.6 s](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/plugin/wide.mp4) · [Timestamped transcript](../../launch-media/agent-diff-review/plugin/transcript.md) · Sample data
 
 **Jump to a moment**
 
-- [0:00](../../launch-media/agent-diff-review/plugin/wide.mp4#t=0) — Run the review command
-- [0:05.5](../../launch-media/agent-diff-review/plugin/wide.mp4#t=5.5) — No baseline yet
-- [0:10.4](../../launch-media/agent-diff-review/plugin/wide.mp4#t=10.4) — Start baseline chosen
-- [0:12.75](../../launch-media/agent-diff-review/plugin/wide.mp4#t=12.75) — Change a file
-- [0:19.75](../../launch-media/agent-diff-review/plugin/wide.mp4#t=19.75) — Review again
-- [0:25.1](../../launch-media/agent-diff-review/plugin/wide.mp4#t=25.1) — What changed since the baseline
+- [0:00](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/plugin/wide.mp4#t=0) — Run the review command
+- [0:05.5](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/plugin/wide.mp4#t=5.5) — No baseline yet
+- [0:10.4](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/plugin/wide.mp4#t=10.4) — Start baseline chosen
+- [0:12.75](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/plugin/wide.mp4#t=12.75) — Change a file
+- [0:19.75](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/plugin/wide.mp4#t=19.75) — Review again
+- [0:25.1](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/plugin/wide.mp4#t=25.1) — What changed since the baseline
 
 <details>
 <summary>Claude Code plugin screenshots</summary>

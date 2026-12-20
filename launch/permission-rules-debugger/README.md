@@ -23,9 +23,9 @@ When Claude Code interrupts you for permission, guessing at a fix can give the n
 
 The sample history marks a force push as previously rejected. The past decision for git status is unknown. Replay predicts what today’s rules would do. The example inspects a deny rule and an ask rule without running the commands or changing permissions.
 
-[![Permission Rules Debugger · A rejected push and an unknown decision](../../launch-media/permission-rules-debugger/walkthrough.gif)](../../launch-media/permission-rules-debugger/wide.mp4)
+[![Permission Rules Debugger · A rejected push and an unknown decision](../../launch-media/permission-rules-debugger/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/permission-rules-debugger/wide.mp4)
 
-[Command-line video · 27.1 s](../../launch-media/permission-rules-debugger/wide.mp4) · [Timestamped transcript](../../launch-media/permission-rules-debugger/transcript.md) · Sample data
+[Command-line video · 27.1 s](https://extensions.flowmarshal.ai/launch-media/permission-rules-debugger/wide.mp4) · [Timestamped transcript](../../launch-media/permission-rules-debugger/transcript.md) · Sample data
 
 <details>
 <summary>Command-line screenshots</summary>

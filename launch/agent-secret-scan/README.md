@@ -23,9 +23,9 @@ When you share a debug log with a teammate, a saved command can expose a credent
 
 The scan finds the same sample token in a saved rule and an MCP setting. The preview proposes one edit. With backups on, Agent Secret Scan fixes the rule. A rescan of the same files flags the MCP setting and counts one skipped backup separately.
 
-[![Agent Secret Scan · One token, two locations](../../launch-media/agent-secret-scan/walkthrough.gif)](../../launch-media/agent-secret-scan/wide.mp4)
+[![Agent Secret Scan · One token, two locations](../../launch-media/agent-secret-scan/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/agent-secret-scan/wide.mp4)
 
-[Command-line video · 35.9 s](../../launch-media/agent-secret-scan/wide.mp4) · [Timestamped transcript](../../launch-media/agent-secret-scan/transcript.md) · Sample data
+[Command-line video · 35.9 s](https://extensions.flowmarshal.ai/launch-media/agent-secret-scan/wide.mp4) · [Timestamped transcript](../../launch-media/agent-secret-scan/transcript.md) · Sample data
 
 <details>
 <summary>Command-line screenshots</summary>

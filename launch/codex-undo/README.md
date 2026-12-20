@@ -23,9 +23,9 @@ When Codex changes several files before your next commit, sorting out which edit
 
 After a snapshot, a manual edit changes example.txt and adds new.txt. The preview would restore the first file and remove the second. Cancelling leaves both files unchanged. The demo then applies Undo and uses Redo to bring back the hand-edited state.
 
-[![Codex Undo · What happens to a later hand edit?](../../launch-media/codex-undo/walkthrough.gif)](../../launch-media/codex-undo/wide.mp4)
+[![Codex Undo · What happens to a later hand edit?](../../launch-media/codex-undo/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/codex-undo/wide.mp4)
 
-[Command-line video · 41.3 s](../../launch-media/codex-undo/wide.mp4) · [Timestamped transcript](../../launch-media/codex-undo/transcript.md) · Sample data
+[Command-line video · 41.3 s](https://extensions.flowmarshal.ai/launch-media/codex-undo/wide.mp4) · [Timestamped transcript](../../launch-media/codex-undo/transcript.md) · Sample data
 
 <details>
 <summary>Command-line screenshots</summary>

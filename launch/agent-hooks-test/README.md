@@ -23,9 +23,9 @@ If you rely on a hook to check shell commands, a single letter in the matcher ca
 
 The matcher uses lowercase bash. The read-only check predicts that changing it to Bash would match the event. The dry run leaves the marker file absent. After the spelling fix, an explicit test runs the harmless script and creates the file.
 
-[![Agent Hooks Test · Why lowercase bash misses Bash](../../launch-media/agent-hooks-test/walkthrough.gif)](../../launch-media/agent-hooks-test/wide.mp4)
+[![Agent Hooks Test · Why lowercase bash misses Bash](../../launch-media/agent-hooks-test/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/agent-hooks-test/wide.mp4)
 
-[Command-line video · 27.7 s](../../launch-media/agent-hooks-test/wide.mp4) · [Timestamped transcript](../../launch-media/agent-hooks-test/transcript.md) · Sample data
+[Command-line video · 27.7 s](https://extensions.flowmarshal.ai/launch-media/agent-hooks-test/wide.mp4) · [Timestamped transcript](../../launch-media/agent-hooks-test/transcript.md) · Sample data
 
 <details>
 <summary>Command-line screenshots</summary>

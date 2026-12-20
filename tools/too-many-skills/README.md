@@ -48,9 +48,9 @@ Details and first run: [Use it](#use-it-one-command-then-answer-a-menu).
 
 The sample has 40 skills and two unreadable descriptions. The measured list stays at 320 tokens before and after repair. During undo, the user preserves a later edit.
 
-[![Repair two unreadable descriptions · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/too-many-skills/walkthrough.gif)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/too-many-skills/wide.mp4)
+[![Repair two unreadable descriptions · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/too-many-skills/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/too-many-skills/wide.mp4)
 
-*Command line · Sample data* · [Watch 54.9 s](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/too-many-skills/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/too-many-skills/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/too-many-skills/poster.png) · [Vertical video](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/too-many-skills/vertical.mp4)
+*Command line · Sample data* · [Watch 54.9 s](https://extensions.flowmarshal.ai/launch-media/too-many-skills/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/too-many-skills/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/too-many-skills/poster.png) · [Vertical video](https://extensions.flowmarshal.ai/launch-media/too-many-skills/vertical.mp4)
 
 <details>
 <summary>View 3 screenshots at full size</summary>

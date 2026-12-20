@@ -50,9 +50,9 @@ Details, options and first run: [Install from the pack](#install-from-the-pack).
 
 Discovery fails at steps 2 and 3. Compare /wrong-path with /mcp and /tenant1/ with /tenant1. The demo performs no sign-in.
 
-[![Find the extra slash in an issuer path · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/mcp-oauth-doctor/walkthrough.gif)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/mcp-oauth-doctor/wide.mp4)
+[![Find the extra slash in an issuer path · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/mcp-oauth-doctor/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/mcp-oauth-doctor/wide.mp4)
 
-*Command line · Sample data* · [Watch 20.0 s](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/mcp-oauth-doctor/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/mcp-oauth-doctor/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/mcp-oauth-doctor/poster.png) · [Vertical video](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/mcp-oauth-doctor/vertical.mp4)
+*Command line · Sample data* · [Watch 20.0 s](https://extensions.flowmarshal.ai/launch-media/mcp-oauth-doctor/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/mcp-oauth-doctor/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/mcp-oauth-doctor/poster.png) · [Vertical video](https://extensions.flowmarshal.ai/launch-media/mcp-oauth-doctor/vertical.mp4)
 
 <details>
 <summary>View 2 screenshots at full size</summary>

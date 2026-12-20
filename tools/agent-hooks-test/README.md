@@ -50,9 +50,9 @@ Details, options and first run: [Install from the pack](#install-from-the-pack).
 
 The read-only check suggests changing bash to Bash. An explicit test then runs the sample script.
 
-[![Check why a Bash hook missed its event · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-hooks-test/walkthrough.gif)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-hooks-test/wide.mp4)
+[![Check why a Bash hook missed its event · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-hooks-test/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/agent-hooks-test/wide.mp4)
 
-*Command line · Sample data* · [Watch 27.7 s](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-hooks-test/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-hooks-test/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-hooks-test/poster.png) · [Vertical video](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-hooks-test/vertical.mp4)
+*Command line · Sample data* · [Watch 27.7 s](https://extensions.flowmarshal.ai/launch-media/agent-hooks-test/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-hooks-test/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-hooks-test/poster.png) · [Vertical video](https://extensions.flowmarshal.ai/launch-media/agent-hooks-test/vertical.mp4)
 
 <details>
 <summary>View 2 screenshots at full size</summary>

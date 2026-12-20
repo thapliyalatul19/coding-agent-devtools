@@ -23,9 +23,9 @@ When Claude Code cannot read a skill description, you can spend time rewriting a
 
 The report finds 40 skills and two unreadable descriptions. The measured list stays at 320 tokens before and after repair. Undo restores both originals in the first run. After a manual edit, Keep preserves that edit and restores the untouched file.
 
-[![Too Many Skills · Repair two descriptions and protect a later edit](../../launch-media/too-many-skills/walkthrough.gif)](../../launch-media/too-many-skills/wide.mp4)
+[![Too Many Skills · Repair two descriptions and protect a later edit](../../launch-media/too-many-skills/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/too-many-skills/wide.mp4)
 
-[Command-line video · 54.9 s](../../launch-media/too-many-skills/wide.mp4) · [Timestamped transcript](../../launch-media/too-many-skills/transcript.md) · Sample data
+[Command-line video · 54.9 s](https://extensions.flowmarshal.ai/launch-media/too-many-skills/wide.mp4) · [Timestamped transcript](../../launch-media/too-many-skills/transcript.md) · Sample data
 
 <details>
 <summary>Command-line screenshots</summary>

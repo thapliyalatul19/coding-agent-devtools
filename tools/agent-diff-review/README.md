@@ -52,9 +52,9 @@ Details, options and first run: [Install from the pack](#install-from-the-pack).
 
 Keep leaves the quantity at six. Undo restores the page number. Cancelling the deletion prompt leaves the new file in place.
 
-[![Keep the quantity edit and undo the page number · VS Code extension · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-diff-review/editor/walkthrough.gif)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-diff-review/editor/wide.mp4)
+[![Keep the quantity edit and undo the page number · VS Code extension · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-diff-review/editor/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/editor/wide.mp4)
 
-*VS Code extension · Sample data* · [Watch 29.8 s](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-diff-review/editor/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-diff-review/editor/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-diff-review/editor/poster.png) · [Vertical video](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-diff-review/editor/vertical.mp4)
+*VS Code extension · Sample data* · [Watch 29.8 s](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/editor/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-diff-review/editor/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-diff-review/editor/poster.png) · [Vertical video](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/editor/vertical.mp4)
 
 <details>
 <summary>View 3 screenshots at full size</summary>
@@ -82,9 +82,9 @@ Keep leaves the quantity at six. Undo restores the page number. Cancelling the d
 
 The second review reuses the baseline and shows the rate changing from 10 to 12 percent. The diff cannot identify the author.
 
-[![Review the change to notes.txt · Claude Code plugin · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-diff-review/plugin/walkthrough.gif)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-diff-review/plugin/wide.mp4)
+[![Review the change to notes.txt · Claude Code plugin · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-diff-review/plugin/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/plugin/wide.mp4)
 
-*Claude Code plugin · Sample data* · [Watch 32.6 s](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-diff-review/plugin/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-diff-review/plugin/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-diff-review/plugin/poster.png) · [Vertical video](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-diff-review/plugin/vertical.mp4)
+*Claude Code plugin · Sample data* · [Watch 32.6 s](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/plugin/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-diff-review/plugin/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-diff-review/plugin/poster.png) · [Vertical video](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/plugin/vertical.mp4)
 
 <details>
 <summary>View 2 screenshots at full size</summary>

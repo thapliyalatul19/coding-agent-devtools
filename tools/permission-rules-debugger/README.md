@@ -50,9 +50,9 @@ Details, options and first run: [Install from the pack](#install-from-the-pack).
 
 The sample records a rejected force push. The earlier decision for git status is unknown. Replay predicts how current rules would handle those calls.
 
-[![Inspect a rejected push and an unknown decision · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/permission-rules-debugger/walkthrough.gif)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/permission-rules-debugger/wide.mp4)
+[![Inspect a rejected push and an unknown decision · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/permission-rules-debugger/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/permission-rules-debugger/wide.mp4)
 
-*Command line · Sample data* · [Watch 27.1 s](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/permission-rules-debugger/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/permission-rules-debugger/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/permission-rules-debugger/poster.png) · [Vertical video](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/permission-rules-debugger/vertical.mp4)
+*Command line · Sample data* · [Watch 27.1 s](https://extensions.flowmarshal.ai/launch-media/permission-rules-debugger/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/permission-rules-debugger/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/permission-rules-debugger/poster.png) · [Vertical video](https://extensions.flowmarshal.ai/launch-media/permission-rules-debugger/vertical.mp4)
 
 <details>
 <summary>View 2 screenshots at full size</summary>

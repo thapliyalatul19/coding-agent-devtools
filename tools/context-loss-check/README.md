@@ -50,9 +50,9 @@ Details, options and first run: [Install from the pack](#install-from-the-pack).
 
 The user switches to a payments chat. The preview shows two instructions and their source messages. Nothing is written to disk.
 
-[![Check a different chat and preview a handoff · Claude Code plugin · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/context-loss-check/plugin/walkthrough.gif)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/context-loss-check/plugin/wide.mp4)
+[![Check a different chat and preview a handoff · Claude Code plugin · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/context-loss-check/plugin/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/context-loss-check/plugin/wide.mp4)
 
-*Claude Code plugin · Sample data* · [Watch 34.1 s](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/context-loss-check/plugin/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/context-loss-check/plugin/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/context-loss-check/plugin/poster.png) · [Vertical video](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/context-loss-check/plugin/vertical.mp4)
+*Claude Code plugin · Sample data* · [Watch 34.1 s](https://extensions.flowmarshal.ai/launch-media/context-loss-check/plugin/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/context-loss-check/plugin/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/context-loss-check/plugin/poster.png) · [Vertical video](https://extensions.flowmarshal.ai/launch-media/context-loss-check/plugin/vertical.mp4)
 
 <details>
 <summary>View 2 screenshots at full size</summary>
@@ -74,9 +74,9 @@ The user switches to a payments chat. The preview shows two instructions and the
 
 The preview lists two instructions. When the destination already exists, the tool leaves it unchanged.
 
-[![Inspect a handoff before saving it · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/context-loss-check/walkthrough.gif)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/context-loss-check/wide.mp4)
+[![Inspect a handoff before saving it · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/context-loss-check/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/context-loss-check/wide.mp4)
 
-*Command line · Sample data* · [Watch 29.7 s](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/context-loss-check/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/context-loss-check/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/context-loss-check/poster.png) · [Vertical video](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/context-loss-check/vertical.mp4)
+*Command line · Sample data* · [Watch 29.7 s](https://extensions.flowmarshal.ai/launch-media/context-loss-check/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/context-loss-check/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/context-loss-check/poster.png) · [Vertical video](https://extensions.flowmarshal.ai/launch-media/context-loss-check/vertical.mp4)
 
 <details>
 <summary>View 2 screenshots at full size</summary>

@@ -50,9 +50,9 @@ Details, options and first run: [Install from the pack](#install-from-the-pack).
 
 The review flags a new MCP server and changes to the release-notes skill. The user accepts only the skill update.
 
-[![Review a changed skill and a new server · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-lockfile/walkthrough.gif)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-lockfile/wide.mp4)
+[![Review a changed skill and a new server · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-lockfile/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/agent-lockfile/wide.mp4)
 
-*Command line · Sample data* · [Watch 39.3 s](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-lockfile/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-lockfile/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-lockfile/poster.png) · [Vertical video](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-lockfile/vertical.mp4)
+*Command line · Sample data* · [Watch 39.3 s](https://extensions.flowmarshal.ai/launch-media/agent-lockfile/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-lockfile/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-lockfile/poster.png) · [Vertical video](https://extensions.flowmarshal.ai/launch-media/agent-lockfile/vertical.mp4)
 
 <details>
 <summary>View 2 screenshots at full size</summary>

@@ -23,9 +23,9 @@ When an MCP connection fails before sign-in, you can waste time resetting creden
 
 The sanitized report flags steps 2 and 3. The resource paths are /wrong-path and /mcp. The issuer paths are /tenant1/ and /tenant1. A separate check rejects a URL that appears to contain a credential. The test server counts zero requests for that check.
 
-[![MCP OAuth Doctor · Two paths disagree at discovery](../../launch-media/mcp-oauth-doctor/walkthrough.gif)](../../launch-media/mcp-oauth-doctor/wide.mp4)
+[![MCP OAuth Doctor · Two paths disagree at discovery](../../launch-media/mcp-oauth-doctor/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/mcp-oauth-doctor/wide.mp4)
 
-[Command-line video · 20.0 s](../../launch-media/mcp-oauth-doctor/wide.mp4) · [Timestamped transcript](../../launch-media/mcp-oauth-doctor/transcript.md) · Sample data
+[Command-line video · 20.0 s](https://extensions.flowmarshal.ai/launch-media/mcp-oauth-doctor/wide.mp4) · [Timestamped transcript](../../launch-media/mcp-oauth-doctor/transcript.md) · Sample data
 
 <details>
 <summary>Command-line screenshots</summary>

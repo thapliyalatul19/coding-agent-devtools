@@ -50,9 +50,9 @@ Details, options and first run: [Install from the pack](#install-from-the-pack).
 
 The scan flags likely matches. With backups on, the approved edit fixes the rule. A rescan of the same files still flags the MCP setting for manual editing.
 
-[![Find one sample token in two locations · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-secret-scan/walkthrough.gif)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-secret-scan/wide.mp4)
+[![Find one sample token in two locations · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-secret-scan/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/agent-secret-scan/wide.mp4)
 
-*Command line · Sample data* · [Watch 35.9 s](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-secret-scan/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-secret-scan/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-secret-scan/poster.png) · [Vertical video](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-secret-scan/vertical.mp4)
+*Command line · Sample data* · [Watch 35.9 s](https://extensions.flowmarshal.ai/launch-media/agent-secret-scan/wide.mp4) · [Transcript](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch-media/agent-secret-scan/transcript.md) · [Poster](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-secret-scan/poster.png) · [Vertical video](https://extensions.flowmarshal.ai/launch-media/agent-secret-scan/vertical.mp4)
 
 <details>
 <summary>View 2 screenshots at full size</summary>
