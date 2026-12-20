@@ -1,0 +1,23 @@
+{
+  "name": "coding-agent-devtools",
+  "displayName": "Coding Agent Devtools",
+  "version": "0.1.0",
+  "description": "Eight skills that drive the open-source Coding Agent Devtools command-line tools: review changed skills and MCP servers, find saved secrets, test hooks, undo agent edits, review diffs, check what compaction dropped, diagnose MCP sign-in and explain permission prompts.",
+  "author": {
+    "name": "Atul Thapliyal"
+  },
+  "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools#readme",
+  "repository": "https://github.com/thapliyalatul19/coding-agent-devtools",
+  "license": "Apache-2.0",
+  "keywords": [
+    "claude code",
+    "codex",
+    "cursor",
+    "mcp",
+    "hooks",
+    "permissions",
+    "secrets",
+    "undo",
+    "devtools"
+  ]
+}
