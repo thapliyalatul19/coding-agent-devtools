@@ -9,6 +9,9 @@
   "homepage": "https://github.com/thapliyalatul19/coding-agent-devtools#readme",
   "repository": "https://github.com/thapliyalatul19/coding-agent-devtools",
   "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/directory/coding-agent-devtools#privacy",
+  "documentationUrl": "https://github.com/thapliyalatul19/coding-agent-devtools#readme",
+  "supportUrl": "https://github.com/thapliyalatul19/coding-agent-devtools/issues",
   "keywords": [
     "claude code",
     "codex",

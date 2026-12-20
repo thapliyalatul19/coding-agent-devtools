@@ -26,7 +26,9 @@ for permission just now?" or "undo what the agent just did". Claude picks the ma
 The full plugins, which also add slash commands and hooks, install from the pack's own marketplace:
 https://github.com/thapliyalatul19/coding-agent-devtools#install
 
-Privacy: the plugin itself reads and sends nothing. What each tool reads and writes is listed in the
-Privacy section of that tool's page.
+## Privacy
+
+This plugin is text only. It collects nothing, sends nothing and has no server. The tools it drives
+run on your computer; what each one reads and writes is listed in the Privacy section of that tool's page.
 
 License: Apache-2.0. Source and issues: https://github.com/thapliyalatul19/coding-agent-devtools
