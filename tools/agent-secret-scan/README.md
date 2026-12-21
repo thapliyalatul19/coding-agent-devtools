@@ -1,17 +1,19 @@
 <!-- launch-top -->
 [![Agent Secret Scan: Catch secrets before they leak.](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch/agent-secret-scan/banner.png)](#install)
 
-# Catch secrets before they leak.
+# Agent Secret Scan: Catch secrets before they leak.
 
-**Agent Secret Scan** — Find API keys, passwords and tokens saved in your coding agent's files, and preview fixes before you commit or share them.
+Find API keys, passwords and tokens saved in your coding agent's files, and preview fixes before you commit or share them.
 
-### Did Claude Code or Codex save my password or API key?
+## Did Claude Code or Codex save my password or API key?
 
-Your coding agent saves the commands you approve. Some contain passwords and API keys.
+Your coding agent saves the commands you approve. Some contain passwords and API keys that can remain in local settings or transcripts even after you remove them from your code.
 
-**Install:** [Claude Code](#install) · [npm](https://www.npmjs.com/package/agent-secret-scan)
+**Install:** [Claude Code](#claude-code) · [npm](#npm)
 
-**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/agent-secret-scan/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-secret-scan) · [Demo](#demo) · [Features](#what-it-detects) · [Getting started](#quick-start) · [Privacy](#privacy) · [Known limits](#known-limits)
+**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/agent-secret-scan/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-secret-scan)
+
+**On this page:** [Demo](#demo) · [Features](#what-it-detects) · [Getting started](#quick-start) · [Privacy](#privacy) · [Known limits](#known-limits)
 
 [![Claude Code plugin 0.1.0](https://img.shields.io/badge/Claude%20Code%20plugin-0.1.0-D97757)](#install) [![npm](https://img.shields.io/npm/v/agent-secret-scan?label=npm)](https://www.npmjs.com/package/agent-secret-scan) ![Node 22+](https://img.shields.io/badge/Node-22%2B-339933) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
 
@@ -31,14 +33,34 @@ Your coding agent saves the commands you approve. Some contain passwords and API
 
 ## Install
 
-**Claude Code.** Add the marketplace once, then install the plugin. Inside Claude Code the same two lines work as `/plugin ...`.
+### Claude Code
 
-```text
+Add the marketplace once, then install the plugin.
+
+```sh
 claude plugin marketplace add thapliyalatul19/coding-agent-devtools
 claude plugin install agent-secret-scan@coding-agent-devtools
 ```
 
-**npm.** `npm install -g agent-secret-scan` ([package page](https://www.npmjs.com/package/agent-secret-scan)). Needs Node 22 or newer.
+Inside Claude Code, the same two lines work as `/plugin ...`.
+
+Start a new Claude Code session after installing.
+
+### npm
+
+Needs Node 22 or newer. [View package on npm](https://www.npmjs.com/package/agent-secret-scan).
+
+```sh
+npm install -g agent-secret-scan
+```
+
+### First useful result
+
+**Claude Code:** Run `/agent-secret-scan:secret-scan`. Choose **Project files only**, or use the staged-file or log options for a specific sharing workflow.
+
+**npm:** In your project, run `agent-secret-scan --project-only`.
+
+You get masked findings, file locations and suggested next steps. Scanning is read-only; inspect a cleanup preview before approving edits.
 
 Details, options and first run: [Install from the pack](#install-from-the-pack).
 
@@ -48,7 +70,9 @@ Details, options and first run: [Install from the pack](#install-from-the-pack).
 
 ### Find one sample token in two locations
 
-The scan flags likely matches. With backups on, the approved edit fixes the rule. A rescan of the same files still flags the MCP setting for manual editing.
+One sample token was saved in both a Claude Code permission rule and an MCP setting. The scan finds both locations without printing the full token.
+
+**Result:** The approved cleanup fixes the permission rule and creates a recovery copy. The rescan confirms one remaining location: the MCP setting, which you must edit manually. Recovery copies can still contain the token. For a real credential, revoke and replace it as well.
 
 [![Find one sample token in two locations · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-secret-scan/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/agent-secret-scan/wide.mp4)
 
@@ -70,7 +94,9 @@ The scan flags likely matches. With backups on, the approved edit fixes the rule
 ## Did my coding agent save a password or token in plain text?
 
 Find likely credentials in agent settings, transcripts, rules and MCP configuration.
+
 Run `agent-secret-scan --project-only`.
+
 Runs locally and sends nothing; changes files only with `redact` or explicit cache/SARIF output options.
 
 **How this differs:** it discovers agent-specific storage and parses agent settings, command arguments and transcript formats.
@@ -118,9 +144,15 @@ Full output: [docs/demo.txt](https://github.com/thapliyalatul19/coding-agent-dev
 
 ## Why
 
-When you answer "Yes, and don't ask again" in Claude Code, it saves the exact command, password included, in plain text in `.claude/settings.local.json`. Agent transcripts keep every token you pasted. `agent-secret-scan` finds those secrets in Claude Code, Codex, Cursor and MCP files, including the passwords typed inside commands that generic scanners can miss, redacts them, and warns you before the next one is saved.
+When you answer "Yes, and don't ask again" in Claude Code, it can save the exact command, password included, in plain text in `.claude/settings.local.json`. Agent transcripts can also retain tokens you pasted.
 
-In November 2026 Apiiro reported 1,379 distinct secrets in 1,122 public `settings.local.json` files. In that study gitleaks and TruffleHog together missed 215 of them, mostly passwords typed inside commands (`mysql -p...`, `--password=...`, `curl -u user:pw`). The original report to Anthropic is [anthropics/claude-code#5544](https://github.com/anthropics/claude-code/issues/5544).
+**The risk:** A credential may remain in an agent file even after it has been removed from your source code. Committing those files or sharing a transcript can expose it.
+
+**The solution:** `agent-secret-scan` finds likely secrets in supported Claude Code, Codex, Cursor and MCP files, including passwords typed inside commands that generic scanners can miss. It previews supported redactions for your approval and can warn before a password or token is saved.
+
+In November 2026 Apiiro reported 1,379 distinct secrets in 1,122 public `settings.local.json` files.
+
+In that study gitleaks and TruffleHog together missed 215 of them, mostly passwords typed inside commands (`mysql -p...`, `--password=...`, `curl -u user:pw`). The original report to Anthropic is [anthropics/claude-code#5544](https://github.com/anthropics/claude-code/issues/5544).
 
 > Where this README shows `agent-secret-scan ...`, install it from npm (`npm install -g agent-secret-scan`), or run `node dist/cli.js ...` from a built checkout of this folder (`npm ci && npm run build`), or use the plugin's slash command.
 
@@ -155,7 +187,9 @@ Every secret is shown masked: at most the first 4 characters and the length (few
 The plugin adds:
 
 - **A hook before every Bash command.** If the command has a password or token typed into it, Claude Code asks you first (even if a rule would allow it), and the prompt tells you to pick "Yes", not "Yes, and don't ask again", plus how to pass the secret through an env var instead. Claude is told the same.
+
 - **A hook on every prompt you send.** If it holds a key or password, you get a warning that it will be saved in the transcript and prompt history. With `hook --block-prompts` (edit `hooks/hooks.json`) a prompt with a high-confidence secret is blocked instead, so Claude never receives it. Claude Code's docs say a blocked prompt can still end up in local files such as the transcript and prompt history, so blocking is not a guarantee that it stays off disk.
+
 - **A check at session start** that warns if `.claude/settings.local.json`, `.claude/settings.json` or `.mcp.json` already holds a secret.
 - **`/agent-secret-scan:secret-scan`** and a skill, so you can ask "did Claude save any of my passwords?".
 
@@ -200,14 +234,18 @@ jobs:
 | Other MCP clients | `.vscode/mcp.json`, Claude Desktop's `claude_desktop_config.json`, Windsurf's `~/.codeium/windsurf/mcp_config.json`. |
 | Git | Whether each project file is tracked, read from `.git/index` without running git. With `--git-history` only: `git log -p` of the agent config paths. |
 
-When `--home <dir>` is supplied, the CLI uses that directory for implicit user discovery and ignores inherited `CLAUDE_CONFIG_DIR`, `CODEX_HOME` and `APPDATA` values. Without `--home`, those environment variables are honored. An explicit `--include <file>` is still scanned even when it is outside the selected home.
+When `--home <dir>` is supplied, the CLI uses that directory for implicit user discovery and ignores inherited `CLAUDE_CONFIG_DIR`, `CODEX_HOME` and `APPDATA` values. Without `--home`, those environment variables are honored.
+
+An explicit `--include <file>` is still scanned even when it is outside the selected home.
 
 `--include <file>` adds any other file. `--recursive` looks for the project files above in every sub-folder (it skips `node_modules` and `.git`).
 
 ## What it detects
 
 - **Known formats:** AWS access keys (`AKIA`/`ASIA`) and secret keys, GitHub (`ghp_`, `gho_`, `ghs_`, `ghu_`, `ghr_`, `github_pat_`), GitLab (`glpat-` and other `gl*-` tokens), npm (`npm_`), Slack (`xox[baprs]-`, webhooks), Stripe (`sk_live_`, `rk_live_`; test keys as low), OpenAI (`sk-proj-`, `sk-svcacct-`, `sk-...`), Anthropic (`sk-ant-`), Google (`AIza`), private key blocks, JWTs, `Authorization: Bearer/Basic/Token` and API-key headers, URLs with `user:password@`, database connection strings.
+
 - **Secrets inside commands:** `mysql`/`mariadb`/`mysqldump -p<pw>`, `--password=`/`--password <pw>` (and `--passwd`, `--token`, `--api-key`, `--client-secret` ...), `PGPASSWORD=`, `MYSQL_PWD=`, `SSHPASS=`, `REDISCLI_AUTH=`, `sshpass -p`, `redis-cli -a`, `sqlcmd -P`, `mongosh -p`, `curl -u user:pw`, `export X_TOKEN=...` and any `*_KEY`, `*_TOKEN`, `*_SECRET`, `*PASSWORD` assignment, also as JSON keys in `env` blocks and as Codex argv arrays.
+
 - **Filters that keep false positives down:** `$VAR`, `${VAR}`, `$(cmd)`, `%VAR%`, `{{template}}`, `<placeholder>`, `[REDACTED]`, `xxxx`, `****`, `changeme`, `password`, `example`, `your_api_key` and the like are ignored; generic matches need enough entropy; paths, plain identifiers and public-key names are skipped. Low-confidence matches (for example Stripe test keys) are held back unless you pass `--all`; do not assume a `localhost` or `user:user` style password is hidden, since some are reported at high confidence.
 
 Each finding has the file, the location (rule number such as `allow rule #2`, line number, JSON path, session id), the kind, a confidence (high, medium, low), the masked value, how often it appears, and whether the file is tracked by git.
@@ -227,7 +265,13 @@ Each finding has the file, the location (rule number such as `allow rule #2`, li
 - Codex `.rules` files,
 - transcript, session log and history `.jsonl` files.
 
-It writes a `.bak` copy of each file first (`--no-backup` to skip; the backup still holds the secret, so delete it once you have checked, and never commit it; the next scan reminds you). Valid JSONL records retain their keys and line count. Malformed input may remain malformed; unresolved detected values are reported and return a nonzero exit. Transcripts written in the last 2 minutes are skipped because a running session may still be appending to them (`--force` to override). It never edits MCP configs, because that would break the server; move those tokens to an env var reference yourself. `--dry-run` shows the plan and writes nothing.
+### How redaction behaves
+
+- **Preview:** `--dry-run` shows the plan and writes nothing.
+- **Recovery copies:** It writes a `.bak` copy of each file first (`--no-backup` to skip). The backup still holds the secret, so delete it once you have checked, and never commit it; the next scan reminds you.
+- **JSONL records:** Valid records retain their keys and line count. Malformed input may remain malformed; unresolved detected values are reported and return a nonzero exit.
+- **Active transcripts:** Files written in the last 2 minutes are skipped because a running session may still be appending to them (`--force` to override).
+- **Manual editing:** It never edits MCP configs, because that would break the server; move those tokens to an env var reference yourself.
 
 Redacting removes the copies on your disk. It does not un-leak a secret that was pushed, synced or sent to a model provider: rotate it too.
 
@@ -244,7 +288,9 @@ Redacting removes the copies on your disk. It does not un-leak a secret that was
 All of these are useful; this tool aims at the gap between them.
 
 - **gitleaks and TruffleHog** are excellent general secret scanners with many more key formats. They look for known token shapes and high-entropy strings, so passwords typed inside commands (`mysql -p` with the password glued to the flag) are easy for them to miss: in Apiiro's study they missed 215 of the leaked `settings.local.json` secrets between them. They also don't read agent transcripts, Codex rules or MCP configs unless you point them there. Running gitleaks in CI alongside this tool is a good idea.
+
 - **[agentsweep](https://pypi.org/project/agentsweep/)** (Python) scans the history of many coding agents (29, more than this tool) and can redact with backups. Its description doesn't mention Claude Code settings files and it has no live hook; this tool adds the settings files, passwords inside commands, the hook that asks before a secret is saved, and a GitHub Action with SARIF.
+
 - **Simon Willison's [scan-for-secrets](https://github.com/simonw/scan-for-secrets)** checks files for secrets you already know and give it (it also catches their escaped forms). It is the right tool when you know exactly what leaked. This tool finds secrets you don't know about.
 
 ## Questions
@@ -280,10 +326,15 @@ It doesn't send anything over the network, read Cursor's chat history, edit MCP 
 ## Limits
 
 - Pattern matching: it can miss secrets that look like ordinary words, and it can flag a long random string that is not a secret. `--all` shows the low-confidence matches it hides.
+
 - Generic assignment checks require a key or token value to be at least 20 characters, contain at least two character classes, and have entropy of 3.4 bits per character (3.2 for hexadecimal values). Password assignments require at least 12 characters, three character classes and 2.6 bits per character. Placeholders, environment references, paths, URLs, letters-only values, multiword identifiers and hash/digest/checksum/fingerprint fields are filtered. Hex has a smaller alphabet, hence its lower floor. These heuristics can miss real credentials or flag identifiers; known provider formats have separate pattern checks.
+
 - Cursor: only MCP config files and, if present, the Cursor CLI config files are scanned. Cursor's chat history (stored in SQLite databases by the editor) is **not** covered. Cursor's documentation could not be reached when this was written (its docs site redirects elsewhere), so the Cursor CLI file names come from public forum posts and are scanned only if they exist.
+
 - Codex: session-log locations were checked against the openai/codex source (`sessions/`, `archived_sessions/`, `rules/default.rules`). Compressed `.jsonl.zst` logs need Node 22.15 or later and are skipped (with a note) on older versions; `--project-only` excludes personal settings and filters transcripts, session logs and shared history records to this project (`--no-home` skips home files entirely). Logs whose project header cannot be read are excluded rather than widening scope.
+
 - Claude Code: the hook fields follow the official hooks reference (Dec 2026). Whether the permission prompt still offers "don't ask again" after a hook returns `ask` is Claude Code's choice; the hook's message tells you not to pick it. `systemMessage` is shown at session start only where Claude Code displays it.
+
 - Git: tracked status comes from `.git/index` (versions 2 to 4). Split indexes (`core.splitIndex`) are not read, so tracked status shows as unknown there.
 - Files over 512 MB are skipped and listed.
 - The configured CI matrix targets Node 22 and 24 on Linux, macOS and Windows. This development run used Windows Node 26.15.0; no other platform or runtime execution is claimed here.
@@ -305,18 +356,33 @@ Apache-2.0. Copyright 2026 Atul.
 
 ## How can I speed up repeat scans?
 
-Use `--cache-dir <directory>` to opt in. The cache stores canonical paths, file metadata, line counts and whether a file was clear; no values, excerpts or credential hashes are stored. Unchanged clear files are skipped. Files with findings are rescanned so cross-file counts and redaction keep their original semantics. `--no-cache` bypasses reads and writes; `cache clear --cache-dir <directory>` deletes only this tool's recognized cache file. Cache entries use version, source options, size, modification and change times. Files changed during a scan are not cached. It is an acceleration aid, not a tamper-evidence mechanism.
+Use `--cache-dir <directory>` to opt in. The cache stores canonical paths, file metadata, line counts and whether a file was clear; no values, excerpts or credential hashes are stored.
 
-Settings are processed before transcripts. Interactive text runs show progress on stderr and config findings as they arrive; piped, JSON and SARIF output suppresses progress. Known limit: when output is piped, nothing is printed for about 3.6 seconds before the first line (measured on Windows). Plain and zstd transcripts stream line by line. Compressed input needs a Node runtime exposing `createZstdDecompress`; otherwise the file is listed as skipped. Node 22 and 24 are the CI targets; this Windows development run used Node 26.15.0.
+Unchanged clear files are skipped. Files with findings are rescanned so cross-file counts and redaction keep their original semantics. `--no-cache` bypasses reads and writes; `cache clear --cache-dir <directory>` deletes only this tool's recognized cache file.
 
-Synthetic benchmark (Windows, Node 26.15.0): 2,000 clear transcript files, 204,800,000 bytes; cold 20.999s, warm 3.676s with 2,000 cache hits. Both scans found 0 findings/skips. This is a generated clear-file workload; files containing findings are always rescanned, so this does not predict speed on every real corpus. Reproduce with `node scripts/benchmark.mjs <new-directory>` after building.
+Cache entries use version, source options, size, modification and change times. Files changed during a scan are not cached. It is an acceleration aid, not a tamper-evidence mechanism.
+
+Settings are processed before transcripts. Interactive text runs show progress on stderr and config findings as they arrive; piped, JSON and SARIF output suppresses progress.
+
+Known limit: when output is piped, nothing is printed for about 3.6 seconds before the first line (measured on Windows).
+
+Plain and zstd transcripts stream line by line. Compressed input needs a Node runtime exposing `createZstdDecompress`; otherwise the file is listed as skipped. Node 22 and 24 are the CI targets; this Windows development run used Node 26.15.0.
+
+Synthetic benchmark (Windows, Node 26.15.0): 2,000 clear transcript files, 204,800,000 bytes; cold 20.999s, warm 3.676s with 2,000 cache hits.
+
+Both scans found 0 findings/skips. This is a generated clear-file workload; files containing findings are always rescanned, so this does not predict speed on every real corpus. Reproduce with `node scripts/benchmark.mjs <new-directory>` after building.
+
 ## Known limits
 
 Pattern matching can miss secrets that resemble ordinary text and can flag long random strings that are not secrets. Redaction does not undo a secret that was already pushed, synced or sent; rotate it too. Cursor chat history is not covered.
 
 Installed plugin command: `/agent-secret-scan:secret-scan`. npm command (after npm release): `npx agent-secret-scan@0.1.0`.
 
-Project-only scans exclude personal settings and logs whose project cannot be established. Cleanup retains project/date filters and prints exact target paths and edit counts before writing. Every created backup is named, including numbered copies and recovery after a failed write. Follow-up scans list skipped copies separately; zero findings does not mean those copies are safe to share.
+Project-only scans exclude personal settings and logs whose project cannot be established. Cleanup retains project/date filters and prints exact target paths and edit counts before writing.
+
+Every created backup is named, including numbered copies and recovery after a failed write.
+
+Follow-up scans list skipped copies separately; zero findings does not mean those copies are safe to share.
 
 ## Guided cleanup
 
@@ -325,9 +391,13 @@ only. CLI equivalents are `preview --scope staged`, `preview --scope log --log <
 `preview --scope project-files`. No home files are included. Staged mode requires the working copy
 to match staged bytes; after cleanup, review and stage the edited files again.
 
+### Preview and approve
+
 Preview prints exact files, edit counts and an approval fingerprint without writing backups.
 Use `--exclude <file>` and preview again to omit a file. Apply with the same options plus
 `--expected <fingerprint> --yes`. Changed selected bytes or new paths require fresh approval.
+
+### Apply and recover
 
 Guided apply keeps originals outside the project in `~/.agent-secret-scan/recovery/run-*`.
 Windows verifies an owner-only DACL before copying; POSIX run folders use mode 0700.
@@ -339,17 +409,23 @@ in-place .bak interface; use guided apply for private per-run recovery.
 
 ### Skipped backups
 
-A scan skips recovery copies and lists their exact paths in JSON `skippedBackups`. They may still hold secrets. Exit 0 means no scanned finding met `--fail-on`; skipped backups do not change that exit-code contract. Check recovery copies separately before sharing files.
+A scan skips recovery copies and lists their exact paths in JSON `skippedBackups`. They may still hold secrets. Exit 0 means no scanned finding met `--fail-on`; skipped backups do not change that exit-code contract. **Before sharing or committing:** Check recovery copies separately, keep them out of version control, and delete them when you no longer need recovery.
 
 ## Workflow guidance
 
-The combined project/date/header test runs scan, redact --dry-run and redact with identical --project-only --days 7 scope. Project A recent files change with recovery copies; project B, the 60-day-old transcript and the unreadable-header file remain byte-identical. Unreadable or missing-project session headers now produce an explicit skipped-session note without widening scope. Guided preview/apply remains a separate staged/log/project-files workflow; the combined transcript/date proof exercises the legacy scoped cleanup commands.
+The combined project/date/header test runs scan, redact --dry-run and redact with identical --project-only --days 7 scope. Project A recent files change with recovery copies; project B, the 60-day-old transcript and the unreadable-header file remain byte-identical.
+
+Unreadable or missing-project session headers now produce an explicit skipped-session note without widening scope.
+
+Guided preview/apply remains a separate staged/log/project-files workflow; the combined transcript/date proof exercises the legacy scoped cleanup commands.
 
 Exact install routes and proof limits are in the [release report](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch/RC2-REPORT.md).
 
 ## Uninstall
 
-Edits and recovery copies remain. Before removing the plugin, use `recover --run <directory>` to select a backup and preview Restore or Delete. Confirm only after checking the path. Remove any separate .bak copies and optional `agent-secret-scan-v1.json` cache when no longer needed.
+Edits and recovery copies remain.
+
+Before removing the plugin, use `recover --run <directory>` to select a backup and preview Restore or Delete. Confirm only after checking the path. Remove any separate .bak copies and optional `agent-secret-scan-v1.json` cache when no longer needed.
 
 Remove the Claude Code plugin from your terminal.
 

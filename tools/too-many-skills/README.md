@@ -1,17 +1,19 @@
 <!-- launch-top -->
 [![Too Many Skills: Find the skills Claude Code can’t read.](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch/too-many-skills/banner.png)](#install)
 
-# Find the skills Claude Code can’t read.
+# Too Many Skills: Find the skills Claude Code can’t read.
 
-**Too Many Skills** — Find skill descriptions Claude Code cannot read and preview repairs before changing files.
+Find skill descriptions Claude Code cannot read and preview repairs before changing files.
 
-### Which skill descriptions can’t Claude Code read?
+## Which skill descriptions can’t Claude Code read?
 
-When Claude Code cannot read a skill description, you rewrite prompts that were never the problem.
+When Claude Code cannot read a skill description, you can spend time rewriting a prompt that was never the problem.
 
-**Install:** [Claude Code](#install)
+**Install:** [Claude Code](#claude-code)
 
-**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/too-many-skills/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/too-many-skills) · [Demo](#demo) · [Features](#what-each-choice-changes) · [Getting started](#use-it-one-command-then-answer-a-menu) · [Privacy](#privacy) · [Known limits](#known-limits)
+**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/too-many-skills/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/too-many-skills)
+
+**On this page:** [Demo](#demo) · [Features](#what-each-choice-changes) · [Getting started](#use-it-one-command-then-answer-a-menu) · [Privacy](#privacy) · [Known limits](#known-limits)
 
 [![Claude Code plugin 0.2.2](https://img.shields.io/badge/Claude%20Code%20plugin-0.2.2-D97757)](#install) ![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
 
@@ -31,12 +33,30 @@ When Claude Code cannot read a skill description, you rewrite prompts that were 
 
 ## Install
 
-**Claude Code.** Add the marketplace once, then install the plugin. Inside Claude Code the same two lines work as `/plugin ...`.
+### Claude Code
 
-```text
+Requires Claude Code 2.1.295 or later and Python 3.9 or later.
+
+Add the marketplace once, then install the plugin.
+
+```sh
 claude plugin marketplace add thapliyalatul19/coding-agent-devtools
 claude plugin install too-many-skills@coding-agent-devtools
 ```
+
+Inside Claude Code, the same two lines work as `/plugin ...`.
+
+Start a new Claude Code session after installing.
+
+### Python checkout
+
+There is no npm package. If you prefer the terminal, follow [Use it](#use-it-one-command-then-answer-a-menu) for the Python checkout and preview command.
+
+### First useful result
+
+Run `/too-many-skills:optimize` inside Claude Code. You will see the report and proposed repairs before choosing an action.
+
+Choose the safe repair only after reviewing it, or choose Done to leave files unchanged. Restart Claude Code after a repair. Undo is available; if a later edit conflicts, Cancel or Keep lets you preserve it.
 
 Details and first run: [Use it](#use-it-one-command-then-answer-a-menu).
 
@@ -46,7 +66,9 @@ Details and first run: [Use it](#use-it-one-command-then-answer-a-menu).
 
 ### Repair two unreadable descriptions
 
-The sample has 40 skills and two unreadable descriptions. The measured list stays at 320 tokens before and after repair. During undo, the user preserves a later edit.
+A sample estate of 40 skills contains two unreadable descriptions.
+
+**Result:** The tool reports the problem and previews repairs, restoring readable descriptions without changing the measured 320-token list. When the user later undoes the repair, they can keep a file edited in the meantime.
 
 [![Repair two unreadable descriptions · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/too-many-skills/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/too-many-skills/wide.mp4)
 
@@ -71,9 +93,13 @@ The sample has 40 skills and two unreadable descriptions. The measured list stay
 
 ## How it works
 
-Claude Code includes skill names and descriptions in requests. too-many-skills checks for broken skill descriptions,
-reports long or rarely used skills, can list selected skills by name only, and can suggest a matching skill through a
-local hook. It also supports one-step undo.
+Claude Code includes skill names and descriptions in requests.
+
+Too Many Skills can:
+
+- Check for broken skill descriptions and report long or rarely used skills.
+- List selected skills by name only and suggest a matching skill through a local hook.
+- Undo its changes in one step.
 
 ## Benchmark status
 
@@ -289,11 +315,14 @@ stay. Undo puts back the saved bytes: a later edit you made to the same file is 
 
 ## Privacy
 
-Everything runs on your machine. The hook reads your prompt from stdin and writes at most one sentence; it opens
-no connection. Two steps reach out, only when you ask: the vocabulary step (`--yes`) sends skill names,
-descriptions and the start of each skill body to the model through your own Claude Code login, as any session
-that loads those skills does; `--embeddings` downloads the public model file. Your prompts never leave the
-machine through this tool. See [SECURITY.md](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/too-many-skills/SECURITY.md).
+The hook reads your prompt from stdin and writes at most one sentence; it opens no connection.
+
+**Two optional steps reach out, only when you ask:**
+
+- The vocabulary step (`--yes`) sends skill names, descriptions and the start of each skill body to the model through your own Claude Code login, as any session that loads those skills does.
+- `--embeddings` downloads the public model file.
+
+Your prompts never leave the machine through this tool. See [SECURITY.md](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/too-many-skills/SECURITY.md).
 
 ## Speed
 
@@ -326,13 +355,19 @@ library is sufficient for the tool and its local hook.
 
 Apache License 2.0. See [LICENSE](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/too-many-skills/LICENSE) and [NOTICE](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/tools/too-many-skills/NOTICE).
 
-Undo checks each file against the bytes recorded when the repair finished. If later edits are detected, Cancel preserves everything; Keep preserves those edited files while undoing untouched files. Noninteractive Undo cancels safely. Older or incomplete repairs without a recorded result also require this decision.
+Undo checks each file against the bytes recorded when the repair finished. If later edits are detected, Cancel preserves everything; Keep preserves those edited files while undoing untouched files.
+
+Noninteractive Undo cancels safely.
+
+Older or incomplete repairs without a recorded result also require this decision.
 
 Cancelling Undo prints `Cancelled; no files changed.` and retains exit 1, the existing contract for an undo that did not complete. JSON output is unchanged.
 
 ## Workflow guidance
 
-Terminal conflict cancellation now ends with Cancelled; no files changed. It preserves all bytes and the existing exit-1 contract. Genuine restore mismatches still say Restore did NOT verify. Preview, safe repair, repair/Undo/Done choices and cost disclosure retain their prior behavior. The ranking, expansion, embedding, index and benchmark scoring paths are unchanged; no new model benchmark run was needed.
+Terminal conflict cancellation now ends with Cancelled; no files changed. It preserves all bytes and the existing exit-1 contract.
+
+Genuine restore mismatches still say Restore did NOT verify. Preview, safe repair, repair/Undo/Done choices and cost disclosure retain their prior behavior. The ranking, expansion, embedding, index and benchmark scoring paths are unchanged; no new model benchmark run was needed.
 
 Exact install routes and proof limits are in the [release report](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch/RC2-REPORT.md).
 

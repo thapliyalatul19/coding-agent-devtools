@@ -1,17 +1,19 @@
 <!-- launch-top -->
 [![Agent Lockfile: See what changed in your agent’s setup.](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch/agent-lockfile/banner.png)](#install)
 
-# See what changed in your agent’s setup.
+# Agent Lockfile: See what changed in your agent’s setup.
 
-**Agent Lockfile** — Compare plugins, skills and MCP servers with your last reviewed configuration.
+Compare plugins, skills and MCP servers with your last reviewed configuration.
 
-### Which plugins, skills and MCP servers changed since my last review?
+## Which plugins, skills and MCP servers changed since my last review?
 
-A skill can pick up a new script without a version change. Reviewing versions alone misses it.
+When your team updates an agent, a skill can pick up a new script without a version change. Reviewing versions alone can miss it.
 
-**Install:** [Claude Code](#install) · [npm](https://www.npmjs.com/package/agent-lockfile)
+**Install:** [Claude Code](#claude-code) · [npm](#npm)
 
-**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/agent-lockfile/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-lockfile) · [Demo](#demo) · [Features](#what-does-the-policy-check) · [Getting started](#how-do-i-record-and-review-an-update) · [Privacy](#privacy) · [Known limits](#known-limits)
+**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/agent-lockfile/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-lockfile)
+
+**On this page:** [Demo](#demo) · [Features](#what-does-the-policy-check) · [Getting started](#how-do-i-record-and-review-an-update) · [Privacy](#privacy) · [Known limits](#known-limits)
 
 [![Claude Code plugin 0.1.0](https://img.shields.io/badge/Claude%20Code%20plugin-0.1.0-D97757)](#install) [![npm](https://img.shields.io/npm/v/agent-lockfile?label=npm)](https://www.npmjs.com/package/agent-lockfile) ![Node 22+](https://img.shields.io/badge/Node-22%2B-339933) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
 
@@ -31,14 +33,32 @@ A skill can pick up a new script without a version change. Reviewing versions al
 
 ## Install
 
-**Claude Code.** Add the marketplace once, then install the plugin. Inside Claude Code the same two lines work as `/plugin ...`.
+### Claude Code
 
-```text
+Add the marketplace once, then install the plugin.
+
+```sh
 claude plugin marketplace add thapliyalatul19/coding-agent-devtools
 claude plugin install agent-lockfile@coding-agent-devtools
 ```
 
-**npm.** `npm install -g agent-lockfile` ([package page](https://www.npmjs.com/package/agent-lockfile)). Needs Node 22 or newer.
+Inside Claude Code, the same two lines work as `/plugin ...`.
+
+Start a new Claude Code session after installing.
+
+### npm
+
+Needs Node 22 or newer. [View package on npm](https://www.npmjs.com/package/agent-lockfile).
+
+```sh
+npm install -g agent-lockfile
+```
+
+### First useful result
+
+Run `/agent-lockfile:lock-check` inside Claude Code, or run `agent-lockfile list` after installing from npm.
+
+Inspect the inventory without changing it. Save a reviewed baseline with `agent-lockfile lock`, then compare later updates with `agent-lockfile check` or `agent-lockfile diff`. Accept only the changes you have reviewed.
 
 Details, options and first run: [Install from the pack](#install-from-the-pack).
 
@@ -48,7 +68,9 @@ Details, options and first run: [Install from the pack](#install-from-the-pack).
 
 ### Review a changed skill and a new server
 
-The review flags a new MCP server and changes to the release-notes skill. The user accepts only the skill update.
+A release-notes skill changes and a new MCP server appears in the project configuration.
+
+**Result:** The lockfile review shows both changes. The user accepts only the skill update, leaving the new server pending for separate review. There is no need to recreate the entire lockfile.
 
 [![Review a changed skill and a new server · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-lockfile/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/agent-lockfile/wide.mp4)
 
@@ -98,9 +120,15 @@ agent-lockfile diff
 agent-lockfile accept claude:skill:project:release-notes
 ```
 
-Commit `agent-lock.json`. `check` returns 1 for policy violations such as new, changed, removed or unpinned items; it never accepts them automatically. `diff` shows changed filenames and, when a local text snapshot exists, changed lines and heuristic risk indicators. Review before accepting an exact ID. `accept --all` accepts all pending changes.
+Commit `agent-lock.json`. `check` returns 1 for policy violations such as new, changed, removed or unpinned items; it never accepts them automatically.
 
-`lock` refuses an existing lock unless `--force` is supplied. `lock` and `accept` also save local text snapshots unless `--no-snapshot` is supplied. Where they go: `--cache-dir <dir>` if given; else, with `--home <dir>`, `<dir>/.cache/agent-lockfile`; else `$XDG_CACHE_HOME/agent-lockfile` if that variable is set; else on Windows `%LOCALAPPDATA%\agent-lockfile\cache`; else `~/.cache/agent-lockfile` (macOS and Linux). The `lock` output prints the folder it used.
+`diff` shows changed filenames and, when a local text snapshot exists, changed lines and heuristic risk indicators. Review before accepting an exact ID. `accept --all` accepts all pending changes.
+
+`lock` refuses an existing lock unless `--force` is supplied.
+
+`lock` and `accept` also save local text snapshots unless `--no-snapshot` is supplied.
+
+Where they go: `--cache-dir <dir>` if given; else, with `--home <dir>`, `<dir>/.cache/agent-lockfile`; else `$XDG_CACHE_HOME/agent-lockfile` if that variable is set; else on Windows `%LOCALAPPDATA%\agent-lockfile\cache`; else `~/.cache/agent-lockfile` (macOS and Linux). The `lock` output prints the folder it used.
 
 ## Why does my global list omit some skills?
 
@@ -108,7 +136,9 @@ Commit `agent-lock.json`. `check` returns 1 for policy violations such as new, c
 
 Project inventories always include local policy files. A lock records its inventory choice; later checks retain that choice. Older locks without the field remain inclusive. Deliberately regenerate the smaller global inventory with `lock --global --force` and review the diff. README files in agent/command directories are documentation.
 
-Global locks live under `~/.config/agent-lockfile/agent-lock.json`, or XDG_CONFIG_HOME when no explicit --home is given. A human terminal receives progress before synchronous hashing; With `--json` stdout stays clean JSON; on large inventories one `agent-lockfile: hashing files...` progress line goes to stderr, even when output is piped.
+Global locks live under `~/.config/agent-lockfile/agent-lock.json`, or XDG_CONFIG_HOME when no explicit --home is given.
+
+A human terminal receives progress before synchronous hashing; With `--json` stdout stays clean JSON; on large inventories one `agent-lockfile: hashing files...` progress line goes to stderr, even when output is piped.
 
 ## What does the policy check?
 
@@ -117,21 +147,31 @@ Global locks live under `~/.config/agent-lockfile/agent-lock.json`, or XDG_CONFI
 - Local age evidence for eligible content from file/install times and prior observations. This is not proof of publication age or a security guarantee.
 - Heuristic additions such as pipe-to-shell commands, secret environment reads, hooks and allowed tools. The list names high-risk patterns; warnings are review cues.
 
-Override policy in `agent-lock.config.json`, for example `{"policy":{"minAgeDays":7,"requirePinnedMcp":true}}`. Inspect current policy/results with `check --json`. Online registry age lookup and SARIF are deferred: former CLI flags return usage errors. npm/PyPI publication age remains unchecked. MCP servers are never started.
+Override policy in `agent-lock.config.json`, for example `{"policy":{"minAgeDays":7,"requirePinnedMcp":true}}`. Inspect current policy/results with `check --json`.
+
+Online registry age lookup and SARIF are deferred: former CLI flags return usage errors. npm/PyPI publication age remains unchecked. MCP servers are never started.
 
 ## How does the Claude Code plugin run?
 
 Add the pack marketplace `thapliyalatul19/coding-agent-devtools` and install `agent-lockfile@coding-agent-devtools` (see Install above). A repository checkout needs `npm ci` and `npm run build` first.
 
-SessionStart checks existing project/global locks using the installed plugin's bundled CLI. It downloads no package. No lock means quiet; observed drift produces a nonblocking message. Missing dist/cli.js produces a setup warning on stderr. `/agent-lockfile:lock-check` and the skill also use the bundled file. Manifest validation does not prove hook discovery, trust or execution.
+SessionStart checks existing project/global locks using the installed plugin's bundled CLI. It downloads no package.
+
+No lock means quiet; observed drift produces a nonblocking message. Missing dist/cli.js produces a setup warning on stderr. `/agent-lockfile:lock-check` and the skill also use the bundled file.
+
+Manifest validation does not prove hook discovery, trust or execution.
 
 The optional composite GitHub Action expects Node 22+ and a reviewed prebuilt dist/cli.js in its checkout; it never fetches a package automatically. Alternatively install a reviewed version explicitly in CI and invoke `agent-lockfile check`.
 
 ## What can it read or write?
 
-It reads selected project/home configuration, declared extension locations and local files. Explicit `--home` ignores inherited Claude/Codex/plugin-cache roots for implicit discovery. Paths declared in selected manifests/configuration may still point elsewhere: --home is not a filesystem sandbox. Without it, supported environment overrides remain active.
+It reads selected project/home configuration, declared extension locations and local files. Explicit `--home` ignores inherited Claude/Codex/plugin-cache roots for implicit discovery.
 
-Environment/header values are omitted from lock entries; names remain. Text diffs and local snapshots can contain extension content: treat them as local data and never commit the cache. The CLI makes no network requests.
+Paths declared in selected manifests/configuration may still point elsewhere: --home is not a filesystem sandbox. Without it, supported environment overrides remain active.
+
+Environment/header values are omitted from lock entries; names remain.
+
+Text diffs and local snapshots can contain extension content: treat them as local data and never commit the cache. The CLI makes no network requests.
 
 `list`, `check`, `diff` do not write. `lock`, `accept` write the selected lockfile and optional snapshot cache. Client settings, installed extensions and permissions are unchanged.
 
@@ -146,6 +186,7 @@ Hash comparison detects differences within enumerated inventory. It does not pro
 `list` (default), `lock`, `check`, `diff [id...]`, `accept <id...>` (`update` alias). Common options: --global, --include-local, --cwd, --home, --lockfile, --json, --no-color, --verbose. Write options: --force, --no-snapshot, --cache-dir, --all.
 
 Exit0 completed; exit1 check violations/refused write or selection; exit2 usage/missing or invalid lockfile. Advisory hook exits0.
+
 ## Known limits
 
 Hash comparison reports differences in the enumerated inventory; it does not prove origin, prevent later updates, deeply interpret instructions or observe remote server behavior. Remote URL MCP server versions cannot be pinned.
@@ -162,7 +203,11 @@ Acceptance uses the selected exact ID; it does not recreate the lock or accept t
 
 ## Workflow guidance
 
-Help prints the actual selected snapshot folder using the same defaultCacheDir function as snapshot storage, with a privacy warning. Five cases cover the plain default, Windows LOCALAPPDATA, XDG precedence, explicit home and explicit cache. Cursor skills, subagents, commands, hooks, plugins and AGENTS.md changes are proven by native invented lock/check/diff runs; all six kinds were flagged. The real Cursor-only home inventory retained counts only: skill 0, agent 0, command 0, hooks 0, plugin 0, rule 0, MCP 0. Cursor CLI 3.35.4 was present; empty real inventories do not prove live use of each kind.
+Help prints the actual selected snapshot folder using the same defaultCacheDir function as snapshot storage, with a privacy warning. Five cases cover the plain default, Windows LOCALAPPDATA, XDG precedence, explicit home and explicit cache.
+
+Cursor skills, subagents, commands, hooks, plugins and AGENTS.md changes are proven by native invented lock/check/diff runs; all six kinds were flagged.
+
+The real Cursor-only home inventory retained counts only: skill 0, agent 0, command 0, hooks 0, plugin 0, rule 0, MCP 0. Cursor CLI 3.35.4 was present; empty real inventories do not prove live use of each kind.
 
 Exact install routes and proof limits are in the [release report](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch/RC2-REPORT.md).
 
@@ -178,7 +223,9 @@ Remove the Claude Code plugin from your terminal.
 claude plugin uninstall agent-lockfile@coding-agent-devtools
 ```
 
-The project keeps `agent-lock.json` and the local cache can contain text snapshots. Delete the lockfile only if you intend to discard the shared baseline. Remove the saved copies from the cache path printed by the tool.
+The project keeps `agent-lock.json` and the local cache can contain text snapshots.
+
+Delete the lockfile only if you intend to discard the shared baseline. Remove the saved copies from the cache path printed by the tool.
 
 ## More tools in this pack
 
