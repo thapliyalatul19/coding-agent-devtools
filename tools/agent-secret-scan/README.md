@@ -265,6 +265,8 @@ Each finding has the file, the location (rule number such as `allow rule #2`, li
 - Codex `.rules` files,
 - transcript, session log and history `.jsonl` files.
 
+### How redaction behaves
+
 - **Preview:** `--dry-run` shows the plan and writes nothing.
 - **Recovery copies:** It writes a `.bak` copy of each file first (`--no-backup` to skip). The backup still holds the secret, so delete it once you have checked, and never commit it; the next scan reminds you.
 - **JSONL records:** Valid records retain their keys and line count. Malformed input may remain malformed; unresolved detected values are reported and return a nonzero exit.
