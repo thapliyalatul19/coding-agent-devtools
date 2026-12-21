@@ -1,17 +1,19 @@
 <!-- launch-top -->
 [![Agent Hooks Test: Why didn’t my hook fire?](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch/agent-hooks-test/banner.png)](#install)
 
-# Why didn’t my hook fire?
+# Agent Hooks Test: Why didn’t my hook fire?
 
-**Agent Hooks Test** — See why a hook missed an event and test its matcher without running the script.
+See why a hook missed an event and test its matcher without running the script.
 
-### Why didn’t my Claude Code hook fire?
+## Why didn’t my Claude Code hook fire?
 
-One wrong letter in a hook matcher leaves commands unchecked, and nothing tells you.
+If you rely on a hook to check shell commands, a single letter in the matcher can leave commands unchecked.
 
-**Install:** [Claude Code](#install) · [npm](https://www.npmjs.com/package/agent-hooks-test)
+**Install:** [Claude Code](#claude-code) · [npm](#npm)
 
-**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/agent-hooks-test/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-hooks-test) · [Demo](#demo) · [Features](#what-it-checks) · [Getting started](#quick-start) · [Privacy](#privacy) · [Known limits](#known-limits)
+**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/agent-hooks-test/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-hooks-test)
+
+**On this page:** [Demo](#demo) · [Features](#what-it-checks) · [Getting started](#quick-start) · [Privacy](#privacy) · [Known limits](#known-limits)
 
 [![Claude Code plugin 0.1.0](https://img.shields.io/badge/Claude%20Code%20plugin-0.1.0-D97757)](#install) [![npm](https://img.shields.io/npm/v/agent-hooks-test?label=npm)](https://www.npmjs.com/package/agent-hooks-test) ![Node 22+](https://img.shields.io/badge/Node-22%2B-339933) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
 
@@ -31,14 +33,32 @@ One wrong letter in a hook matcher leaves commands unchecked, and nothing tells 
 
 ## Install
 
-**Claude Code.** Add the marketplace once, then install the plugin. Inside Claude Code the same two lines work as `/plugin ...`.
+### Claude Code
 
-```text
+Add the marketplace once, then install the plugin.
+
+```sh
 claude plugin marketplace add thapliyalatul19/coding-agent-devtools
 claude plugin install agent-hooks-test@coding-agent-devtools
 ```
 
-**npm.** `npm install -g agent-hooks-test` ([package page](https://www.npmjs.com/package/agent-hooks-test)). Needs Node 22 or newer.
+Inside Claude Code, the same two lines work as `/plugin ...`.
+
+Start a new Claude Code session after installing.
+
+### npm
+
+Needs Node 22 or newer. [View package on npm](https://www.npmjs.com/package/agent-hooks-test).
+
+```sh
+npm install -g agent-hooks-test
+```
+
+### First useful result
+
+Run `/agent-hooks-test:test-hooks check` inside Claude Code, or run `agent-hooks-test lint` after installing from npm.
+
+The lint report identifies configuration problems without executing your hooks. Review the findings before changing a matcher; only use `run` or `test` if you intend to execute the scripts.
 
 Details, options and first run: [Install from the pack](#install-from-the-pack).
 
@@ -48,7 +68,9 @@ Details, options and first run: [Install from the pack](#install-from-the-pack).
 
 ### Check why a Bash hook missed its event
 
-The read-only check suggests changing bash to Bash. An explicit test then runs the sample script.
+A Bash guard never fires because its matcher is written as `bash` instead of `Bash`.
+
+**Result:** The read-only check identifies the case mismatch. After the spelling is corrected, an explicit test runs the sample script and the marker confirms it ran. You can find the configuration mistake before relying on the guard.
 
 [![Check why a Bash hook missed its event · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-hooks-test/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/agent-hooks-test/wide.mp4)
 
@@ -75,7 +97,11 @@ The read-only check suggests changing bash to Bash. An explicit test then runs t
 
 **Local behavior:** the default check, `match`, and `lint` read configuration and write nothing; `run` and `test` execute your hook commands only when you ask, while `--evidence` writes a local tool-name cache unless you pass `--no-cache`.
 
-Discovered settings paths that resolve to the same physical file (for example, user and project settings when running from home) produce one set of hook rows and lint findings. The first selected scope is retained, with aliases shown as `user (also loaded as project)`. Scope filters still work, and distinct files with identical contents remain separate. Settings precedence and plugin policy still consider every applicable scope.
+Discovered settings paths that resolve to the same physical file (for example, user and project settings when running from home) produce one set of hook rows and lint findings.
+
+The first selected scope is retained, with aliases shown as `user (also loaded as project)`.
+
+Scope filters still work, and distinct files with identical contents remain separate. Settings precedence and plugin policy still consider every applicable scope.
 
 ### Synthetic example
 
@@ -132,7 +158,11 @@ Full output: [docs/demo.txt](https://github.com/thapliyalatul19/coding-agent-dev
 
 ## Why
 
-People use hooks as hard guardrails, but a hook that never fires, matches the wrong tool, or crashes gives no warning, and nothing gets blocked. `agent-hooks-test` finds every hook Claude Code and Codex would load and tells you which ones can never fire and why. When you ask it to, it also runs them against sample tool calls, so you can see whether `rm -rf /` really gets blocked.
+People use hooks as hard guardrails, but a hook that never fires, matches the wrong tool, or crashes can leave a command unchecked without warning.
+
+`agent-hooks-test` reads supported Claude Code and Codex hook definitions and explains which hooks would or would not fire and why.
+
+When you explicitly ask it to, it also runs hooks against sample tool calls, so you can check whether a guard behaves as intended.
 
 A few common ways a guard fails without a word:
 
@@ -163,7 +193,11 @@ node /path/to/agent-hooks-test/dist/cli.js init # writes hooks.test.json with st
 node /path/to/agent-hooks-test/dist/cli.js test # CI: RUNS your hooks, exit 1 on any mismatch
 ```
 
-It needs Node 22 or newer and has no runtime dependencies. `run` and `test` execute your hook commands. `init` and `--junit FILE` are opt-in extras that write files. `--evidence` reads tool names from recent Claude transcript files and writes a cache under the local application-data directory; use `--no-cache` for a read-only evidence pass.
+It needs Node 22 or newer and has no runtime dependencies.
+
+`run` and `test` execute your hook commands. `init` and `--junit FILE` are opt-in extras that write files.
+
+`--evidence` reads tool names from recent Claude transcript files and writes a cache under the local application-data directory; use `--no-cache` for a read-only evidence pass.
 
 ## Claude Code plugin
 
@@ -195,7 +229,9 @@ The command and skill invoke the bundled `node "${CLAUDE_PLUGIN_ROOT}/dist/cli.j
 | | codex-user | `~/.codex/hooks.json` and `[hooks]` in `~/.codex/config.toml` (or `$CODEX_HOME`) |
 | | codex-project | `.codex/hooks.json` and `.codex/config.toml` in each folder from the repo root down to the current folder |
 
-It also understands `disableAllHooks`, `allowManagedHooksOnly` and Codex's `[features] hooks = false`. Hooks those settings switch off are listed as inactive. You can choose sources with `--sources user,project`, or point at single files with `--file path/to/hooks.json`.
+It also understands `disableAllHooks`, `allowManagedHooksOnly` and Codex's `[features] hooks = false`.
+
+Hooks those settings switch off are listed as inactive. You can choose sources with `--sources user,project`, or point at single files with `--file path/to/hooks.json`.
 
 ## What it checks
 
@@ -231,9 +267,12 @@ For Codex, the matcher is a regex, `Edit` and `Write` match `apply_patch`, and `
 `run` and `test` build the same JSON that Claude Code or Codex sends on stdin (`session_id`, `cwd`, `hook_event_name`, `tool_name`, `tool_input` with absolute paths, and so on). They start each matching hook the same way the agent does, then interpret the result by the documented rules:
 
 - **Spawning:** shell form runs with `/bin/sh -c` on macOS and Linux. On Windows it runs with Git Bash (`CLAUDE_CODE_GIT_BASH_PATH`, then the usual install paths), or with PowerShell when Git Bash is missing. `"shell": "powershell"` and exec form (`args`, no shell) are supported. The environment gets `CLAUDE_PROJECT_DIR`, plus `CLAUDE_PLUGIN_ROOT` and `CLAUDE_PLUGIN_DATA` for plugin hooks. `CLAUDE_CODE_OAUTH_TOKEN` is removed, as Claude Code does.
+
 - **Timeouts:** each hook's timeout is enforced, capped at `--max-timeout` (default 60s). The whole process tree is killed when it expires.
 - **Exit codes:** exit 0 with JSON applies the JSON. Exit 2 blocks on events that can block. Other codes are non-blocking errors, and exit 1 does not block. `onFailure: "block"` is honored.
+
 - **Decisions:** `permissionDecision` for PreToolUse, `decision.behavior` for PermissionRequest, `decision: "block"` for PostToolUse and Stop, and `continue: false`. When several hooks fire, the strongest decision wins: deny, then defer, then ask, then allow.
+
 - **Reported per hook:** exit code, duration, decision, reason, a short redacted stderr line, invalid JSON, crashes such as "Cannot find module" or exit 127, and timeouts.
 
 Run `agent-hooks-test samples` to list the 26 built-in events, or `samples write-env` to print one. Use `--event-file event.json` to replay your own event.
@@ -315,7 +354,9 @@ Run `agent-hooks-test samples` to list the 26 built-in events, or `samples write
 
 ## GitHub Action
 
-The composite action is a separate registry-fetching extra. It accepts a package version and uses `npx` on the runner; that route is not covered by the plugin's bundled-CLI claim. This route has not been tested against the published package; the tested routes in 0.1.0 are the plugin and `node dist/cli.js test`.
+The composite action is a separate registry-fetching extra. It accepts a package version and uses `npx` on the runner; that route is not covered by the plugin's bundled-CLI claim.
+
+This route has not been tested against the published package; the tested routes in 0.1.0 are the plugin and `node dist/cli.js test`.
 
 ```yaml
 # .github/workflows/hooks.yml
@@ -331,12 +372,16 @@ jobs:
           junit: hooks-junit.xml       # optional
 ```
 
-Other inputs are `working-directory`, `version` (the npm version, default `latest`) and `node-version` (default 22). The action fetches that version with `npx agent-hooks-test@0.1.0 test` and fails the job when any test fails. It runs your project's hook commands on the runner.
+Other inputs are `working-directory`, `version` (the npm version, default `latest`) and `node-version` (default 22).
+
+The action fetches that version with `npx agent-hooks-test@0.1.0 test` and fails the job when any test fails. It runs your project's hook commands on the runner.
 
 ## How it differs
 
 - **`/hooks` in Claude Code:** it lists the hooks that are registered, but it doesn't test them. It won't tell you that `"bash"` never matches, or whether your guard really returns deny for `rm -rf /`.
+
 - **[cc-hook-test](https://github.com/yurukusa/cc-hook-test):** runs generated cases for one Claude Code hook script. **[claude-code-hook-tester](https://github.com/VoxCore84/claude-code-hook-tester):** is a standalone harness for Claude Code hook payloads. This tool reads multiple supported config sources, explains matcher decisions, lints, runs opt-in sample events with timeouts, and has a CI mode with JUnit output.
+
 - **Writing your own test script:** possible, but you would have to rebuild the matcher rules, the stdin JSON, the exit-code table and Windows spawning yourself.
 
 From the author of Permission Doctor.
@@ -344,10 +389,14 @@ From the author of Permission Doctor.
 ## Privacy
 
 - **Reads:** the settings and hook files listed above, `installed_plugins.json`, and plugin manifests. Lint checks whether the scripts and programs named in hook commands exist, and whether they are executable, by looking at file metadata. It doesn't run them. It reads a script only to check that it starts with `#!` when the hook runs it directly.
+
 - **Evidence reads:** `--evidence` scans recent Claude transcript files for tool names, counts them, and reports which PreToolUse/PostToolUse matchers would cover them. It does not retain prompt or tool-input text. By default it writes path, size, mtime and tool-count records to a local cache; pass `--no-cache` to skip that write. `--all-projects` broadens the transcript folders included.
+
 - **Runs:** nothing, unless you use `run` or `test`. Those execute your hook commands with your permissions, in the project folder, with fake sample events on stdin. Your hooks can do anything they are written to do, including network calls.
+
 - **Writes:** `--evidence` writes its local cache unless `--no-cache`; `init` writes `hooks.test.json` and only overwrites it with `--force`; `--junit FILE` writes JUnit XML. Other read-only commands write nothing.
 - **Sends:** the tool makes no network requests. The standalone GitHub Action fetches its requested npm version with `npx`; your own hooks can make network calls when you `run` or `test` them.
+
 - **Output:** commands, file paths and stderr lines from your hooks. Secret-looking values (API keys, tokens, `PASSWORD=...`) are masked in commands, stderr, reasons and JSON output, but the masking is pattern-based, so check the output before you share it.
 
 ## Questions
@@ -382,7 +431,9 @@ It doesn't change your hooks or settings, doesn't run anything unless you use `r
 
 ## Measured limits
 
-The retained scratch run against Claude Code 2.1.295 agreed on 109 of 112 marker-hook cases after the recorded matcher fixes. That is a historical Windows measurement, not a current compatibility guarantee. Codex live hook firing was not run. `WebFetch(domain:...)` was not proven because a house in-process modifier was present during that run, so this project makes no public claim for that case.
+The retained scratch run against Claude Code 2.1.295 agreed on 109 of 112 marker-hook cases after the recorded matcher fixes. That is a historical Windows measurement, not a current compatibility guarantee.
+
+Codex live hook firing was not run. `WebFetch(domain:...)` was not proven because a house in-process modifier was present during that run, so this project makes no public claim for that case.
 
 ## Limits
 
@@ -391,7 +442,9 @@ The retained scratch run against Claude Code 2.1.295 agreed on 109 of 112 marker
 - **Some sources aren't read:** hooks in skill and subagent frontmatter, the `--settings` flag, Codex managed hooks in `requirements.toml`, and Codex plugins.
 - **Some handlers aren't run:** `http`, `mcp_tool`, `prompt` and `agent` handlers are listed and linted but not executed.
 - **Async hooks** (`async: true`) are run but don't count toward the decision.
+
 - **Codex:** the format comes from the Codex hooks documentation. Whether the matcher is anchored, and which shell Codex uses (this tool uses `sh -c`, or PowerShell on Windows), are not documented, so treat those results as approximate. Codex only runs a non-managed hook after you trust it in `/hooks`. `list --agent codex` reports each hook's trust state (trusted, changed since trusted, never trusted, or not checked) and says which hooks Codex would skip; it does not grant trust, and the hash rule it follows is Codex 0.178.0's. The trusted and changed-since-trusted states are not tested against a real Codex install.
+
 - **Plugins:** the format of `~/.claude/plugins/installed_plugins.json` is not documented, so it is read tolerantly, with the plugin cache folder as a fallback.
 - **Windows:** spawning follows the documented behavior (Git Bash, then PowerShell). The retained test run was on Windows; other operating systems remain unrun here.
 
@@ -429,6 +482,7 @@ npm run demo:docs    # regenerates docs/demo.txt and docs/demo.svg
 ## License
 
 Apache-2.0
+
 ## Known limits
 
 The tool simulates documented hook rules, so edge cases can differ from Claude Code. Codex matcher results are approximate, and live Codex hook firing was not tested for this release candidate.
@@ -441,7 +495,9 @@ Read-only check and match do not run scripts. Explicit run prints script paths/c
 
 `match PreToolUse Bash` explains a lowercase `bash` matcher, suggests `Bash`, and offers a relevant
 read-only example. It previews the changed spelling against the matcher and other conditions without
-changing settings or running the hook. Complex matcher rewrites remain manual.
+changing settings or running the hook.
+
+Complex matcher rewrites remain manual.
 
 Matcher spelling suggestions correct case only (for example, `bash` to `Bash`); they do not repair arbitrary typos or compound matcher expressions.
 
@@ -459,7 +515,9 @@ Remove the Claude Code plugin from your terminal.
 claude plugin uninstall agent-hooks-test@coding-agent-devtools
 ```
 
-Read-only checks leave no setup files. Delete any generated `hooks.test.json` or JUnit output you no longer need. If you used `--evidence`, remove `agent-hooks-test/evidence-v1.json` from your local cache (Windows LocalAppData, macOS Library/Caches or Linux XDG cache).
+Read-only checks leave no setup files. Delete any generated `hooks.test.json` or JUnit output you no longer need.
+
+If you used `--evidence`, remove `agent-hooks-test/evidence-v1.json` from your local cache (Windows LocalAppData, macOS Library/Caches or Linux XDG cache).
 
 ## More tools in this pack
 

@@ -1,17 +1,19 @@
 <!-- launch-top -->
 [![Permission Rules Debugger: See which permission rule decided.](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch/permission-rules-debugger/banner.png)](#install)
 
-# See which permission rule decided.
+# Permission Rules Debugger: See which permission rule decided.
 
-**Permission Rules Debugger** — See how today’s Claude Code permission rules would handle a recorded command.
+See how today’s Claude Code permission rules would handle a recorded command.
 
-### Why would Claude Code ask for permission under my current rules?
+## Why would Claude Code ask for permission under my current rules?
 
-Claude Code asked, blocked or allowed a command, and you can’t tell which rule did it.
+When Claude Code interrupts you for permission, guessing at a fix can give the next command more access than you intended.
 
-**Install:** [Claude Code](#install) · [npm](https://www.npmjs.com/package/permission-rules-debugger)
+**Install:** [Claude Code](#claude-code) · [npm](#npm)
 
-**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/permission-rules-debugger/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/permission-rules-debugger) · [Demo](#demo) · [Features](#what-do-the-results-mean) · [Getting started](#what-can-i-run) · [Privacy](#privacy) · [Known limits](#known-limits)
+**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/permission-rules-debugger/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/permission-rules-debugger)
+
+**On this page:** [Demo](#demo) · [Features](#what-do-the-results-mean) · [Getting started](#what-can-i-run) · [Privacy](#privacy) · [Known limits](#known-limits)
 
 [![Claude Code plugin 0.1.0](https://img.shields.io/badge/Claude%20Code%20plugin-0.1.0-D97757)](#install) [![npm](https://img.shields.io/npm/v/permission-rules-debugger?label=npm)](https://www.npmjs.com/package/permission-rules-debugger) ![Node 22+](https://img.shields.io/badge/Node-22%2B-339933) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
 
@@ -31,14 +33,32 @@ Claude Code asked, blocked or allowed a command, and you can’t tell which rule
 
 ## Install
 
-**Claude Code.** Add the marketplace once, then install the plugin. Inside Claude Code the same two lines work as `/plugin ...`.
+### Claude Code
 
-```text
+Add the marketplace once, then install the plugin.
+
+```sh
 claude plugin marketplace add thapliyalatul19/coding-agent-devtools
 claude plugin install permission-rules-debugger@coding-agent-devtools
 ```
 
-**npm.** `npm install -g permission-rules-debugger` ([package page](https://www.npmjs.com/package/permission-rules-debugger)). Needs Node 22 or newer.
+Inside Claude Code, the same two lines work as `/plugin ...`.
+
+Start a new Claude Code session after installing.
+
+### npm
+
+Needs Node 22 or newer. [View package on npm](https://www.npmjs.com/package/permission-rules-debugger).
+
+```sh
+npm install -g permission-rules-debugger
+```
+
+### First useful result
+
+Run `/permission-rules-debugger:why-prompted` inside Claude Code, or run `permission-rules-debugger check "npm test"` after installing from npm.
+
+The check predicts the outcome under your current rules and shows the deciding rule when available. It does not execute the command or edit settings.
 
 Details, options and first run: [Install from the pack](#install-from-the-pack).
 
@@ -48,7 +68,9 @@ Details, options and first run: [Install from the pack](#install-from-the-pack).
 
 ### Inspect a rejected push and an unknown decision
 
-The sample records a rejected force push. The earlier decision for git status is unknown. Replay predicts how current rules would handle those calls.
+A sample session records a rejected force push, but does not establish the earlier decision for `git status`.
+
+**Result:** The debugger separates the recorded refusal from the unknown historical decision, then predicts how current rules would handle both calls. You can inspect a possible rule change without executing the commands or granting permission.
 
 [![Inspect a rejected push and an unknown decision · Command line · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/permission-rules-debugger/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/permission-rules-debugger/wide.mp4)
 
@@ -69,8 +91,10 @@ The sample records a rejected force push. The earlier decision for git status is
 
 ## Why did Claude Code ask for permission, block this call, or let it through?
 
-Replay a tool call against your current Claude Code settings.json allow and deny rules and inspect the deciding rule.
+Replay a tool call against your current Claude Code `settings.json` allow and deny rules and inspect the deciding rule.
+
 Try `permission-rules-debugger check "npm test"`.
+
 Runs locally and changes nothing by default.
 
 **How this differs:** Alongside `claude-permission-doctor`, this tool separates observed transcript evidence from replay against today's settings and reports unknown historical context.
@@ -108,7 +132,9 @@ Node 22 or newer, zero runtime dependencies. `--json` emits structured output; `
 
 ## What do the results mean?
 
-`check` never executes the supplied call. It predicts ALLOW, REQ, DENY, AUTO_DENY, UNAVAILABLE or UNKNOWN, with the deciding rule/source when present. Auto-classifier behavior is not predicted. Plan-mode results are documented, not measured. PowerShell aliases are normalized; dynamic invocation, interpolation and script blocks are UNKNOWN.
+`check` never executes the supplied call. It predicts ALLOW, REQ, DENY, AUTO_DENY, UNAVAILABLE or UNKNOWN, with the deciding rule/source when present.
+
+Auto-classifier behavior is not predicted. Plan-mode results are documented, not measured. PowerShell aliases are normalized; dynamic invocation, interpolation and script blocks are UNKNOWN.
 
 `report` separates four categories:
 
@@ -117,9 +143,13 @@ Node 22 or newer, zero runtime dependencies. `--json` emits structured output; `
 - **What this rule would allow today:** eligible calls are replayed against today's settings using recorded modes. Historical decisions remain unknown.
 - Unknown historical mode/settings remain visible. Auto and bypass calls are excluded from approval-request totals.
 
-`blocked` groups deny, unattended-refusal, user-rejection, hook and execution-error evidence. It does not invent a deciding rule when the record omits one. Unknown entry shapes, malformed lines, unreadable files and duplicate calls are counted.
+`blocked` groups deny, unattended-refusal, user-rejection, hook and execution-error evidence. It does not invent a deciding rule when the record omits one.
 
-`test-rule` separates newly covered, already allowed, still blocked, remaining requests/refusals and unknown outcomes. `rules --explain` shows sources and path anchors. Physical settings files and extra directories are deduplicated. No command edits settings.
+Unknown entry shapes, malformed lines, unreadable files and duplicate calls are counted.
+
+`test-rule` separates newly covered, already allowed, still blocked, remaining requests/refusals and unknown outcomes.
+
+`rules --explain` shows sources and path anchors. Physical settings files and extra directories are deduplicated. No command edits settings.
 
 ## How should I assess a rule?
 
@@ -153,7 +183,11 @@ permission-rules-debugger report --cache-dir ./diagnostic-cache
 permission-rules-debugger cache clear --cache-dir ./diagnostic-cache
 ```
 
-The cache stores derived outcomes, counts and finite command-family labels, without raw tool inputs or command examples. It also stores file metadata and integrity digests. Cached reports omit argument/path detail and proposed rules; use an uncached report or `test-rule` for detail. Appends resume after the saved complete line; changed prefixes, truncation and parser/tool/options changes invalidate results. Clear removes identified cache files, including the older schema, and leaves foreign files alone.
+The cache stores derived outcomes, counts and finite command-family labels, without raw tool inputs or command examples. It also stores file metadata and integrity digests.
+
+Cached reports omit argument/path detail and proposed rules; use an uncached report or `test-rule` for detail.
+
+Appends resume after the saved complete line; changed prefixes, truncation and parser/tool/options changes invalidate results. Clear removes identified cache files, including the older schema, and leaves foreign files alone.
 
 `report --bundle ./diagnostics.json` writes a counts-only diagnostic bundle without prompt text, commands, paths, rule text or secrets. Default reports do not write a cache. `--cache-dir` and `--bundle` are explicit write operations.
 
@@ -164,9 +198,21 @@ npm run conformance -- --offline --records ./live-run/records.json
 npm run conformance -- --live --yes-i-know-this-costs --out ./new-scratch-run
 ```
 
-Offline replay requires retained live records; missing or insufficient evidence fails the gate. Live mode spends Claude quota on synthetic tasks and prints its budget first (maximum 199 calls). `--quota-file <file>` stops the suite if that usage reading is unreadable or above 80 percent.
+Offline replay requires retained live records; missing or insufficient evidence fails the gate.
 
-The runner plans 151 synthetic cases across files, shell forms, PowerShell, local MCP servers, subagents, settings sources, hooks and six modes. Two additional isolation cases check a host user-deny witness and hook attribution; uncertain isolation stops the run. Use `--controls-only` to run the default-mode check and these two isolation cases first. This matrix has not yet been exercised live. Ten reference cases were run once in the interactive Claude Code screen, driven by a script, on Claude Code 2.1.295 and again on 2.1.353 (model claude-haiku-5-5, default mode, a permission request answered "No" once): the tool's prediction matched 9 of 9 scored cases on both versions; the tenth is a case the tool reports as unknown and is not scored. Two of the deny cases rest on the refusal text and on the file being left untouched, because Claude Code fired no hook event for them. NOT_ATTEMPTED, errors, auto observations and unknown outcomes are separated from agreement; false ALLOW results are counted separately. The CLI prints one compatibility line on stderr that keeps the two apart: on 2.1.295 and 2.1.353 it says the 10 reference cases ran live on that version and that the 151-case matrix has not run live on any version; on any other version it says the version is untested and names the two reference versions.
+Live mode spends Claude quota on synthetic tasks and prints its budget first (maximum 199 calls). `--quota-file <file>` stops the suite if that usage reading is unreadable or above 80 percent.
+
+The runner plans 151 synthetic cases across files, shell forms, PowerShell, local MCP servers, subagents, settings sources, hooks and six modes. Two additional isolation cases check a host user-deny witness and hook attribution; uncertain isolation stops the run. Use `--controls-only` to run the default-mode check and these two isolation cases first.
+
+This matrix has not yet been exercised live.
+
+Ten reference cases were run once in the interactive Claude Code screen, driven by a script, on Claude Code 2.1.295 and again on 2.1.353 (model claude-haiku-5-5, default mode, a permission request answered "No" once): the tool's prediction matched 9 of 9 scored cases on both versions; the tenth is a case the tool reports as unknown and is not scored.
+
+Two of the deny cases rest on the refusal text and on the file being left untouched, because Claude Code fired no hook event for them.
+
+NOT_ATTEMPTED, errors, auto observations and unknown outcomes are separated from agreement; false ALLOW results are counted separately.
+
+The CLI prints one compatibility line on stderr that keeps the two apart: on 2.1.295 and 2.1.353 it says the 10 reference cases ran live on that version and that the 151-case matrix has not run live on any version; on any other version it says the version is untested and names the two reference versions.
 
 ## Claude Code plugin
 
@@ -180,13 +226,21 @@ No skill or command fetches a package at execution time. It installs from the pa
 
 ## Questions
 
-**Does this prove why an old call ran?** No. Historical settings and approval events may be missing; current-rule replay is labelled separately.
+### Does this prove why an old call ran?
 
-**Does it change settings or execute my check command?** No. Live conformance is a distinct opt-in operation that invokes Claude on synthetic tasks.
+No. Historical settings and approval events may be missing; current-rule replay is labelled separately.
 
-**Does it send transcripts anywhere?** Default reports/checks do not use the network. Live conformance invokes your installed Claude client and consumes its quota.
+### Does it change settings or execute my check command?
 
-**Which clients are supported?** Claude Code settings and JSONL transcripts. No Codex or Cursor permission-diagnosis claim.
+No. Live conformance is a distinct opt-in operation that invokes Claude on synthetic tasks.
+
+### Does it send transcripts anywhere?
+
+Default reports/checks do not use the network. Live conformance invokes your installed Claude client and consumes its quota.
+
+### Which clients are supported?
+
+Claude Code settings and JSONL transcripts. No Codex or Cursor permission-diagnosis claim.
 
 ## Development
 
@@ -204,6 +258,7 @@ CI is configured for Node 22/24 on Windows, macOS and Linux.
 ## License
 
 Apache-2.0.
+
 ## Known limits
 
 The tool replays recorded calls against current settings and reports unknown historical context; it does not establish what rules applied at the time. Suggestions are starting points to review, and the README makes no enforcement-equivalence claim.
@@ -222,7 +277,9 @@ or treats replay as past approval.
 
 ## Workflow guidance
 
-The installed-version warning remains unchanged and truthful. Claude Code 2.1.295 answered a native print readiness prompt. The exact live --controls-only invocation stopped with exit 3 before any matrix model call: No known user deny matched the finite harmless synthetic control catalog. Isolation is unproven; no model call launched. Consequently 0/151 cases were scored, false-ALLOW is unmeasured, and no version was added to the fully tested list. No host permission rule was changed to force the control to pass.
+The installed-version warning remains unchanged and truthful. Claude Code 2.1.295 answered a native print readiness prompt. The exact live --controls-only invocation stopped with exit 3 before any matrix model call: No known user deny matched the finite harmless synthetic control catalog.
+
+Isolation is unproven; no model call launched. Consequently 0/151 cases were scored, false-ALLOW is unmeasured, and no version was added to the fully tested list. No host permission rule was changed to force the control to pass.
 
 Exact install routes and proof limits are in the [release report](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/launch/RC2-REPORT.md).
 

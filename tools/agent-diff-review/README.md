@@ -1,17 +1,19 @@
 <!-- launch-top -->
 [![Agent Diff Review: Keep one edit. Undo the other.](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch/agent-diff-review/banner.png)](#install)
 
-# Keep one edit. Undo the other.
+# Agent Diff Review: Keep one edit. Undo the other.
 
-**Agent Diff Review** — Review changes in VS Code and keep or undo individual edits, or inspect the diff in Claude Code.
+Review changes in VS Code and keep or undo individual edits, or inspect the diff in Claude Code.
 
-### How do I keep one edit and undo another in VS Code?
+## How do I keep one edit and undo another in VS Code?
 
-When an agent edits a file you’re working on, rolling back the whole file erases your own changes.
+When an agent edits a file you’re working on, rolling back the whole file can erase your own changes.
 
-**Install:** [Claude Code](#install) · [npm](https://www.npmjs.com/package/agent-diff-review) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=thapliyalatul19.agent-diff-review) · [Cursor (Open VSX)](https://open-vsx.org/extension/thapliyalatul19/agent-diff-review)
+**Install:** [Claude Code](#claude-code) · [npm](#npm) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=thapliyalatul19.agent-diff-review) · [Cursor (Open VSX)](https://open-vsx.org/extension/thapliyalatul19/agent-diff-review)
 
-**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/agent-diff-review/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-diff-review) · [Demo](#demo) · [Features](#how-do-i-keep-or-undo-terminal-agent-edits-in-vs-code) · [Getting started](#how-do-i-start) · [Privacy](#privacy) · [Known limits](#known-limits)
+**Read:** [Website](https://extensions.flowmarshal.ai/coding-agent-devtools/agent-diff-review/) · [View on GitHub](https://github.com/thapliyalatul19/coding-agent-devtools/tree/main/tools/agent-diff-review)
+
+**On this page:** [Demo](#demo) · [Features](#how-do-i-keep-or-undo-terminal-agent-edits-in-vs-code) · [Getting started](#how-do-i-start) · [Privacy](#privacy) · [Known limits](#known-limits)
 
 [![Claude Code plugin 0.1.0](https://img.shields.io/badge/Claude%20Code%20plugin-0.1.0-D97757)](#install) [![npm](https://img.shields.io/npm/v/agent-diff-review?label=npm)](https://www.npmjs.com/package/agent-diff-review) [![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/thapliyalatul19.agent-diff-review?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=thapliyalatul19.agent-diff-review) [![Open VSX](https://img.shields.io/open-vsx/v/thapliyalatul19/agent-diff-review?label=Open%20VSX)](https://open-vsx.org/extension/thapliyalatul19/agent-diff-review) ![Node 22+](https://img.shields.io/badge/Node-22%2B-339933) [![Tested on Claude Code 2.1.295](https://img.shields.io/badge/Claude%20Code-tested%202.1.295-D97757)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/COMPATIBILITY.md) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/thapliyalatul19/coding-agent-devtools/blob/main/LICENSE) [![CI](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thapliyalatul19/coding-agent-devtools/actions/workflows/ci.yml)
 
@@ -31,16 +33,43 @@ When an agent edits a file you’re working on, rolling back the whole file eras
 
 ## Install
 
-**Claude Code.** Add the marketplace once, then install the plugin. Inside Claude Code the same two lines work as `/plugin ...`.
+### VS Code and Cursor
 
-```text
+Install the editor extension for interactive Keep and Undo controls:
+
+- [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=thapliyalatul19.agent-diff-review)
+- [Open VSX for Cursor](https://open-vsx.org/extension/thapliyalatul19/agent-diff-review)
+
+The Claude Code plugin below is optional and shows diffs in chat.
+
+### Claude Code
+
+Add the marketplace once, then install the plugin.
+
+```sh
 claude plugin marketplace add thapliyalatul19/coding-agent-devtools
 claude plugin install agent-diff-review@coding-agent-devtools
 ```
 
-**npm.** `npm install -g agent-diff-review` ([package page](https://www.npmjs.com/package/agent-diff-review)). Needs Node 22 or newer.
+Inside Claude Code, the same two lines work as `/plugin ...`.
 
-**VS Code and Cursor.** The editor extension is on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=thapliyalatul19.agent-diff-review) and, for Cursor, on [Open VSX](https://open-vsx.org/extension/thapliyalatul19/agent-diff-review).
+Start a new Claude Code session after installing.
+
+### npm
+
+Needs Node 22 or newer. [View package on npm](https://www.npmjs.com/package/agent-diff-review).
+
+```sh
+npm install -g agent-diff-review
+```
+
+### First useful result
+
+In VS Code, open **Source Control → Agent Changes**. Start a baseline if none exists, make an agent edit, and open the comparison.
+
+You can Keep or Undo individual edits after inspecting the diff. Enable **Diff Editor: Code Lens** to see the controls. 
+
+In Claude Code, `/agent-diff-review:review-changes` shows the diff in chat. From npm, `agent-diff-review status` checks the local review store.
 
 Details, options and first run: [Install from the pack](#install-from-the-pack).
 
@@ -50,7 +79,9 @@ Details, options and first run: [Install from the pack](#install-from-the-pack).
 
 ### Keep the quantity edit and undo the page number
 
-Keep leaves the quantity at six. Undo restores the page number. Cancelling the deletion prompt leaves the new file in place.
+An agent changes both a quantity and a page number in the same file.
+
+**Result:** Keep accepts the quantity of six. Undo restores just the page number. Cancelling the deletion prompt also leaves the new file in place. You review each change instead of rolling back the entire file.
 
 [![Keep the quantity edit and undo the page number · VS Code extension · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-diff-review/editor/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/editor/wide.mp4)
 
@@ -80,7 +111,9 @@ Keep leaves the quantity at six. Undo restores the page number. Cancelling the d
 
 ### Review the change to notes.txt
 
-The second review reuses the baseline and shows the rate changing from 10 to 12 percent. The diff cannot identify the author.
+The second review reuses the saved baseline and reveals the rate change from 10% to 12%.
+
+**Result:** You can inspect the exact change before deciding what to keep. The diff cannot identify who made it.
 
 [![Review the change to notes.txt · Claude Code plugin · Sample data](https://raw.githubusercontent.com/thapliyalatul19/coding-agent-devtools/main/launch-media/agent-diff-review/plugin/walkthrough.gif)](https://extensions.flowmarshal.ai/launch-media/agent-diff-review/plugin/wide.mp4)
 
@@ -104,10 +137,12 @@ The second review reuses the baseline and shows the rate changing from 10 to 12 
 ## How do I keep or undo terminal-agent edits in VS Code?
 
 Review included file changes since a saved baseline, then Keep or Undo each file or hunk.
+
 Open **Source Control → Agent Changes**. Use the available comparison, or click Start in the empty view.
+
 Runs locally. Viewing and Keep leave project files unchanged; Undo edits files through VS Code.
 
-How this differs: it reads shared Codex Undo snapshots, so a baseline can include changes made by terminal tools and shell commands. Native editor review and rewind features overlap; this view is for a common baseline across terminal agents.
+**How this differs:** it reads shared Codex Undo snapshots, so a baseline can include changes made by terminal tools and shell commands. Native editor review and rewind features overlap; this view is for a common baseline across terminal agents.
 
 ## Install from the pack
 
@@ -124,25 +159,35 @@ Install the packaged `.vsix` through **Extensions: Install from VSIX**. Requires
 2. Make a small change, then open **Source Control → Agent Changes**.
 3. Click a file for the saved baseline and current text. Use Keep or Undo in the tree, editor title, or hunk lenses. Hunk lenses in the side-by-side diff appear only when the VS Code setting `diffEditor.codeLens` is on (it is off by default).
 
-Keep accepts the current content into a review sidecar without changing the original Undo snapshot. Undo applies an editor edit and saves by default. Created files require confirmation before deletion. Deleting a file created since the baseline asks for confirmation first, and the deletion cannot be recovered with this tool's Undo. Keep All and Undo All also ask first. **Review Changes Since…** selects an older retained baseline.
+Keep accepts the current content into a review sidecar without changing the original Undo snapshot. Undo applies an editor edit and saves by default.
+
+Created files require confirmation before deletion. Deleting a file created since the baseline asks for confirmation first, and the deletion cannot be recovered with this tool's Undo. Keep All and Undo All also ask first. **Review Changes Since…** selects an older retained baseline.
 
 ## How do I capture agent turns?
 
-An existing Codex Undo hook writes the shared snapshots this view reads. Alternatively, run **Agent Diff Review: Set Up Claude Code and Codex Hooks** to copy a command that previews the bundled hook configuration. The preview writes nothing; `--write` applies it with a backup. Codex hooks also need the client's normal trust step. Hook invocation uses the installed CLI, with no package download.
+An existing Codex Undo hook writes the shared snapshots this view reads.
+
+Alternatively, run **Agent Diff Review: Set Up Claude Code and Codex Hooks** to copy a command that previews the bundled hook configuration. The preview writes nothing; `--write` applies it with a backup. Codex hooks also need the client's normal trust step. Hook invocation uses the installed CLI, with no package download.
 
 Capture depends on supported hook events actually firing. A shell edit is visible only when a baseline existed before the edit. Human edits made after that baseline also appear; the tool does not attribute each changed line to an agent.
 
 ## Where are my snapshots?
 
-The default is `CODEX_UNDO_HOME` or `~/.codex-undo`, shared with Codex Undo. `agentDiffReview.storePath` and CLI `--store` select another root. `AGENT_DIFF_REVIEW_HOME` remains a compatibility override when `CODEX_UNDO_HOME` is absent. Old independent `~/.agent-diff-review` baselines are left untouched and are not migrated automatically; that old store is separate from the old `.agent-diff-review-ignore` project rule file.
+The default is `CODEX_UNDO_HOME` or `~/.codex-undo`, shared with Codex Undo. `agentDiffReview.storePath` and CLI `--store` select another root. `AGENT_DIFF_REVIEW_HOME` remains a compatibility override when `CODEX_UNDO_HOME` is absent.
+
+Old independent `~/.agent-diff-review` baselines are left untouched and are not migrated automatically; that old store is separate from the old `.agent-diff-review-ignore` project rule file.
 
 If `.agent-diff-review-ignore` exists in a project, capture and current-state reads stop with a migration notice. Merge the rules you intend to keep into `.codex-undo-ignore`, inspect the resulting exclusions, and remove `.agent-diff-review-ignore` yourself before continuing. Diff Review never edits or deletes either project ignore file automatically.
 
-Gitignored files, symlinks and files above configured limits are excluded from snapshots. Oversized files appear with a limit notice when detectable. Binary and non-UTF-8 content has whole-file operations only. There is no merge against concurrent edits: refresh and inspect the current diff before Undo. An agent pruning the shared store may remove an older review baseline.
+Gitignored files, symlinks and files above configured limits are excluded from snapshots. Oversized files appear with a limit notice when detectable. Binary and non-UTF-8 content has whole-file operations only.
+
+There is no merge against concurrent edits: refresh and inspect the current diff before Undo. An agent pruning the shared store may remove an older review baseline.
 
 ## Can I use the command line?
 
-From the installed package, run `node dist/cli.js status`, `diff`, `list`, `baseline`, or `where`. `install-hooks` previews setup. `prune --keep N` deletes old shared snapshots while preserving the current review pointer and last redo point. These commands operate on the same project store as the panel.
+From the installed package, run `node dist/cli.js status`, `diff`, `list`, `baseline`, or `where`. `install-hooks` previews setup. `prune --keep N` deletes old shared snapshots while preserving the current review pointer and last redo point.
+
+These commands operate on the same project store as the panel.
 
 ## What settings can I change?
 
@@ -150,10 +195,17 @@ From the installed package, run `node dist/cli.js status`, `diff`, `list`, `base
 
 ## How do I build it?
 
-Build from this repository with the sibling `codex-undo/src` tree present: `npm ci` then `npm test`. The build bundles that single source implementation into the ESM CLI and CommonJS extension; it writes source hashes into `dist/undo-source-provenance.json`. Packaged runtime files need no sibling checkout or runtime dependencies. Source releases must include both source folders.
+Build from this repository with the sibling `codex-undo/src` tree present: `npm ci` then `npm test`.
+
+The build bundles that single source implementation into the ESM CLI and CommonJS extension; it writes source hashes into `dist/undo-source-provenance.json`.
+
+Packaged runtime files need no sibling checkout or runtime dependencies. Source releases must include both source folders.
+
 ## Known limits
 
-Capture depends on supported hook events firing, and a shell edit is visible only if a baseline existed first. The tool does not attribute changed lines to an agent; binary and non-UTF-8 files have whole-file operations only, and concurrent edits are not merged.
+Capture depends on supported hook events firing, and a shell edit is visible only if a baseline existed first.
+
+The tool does not attribute changed lines to an agent; binary and non-UTF-8 files have whole-file operations only, and concurrent edits are not merged.
 
 Installed plugin command: `/agent-diff-review:review-changes`. npm command (after npm release): `npx agent-diff-review@0.1.0`.
 
